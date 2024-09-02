@@ -35,7 +35,7 @@ The following step should be performed by every student in the team, including t
 
    | Student  | Full Name            | SFSU Email            | GitHub Username      | Discord Username      |  Role(s)  | Contract Signed (Yes or No) |
    |:--------:|:--------------------:|:---------------------:|:--------------------:|:---------------------:|:---------:|:---------------------------:|
-   |    #1    |                      |                       |                      |                       | Team-lead |             No              |
+   |    #1    | Joseph gard          | jgard@sfsu.edu        | jyrricho             | Joe G.                | Team-lead |             Yes             |
    |    #2    | Rajesh Panta         | rpanta@sfsu.edu       | rajeshpanta          | rajeshpanta           | Member    |             Yes             |
    |    #3    |                      |                       |                      |                       |           |             No              |
    |    #4    |                      |                       |                      |                       |           |             No              |
@@ -64,9 +64,9 @@ The following step should be performed by every student in the team, including t
 project. It is crucial to ensure that the URL is always functional and accessible.
 
 
-   |      Team Alias       |     Name of the Project     |     URL of the Project      | Decision-Making Policy (Consensus or Majority Rule) |
-   |:---------------------:|:---------------------------:|:---------------------------:|:---------------------------------------------------:|
-   |                       |            <br>             |            <br>             |           <br>                                      |
+   |      Team Alias       |     Name of the Project     |                      URL of the Project                         | Decision-Making Policy (Consensus or Majority Rule) |
+   |:---------------------:|:---------------------------:|:---------------------------------------------------------------:|:---------------------------------------------------:|
+   |                       |            <br>             |      https://github.com/sfsu-joseo/csc648-848-05-fa24-T06       |           <br>                                      |
 
 
 **Important:** Remember to complete the copyright section at the bottom.
