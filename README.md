@@ -38,7 +38,7 @@ The following step should be performed by every student in the team, including t
    |    #1    | Joseph gard          | jgard@sfsu.edu        | jyrricho             | Joe G.                | Team-lead |             Yes             |
    |    #2    | Rajesh Panta         | rpanta@sfsu.edu       | rajeshpanta          | rajeshpanta           | Member    |             Yes             |
    |    #3    | Igor Tello           | itello@sfsu.edu       | igorres              | IgorTello             | Member    |             Yes             |
-   |    #4    |                      |                       |                      |                       |           |             No              |
+   |    #4    | Sammy Rodriguez      | srodriguez16@sfsu.edu | Sammys538            | sam538                | Member    |             Yes             |
    |    #5    |                      |                       |                      |                       |           |             No              |
    |    #6    |                      |                       |                      |                       |           |             No              |
    |    #7    |                      |                       |                      |                       |           |             No              |
