@@ -40,7 +40,7 @@ The following step should be performed by every student in the team, including t
    |    #3    | Igor Tello           | itello@sfsu.edu       | igorres              | IgorTello             |     Backend Lead/ Technical Writer      |             Yes             |
    |    #4    | Sammy Rodriguez      | srodriguez16@sfsu.edu | Sammys538            | sam538                | Database Administrator/ Scrum Master    |             Yes             |
    |    #5    | Joseph Behroz        | jbehroz@sfsu.edu      | jbehroz              | JBehroz               |          Software Architect             |             Yes             |
-   |    #6    | Aakanksha Junday     | ajunday@sfsu.edu      | aakankshajunday      | Aakankshajunday       |Technical Writer / Database Administrator|             No              |
+   |    #6    | Aakanksha Junday     | ajunday@sfsu.edu      | aakankshajunday      | Aakankshajunday       |Technical Writer / Database Administrator|             Yes            |
    |    #7    |                      |                       |                      |                       |                                         |             No              |
 
    - A role, in this course, indicates the main responsibility each student will handle, but **EVERY STUDENT** must 
