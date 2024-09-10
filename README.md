@@ -33,15 +33,15 @@ The following step should be performed by every student in the team, including t
 ### **Fill Out Team Information:**
    - Team Lead or GitHub Master must complete the table below with all your team's members' information.
 
-   | Student  | Full Name            | SFSU Email            | GitHub Username      | Discord Username      |  Role(s)  | Contract Signed (Yes or No) |
-   |:--------:|:--------------------:|:---------------------:|:--------------------:|:---------------------:|:---------:|:---------------------------:|
-   |    #1    |                      |                       |                      |                       | Team-lead |             No              |
-   |    #2    |                      |                       |                      |                       |           |             No              |
-   |    #3    |                      |                       |                      |                       |           |             No              |
-   |    #4    |                      |                       |                      |                       |           |             No              |
-   |    #5    |                      |                       |                      |                       |           |             No              |
-   |    #6    |                      |                       |                      |                       |           |             No              |
-   |    #7    |                      |                       |                      |                       |           |             No              |
+   | Student  | Full Name            | SFSU Email            | GitHub Username      | Discord Username      |                Role(s)                  | Contract Signed (Yes or No) |
+   |:--------:|:--------------------:|:---------------------:|:--------------------:|:---------------------:|:---------------------------------------:|:---------------------------:|
+   |    #1    | Joseph gard          | jgard@sfsu.edu        | jyrricho             | Joe G.                |         Team-lead/ GitHub Main          |             Yes             |
+   |    #2    | Rajesh Panta         | rpanta@sfsu.edu       | rajeshpanta          | rajeshpanta           |           Frontend Lead                 |             Yes             |
+   |    #3    | Igor Tello           | itello@sfsu.edu       | igorres              | IgorTello             |     Backend Lead/ Technical Writer      |             Yes             |
+   |    #4    | Sammy Rodriguez      | srodriguez16@sfsu.edu | Sammys538            | sam538                | Database Administrator/ Scrum Master    |             Yes             |
+   |    #5    | Joseph Behroz        | jbehroz@sfsu.edu      | jbehroz              | JBehroz               |          Software Architect             |             Yes             |
+   |    #6    | Aakanksha Junday     | ajunday@sfsu.edu      | aakankshajunday      | Aakankshajunday       |Technical Writer / Database Administrator|             Yes            |
+   |    #7    |                      |                       |                      |                       |                                         |             No              |
 
    - A role, in this course, indicates the main responsibility each student will handle, but **EVERY STUDENT** must 
      contribute to **ALL** aspects of the project and documentation for this course.
@@ -64,9 +64,9 @@ The following step should be performed by every student in the team, including t
 project. It is crucial to ensure that the URL is always functional and accessible.
 
 
-   |      Team Alias       |     Name of the Project     |     URL of the Project      | Decision-Making Policy (Consensus or Majority Rule) |
-   |:---------------------:|:---------------------------:|:---------------------------:|:---------------------------------------------------:|
-   |                       |            <br>             |            <br>             |           <br>                                      |
+   |       Team Alias       |       Name of the Project       |                      URL of the Project                         | Decision-Making Policy (Consensus or Majority Rule) |
+   |:----------------------:|:-------------------------------:|:---------------------------------------------------------------:|:---------------------------------------------------:|
+   | Kentucky Fried Kernels |            WebForge             |      https://github.com/sfsu-joseo/csc648-848-05-fa24-T06       |            Majority Rule(For Democracy)             |
 
 
 **Important:** Remember to complete the copyright section at the bottom.
@@ -109,7 +109,7 @@ Best of luck, and let's make this semester one to remember!
 
 ---
 
-© 2024 **Replace this message with your team alias and team number**. All rights reserved.
+© 2024 Kentucky Fried Kernels - T06. All rights reserved.
 
 No part of this repository may be reproduced, distributed, or transmitted in any form or by any means, 
 including photocopying, recording, or other electronic or mechanical methods, without the prior written 
