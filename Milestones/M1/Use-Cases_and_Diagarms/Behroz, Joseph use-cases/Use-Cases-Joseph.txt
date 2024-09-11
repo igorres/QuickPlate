@@ -1,0 +1,22 @@
+-Actors: Gary, <App Name>
+-Assumptions: 
+	Gary has simple ingredients in the kitchen already
+	Gary is not a great chef
+	Gary will not buy any new ingredients
+-Use Case:
+	Gary lives in his mom's basement and wants to start learning how to cook for himself. He doesn't know where to begin so he asks his mom for help and she tells her about the app. He downloads <App Name> in order to find something he can cook. Specifically, he is looking for something he can cook without much difficulty and without leaving the house to buy new ingredients. He uses the difficulty filter to make it so that he can only see the easier recipes to cook, a feature that could require him to sign up with the app and make an account. He also puts in the many ingredients in the kitchen and eventually finds something he has everything on hand for. Gary is not used to cooking, but the instructions for the recipe are clear and do not leave much room for guessing. Gary is happy he was able to cook on his own and closes the app to use for his next meal.
+	Benefits for Gary:
+		Finding a recipe was quick and easy so it did not overwhelm him with options
+		The difficulty filter allowed him to stay within a reasonable distance of his comfort zone while still allowing him to view a variety of recipes
+		The ability to combine multiple filters could come with making an account, a commitment that opens up many other features in the app.
+
+-Actors: Gary's mom, <App Name>
+-Assumptions: 
+	Gary's mom already has an account and has used the app before
+	Gary's mom knows how to upload recipes
+-Use Case:
+	Gary's mom wants to upload some simple recipes to the app for her son, Gary, to begin his journey to becoming a cook. Gary's mom has used the app before and is familiar with the interface, so she is easily able to upload various simple recipes for her son to try. Each recipe allows her to upload an ingredient list that has a size/weight option, the steps to cook the meal, and the necessary equipment to prepare the meal. For example, she can choose an ingredient to be "1/3 cup of White Flour" and a necessary equipment to be the stovetop. After she finishes the recipe, she puts the time needed to prepare down in the final slots as well as a difficulty rating she chooses for herself. After uploading the recipes, she is happy that they are not only accessible to her son but other people across the internet.
+	Benefits for Gary's mom:
+		Uploading a recipe is simple and not too demanding of her to have technical skills
+		The recipes she uploads are available to more than her intended audience, something that fills her with pride
+		Her son is easily able to find and save these recipes so that she does not have to explain it to him every time he cooks.
