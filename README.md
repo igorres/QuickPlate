@@ -40,8 +40,8 @@ The following step should be performed by every student in the team, including t
    |    #3    | Igor Tello           | itello@sfsu.edu       | igorres              | IgorTello             |     Backend Lead/ Technical Writer      |             Yes             |
    |    #4    | Sammy Rodriguez      | srodriguez16@sfsu.edu | Sammys538            | sam538                | Database Administrator/ Scrum Master    |             Yes             |
    |    #5    | Joseph Behroz        | jbehroz@sfsu.edu      | jbehroz              | JBehroz               |          Software Architect             |             Yes             |
-   |    #6    | Aakanksha Junday     | ajunday@sfsu.edu      | aakankshajunday      | Aakankshajunday       |Technical Writer / Database Administrator|             Yes            |
-   |    #7    |                      |                       |                      |                       |                                         |             No              |
+   |    #6    | Aakanksha Junday     | ajunday@sfsu.edu      | aakankshajunday      | Aakankshajunday       |Technical Writer / Database Administrator|             Yes             |
+   |    #7    | Raymond              |                       | 819605834            | Raymond               |                                         |             No              |
 
    - A role, in this course, indicates the main responsibility each student will handle, but **EVERY STUDENT** must 
      contribute to **ALL** aspects of the project and documentation for this course.
@@ -66,7 +66,7 @@ project. It is crucial to ensure that the URL is always functional and accessibl
 
    |       Team Alias       |       Name of the Project       |                      URL of the Project                         | Decision-Making Policy (Consensus or Majority Rule) |
    |:----------------------:|:-------------------------------:|:---------------------------------------------------------------:|:---------------------------------------------------:|
-   | Kentucky Fried Kernels |            WebForge             |      https://github.com/sfsu-joseo/csc648-848-05-fa24-T06       |            Majority Rule(For Democracy)             |
+   | Kentucky Fried Kernels |          QuickPlate             |      https://github.com/sfsu-joseo/csc648-848-05-fa24-T06       |            Majority Rule(For Democracy)             |
 
 
 **Important:** Remember to complete the copyright section at the bottom.
