@@ -1,0 +1,17 @@
+Use Case Story for Jerry
+Actors: Jerry (a home cook who enjoys experimenting with new recipes.)
+Assumptions:
+•	Jerry has access to a grocery store with all the necessary ingredients available.
+•	Jerry knows the name of the dishes he wants to prepare but is unsure if he has all the required ingredients at home.
+
+Use Case:
+Jerry is an enthusiastic home cook who enjoys trying new dishes in his kitchen. This weekend, he wants to prepare a special meal for his friends who are visiting. Jerry already has some recipes in mind, like “Chicken Alfredo” and “Caesar Salad,” but he’s not sure if he has all the ingredients in his pantry. To save time, he decides to use “our project website”.
+Jerry opens our “website” on his smartphone. Instead of manually entering all the ingredients he has, he simply types the names of the dishes he plans to make: “Chicken Alfredo” and “Caesar Salad.” Our “website” instantly provides him with a detailed list of all the ingredients required for each dish.
+The “website” shows Jerry the combined list of ingredients, sorted by category, to make shopping and checking his pantry easier. It also suggests substitutes for missing items in case he wants to improvise. Satisfied with the list, Jerry heads to his pantry, checking off items he already has and removes from the “website” list. For the ingredients that he’s missing, Jerry adds them to a shopping list with one tap. The app also provides suggestions on where to find the missing items in his local grocery store based on the availability and popularity of those items.
+Excited and prepared, Jerry feels confident that he can make both dishes without any last-minute grocery store trips. He saves the shopping list to his phone, grabs his reusable bags, and heads out to pick up the few items he needs. Later, with all the ingredients in hand, Jerry successfully prepares a delightful meal for his friends, all thanks to the convenience of “our website”.
+
+Benefits for Jerry:
+•	Jerry saves time by directly entering dish names instead of manually listing all ingredients.
+•	The app reduces the stress of missing ingredients and helps Jerry prepare confidently.
+•	With easy access to a comprehensive ingredient list, Jerry can ensure he’s fully prepared without multiple grocery trips.
+•	The “website” smart suggestions and categorization simplify Jerry’s cooking process, enhancing his overall cooking experience.
