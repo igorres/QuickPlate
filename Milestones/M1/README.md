@@ -721,15 +721,15 @@ in your default branch (Master or Main branch)**
    - **Body:**
      **Credentials and Access Information:**
 
-      | **Item**               | **Credentials**                                      |
-      |------------------------|------------------------------------------------------|
-      | **Website URL**        | [Insert URL]                                         |
-      | **SSH URL**            | [Insert SSH URL]                                     |
-      | **SSH Username**       | [Insert SSH Username]                                |
-      | **SSH Password/Key**   | [Insert SSH Password/Key]                            |
-      | **Database URL**       | [Insert Database URL]                                |
-      | **Database Username**  | [Insert Database Username]                           |
-      | **Database Password**  | [Insert Database Password]                           |
+      | **Item**               | **Credentials**                                              |
+      |------------------------|--------------------------------------------------------------|
+      | **Website URL**        | [Insert URL]                                                 |
+      | **SSH URL**            | [Insert SSH URL]                                             |
+      | **SSH Username**       | ec2-user                                                     |
+      | **SSH Password/Key**   | CSC648T06KeyPair.pem                                         |
+      | **Database URL**       | csc648t06-database.czw2ys02g35n.us-east-1.rds.amazonaws.com  |
+      | **Database Username**  | admin                                                        |
+      | **Database Password**  | csc648T06                                                    |
 
       **Additional Information:**
 
