@@ -1,4 +1,4 @@
 # ignore credentials folder
-/credentials/
+#/credentials/
 # ignore .env file
 .env
