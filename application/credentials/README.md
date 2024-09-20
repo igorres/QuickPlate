@@ -20,24 +20,24 @@ up to date with the latest information.
 
 - **API Keys and Secret Management**
   - Store secrets securely:
-        + Create .env file in credentials directory
-        + Add API keys as key-value pair
-        + Add credentials directory and .env to .gitignore
+        - Create .env file in credentials directory
+        - Add API keys as key-value pair
+        - Add credentials directory and .env to .gitignore
   - Using Key or other Secrets
-        + Load .env  at runtime
-        + At application entry point of app.js add:
-            require('dotenv').config();
-            const apiKey = precess.PEM_FILE_PATH;
-            console.log(apiKey);
-        + Access environment variable using prcess.env
+        - Load .env  at runtime
+        - At application entry point of app.js add:
+           - require('dotenv').config();
+           - const apiKey = precess.PEM_FILE_PATH;
+           - console.log(apiKey);
+        - Access environment variable using prcess.env
   - Rotate keys
-        + Generate new API key from AWS
-        + Update .env file by replacing old key with new key
-        + Restart Application
-        + Revoke old keys
+        - Generate new API key from AWS
+        - Update .env file by replacing old key with new key
+        - Restart Application
+        - Revoke old keys
   - Security Best Practices
-        + Limit access using file permissions
-            chmod 600 .env
+        - Limit access using file permissions
+           - chmod 600 .env
 
 
 ## Security Guidelines
