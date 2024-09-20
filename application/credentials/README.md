@@ -11,8 +11,21 @@ up to date with the latest information.
 ## Contents
 
 - **SSH Access to Cloud Server**
-  - Guide on how to securely connect to the cloud server via SSH.
-  - Includes instructions on key management, login procedures, PEM files (if needed), and troubleshooting common issues.
+  - Download your_lastName.pem (CEO uses CSC648T06KeyPair.pem) and securely store it. Use terminal/powershell to enter the directory with your_lastName.pem in it.
+  - Edit your_KeyPair.pem permission through below commands
+- Window:
+  - icacls.exe your_lastName.pem /reset
+  - icacls.exe your_lastName.pem /grant:r “$($env:username):(r)”
+  - icacls.exe your_lastName.pem /inheritance:r
+- Linux:
+  - chmod 400 your_lastName.pem
+  - In the command line, type:
+- (Only for CEO) ”ssh -i CSC648T06KeyPair.pem ec2-user@(Current Public IPv4 DNS)”
+- (Other member)”ssh -i your_lastName.pem your_username@(Current Public IPv4 DNS)”
+  - If failed to login by bad permissions, go back to edit permission or contact the IT department.
+  - “yes” to continue
+  - Now you are in the cloud server if you see the picture of bird
+
 
 - **SSH Access to Database**
   - Tutorial for accessing the database server securely using SSH.
