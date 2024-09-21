@@ -732,7 +732,7 @@ in your default branch (Master or Main branch)**
       | **Database Password**  | mypasswordjg                                                 |
 
       **Additional Information:**
-
+        - When running index.html from ec2 instance, cd into about_me directory and run sudo node server.js
      | **Notes:**  |
      |-------------|
      | Please include any additional information that may assist with executing or grading the current task. This could include setup instructions, known issues, or any special considerations we should be aware of during the evaluation. |
