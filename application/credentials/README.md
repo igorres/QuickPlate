@@ -28,13 +28,15 @@ up to date with the latest information.
 
 
 - **SSH Access to Database**
-  - Configure SSH tunneling using the terminal and connect to the ec2
-    - Run SSH -i CSC648T06KeyPair.pem -L 3306:database-endpoint:3306 ec2-user@<ip>
   - Open  mysql-workbench and configure connections to local host
-    - Hostname:
+    - SSH host name: ec2-35-174-220-128.compute-1.amazonaws.com
+    - SSH username: ec2-user
+    - SSH password: csc648T06
+    - SSH key file: .pem
+    - Hostname: database-1.c1ua2ey2uskl.us-east-2.rds.amazonaws.com
     - Port: 3306
-    - Username: admin
-    - Password:
+    - Username: adminjg
+    - Password: mypasswordjg
 
 - **API Keys and Secret Management**
   - Store secrets securely:

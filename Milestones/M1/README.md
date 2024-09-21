@@ -727,9 +727,9 @@ in your default branch (Master or Main branch)**
       | **SSH URL**            | ec2-35-174-220-128.compute-1amazonaws.com                    |
       | **SSH Username**       | ec2-user                                                     |
       | **SSH Password/Key**   | CSC648T06KeyPair.pem                                         |
-      | **Database URL**       | csc648t06-database.czw2ys02g35n.us-east-1.rds.amazonaws.com  |
-      | **Database Username**  | admin                                                        |
-      | **Database Password**  | csc648T06                                                    |
+      | **Database URL**       | database-1.c1ua2ey2uskl.us-east-2.rds.amazonaws.com          |
+      | **Database Username**  | adminjg                                                      |
+      | **Database Password**  | mypasswordjg                                                 |
 
       **Additional Information:**
 
