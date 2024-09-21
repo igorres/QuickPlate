@@ -28,8 +28,13 @@ up to date with the latest information.
 
 
 - **SSH Access to Database**
-  - Tutorial for accessing the database server securely using SSH.
-  - Details on database credentials, security best practices, and maintaining access logs.
+  - Configure SSH tunneling using the terminal and connect to the ec2
+    - Run SSH -i CSC648T06KeyPair.pem -L 3306:database-endpoint:3306 ec2-user@<ip>
+  - Open  mysql-workbench and configure connections to local host
+    - Hostname:
+    - Port: 3306
+    - Username: admin
+    - Password:
 
 - **API Keys and Secret Management**
   - Store secrets securely:
