@@ -1,0 +1,7 @@
+# ignore credentials folder
+#/credentials/
+# ignore .env file
+.env
+
+# ignore .pem file
+.pem
