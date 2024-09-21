@@ -4,4 +4,4 @@
 .env
 
 # ignore .pem file
-*.pem
+.pem
