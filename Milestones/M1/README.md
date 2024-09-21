@@ -732,7 +732,19 @@ in your default branch (Master or Main branch)**
       | **Database Password**  | mypasswordjg                                                 |
 
       **Additional Information:**
-        - When running index.html from ec2 instance, cd into about_me directory and run sudo node server.js
+      - Setup Instructions for Prototype
+      - Ssh into ec2 instance
+      - If not already done, clone repo
+      - Cd csc648T06
+      - Cd application
+      - Cd into about_me directory
+      - Run sudo node server.js
+      - If port 80 is occupied, run sudo lsof -i :80 to see what is using the port
+      - Remove it with:
+	      - sudo systemctl stop (nginx/apache2)
+        - Sudo systemctl disable (nginx/apache2)
+      - Open browser, and search 35.174.220.128
+      - 
      | **Notes:**  |
      |-------------|
      | Please include any additional information that may assist with executing or grading the current task. This could include setup instructions, known issues, or any special considerations we should be aware of during the evaluation. |
