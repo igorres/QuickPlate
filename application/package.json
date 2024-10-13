@@ -1,0 +1,15 @@
+{
+  "name": "application",
+  "version": "1.0.0",
+  "description": "**Important:** The Technical Writer or GitHub Master is responsible for keeping this document updated as the project  progresses. Please remove this note before beginning work on the project.",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

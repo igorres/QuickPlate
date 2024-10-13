@@ -721,18 +721,30 @@ in your default branch (Master or Main branch)**
    - **Body:**
      **Credentials and Access Information:**
 
-      | **Item**               | **Credentials**                                      |
-      |------------------------|------------------------------------------------------|
-      | **Website URL**        | [Insert URL]                                         |
-      | **SSH URL**            | [Insert SSH URL]                                     |
-      | **SSH Username**       | [Insert SSH Username]                                |
-      | **SSH Password/Key**   | [Insert SSH Password/Key]                            |
-      | **Database URL**       | [Insert Database URL]                                |
-      | **Database Username**  | [Insert Database Username]                           |
-      | **Database Password**  | [Insert Database Password]                           |
+      | **Item**               | **Credentials**                                              |
+      |------------------------|--------------------------------------------------------------|
+      | **Website URL**        | 35.174.220.128                                               |
+      | **SSH URL**            | ec2-35-174-220-128.compute-1amazonaws.com                    |
+      | **SSH Username**       | ec2-user                                                     |
+      | **SSH Password/Key**   | CSC648T06KeyPair.pem                                         |
+      | **Database URL**       | database-1.c1ua2ey2uskl.us-east-2.rds.amazonaws.com          |
+      | **Database Username**  | adminjg                                                      |
+      | **Database Password**  | mypasswordjg                                                 |
 
       **Additional Information:**
-
+      - Setup Instructions for Prototype
+      - Ssh into ec2 instance
+      - If not already done, clone repo
+      - Cd csc648T06
+      - Cd application
+      - Cd into about_me directory
+      - Run sudo node server.js
+      - If port 80 is occupied, run sudo lsof -i :80 to see what is using the port
+      - Remove it with:
+	      - sudo systemctl stop (nginx/apache2)
+        - Sudo systemctl disable (nginx/apache2)
+      - Open browser, and search 35.174.220.128
+      - 
      | **Notes:**  |
      |-------------|
      | Please include any additional information that may assist with executing or grading the current task. This could include setup instructions, known issues, or any special considerations we should be aware of during the evaluation. |
