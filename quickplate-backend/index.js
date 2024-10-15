@@ -15,7 +15,12 @@ app.get('/',(req, res) => {
 });
 
 
-app.use(express.static(path.join(__dirname, "../quickplate-fronted/src")))
+app.use(express.static(path.join(__dirname, "../quickplate-fronted/src/App.js")))
+
+// second way to sent to front-end
+app.get('/', (req, res) => {
+    res.sendFile(path.join(__dirname, '../quickplate-fronted/src/App.js'))
+})
 
 app.use(bodyParser.urlencoded({ extended: true }))
 
