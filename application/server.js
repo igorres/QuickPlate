@@ -1,53 +1,76 @@
 const express = require("express")
-const bodyParser = require("body-parser")
+const cors = require("cors")
 const path = require("path")
+const mysql = require("mysql2")
 
 const app = express(); //server declaration
-const serverPort = 3000;
+const serverPort = 5000; //this server should strictly be backend!
 
-
-app.use(express.static(path.join(__dirname, 'pages'))); 
-app.engine('html', require('ejs').renderFile);
-app.use(express.json());
-app.use(express.urlencoded({ extended: true })); //allows communication through request and response in pages
-
-// main page
-app.get('/', (req, res) => {
-    res.render('index.html')
+const connection = mysql.createConnection({
+    /*
+     * CHANGE PER WORKING ENVIRONMENT! this only works on joseph's laptop
+    */
+    host: 'localhost',
+    user: 'root',
+    password: 'Hello123',
+    database: 'quickplatedb'
+});
+connection.connect(function(error) {
+    if (error) throw error;
 })
 
-app.get('/register', (req, res) => {
-    res.render('SignUp.html')
-})
+const whitelist = ["http://localhost:3000"] //will need to be updated when implementing microarchetecture
 
-app.get('/signup', (req, res) => {
-    res.redirect('/register')
-})
-
-app.post('/register', (req, res) => {
-    let email = req.body.email
-    let password = req.body.password
-    if (email && password) {
-        let response = "info submitted: " + email + " for email, " + password + " for password"
-        res.send(response)
+const corsOptions = { //this is to let the other servers communicate with this one
+  origin: function (origin, callback) {
+    if (!origin || whitelist.indexOf(origin) !== -1) {
+      callback(null, true);
     } else {
-        res.send("error")
+      callback(new Error("Not allowed by CORS"));
     }
-    
+  },
+  credentials: true,
+}
+
+app.use(cors(corsOptions));
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.post('/signup', function (req, res) {
+    console.log("recieved signup info:");
+    res.set("Access-Control-Allow-Origin", "*");
+    console.log(req.body);
+    registerUser(req.body);
+    res.end("thank you");
 })
+
+function registerUser(userInfo) {
+    let username = userInfo.email;
+    let password = userInfo.password;
+    let firstName = userInfo.firstName;
+    let lastName = userInfo.middleName + userInfo.lastName;
+    let query = "INSERT INTO registereduser (user_id, username, password, email, first_name, last_name) VALUES (10, '" +
+                username + "', '" + password + "', '" + username + "', '" + firstName + "', '" + lastName + "')";
+    console.log(query);
+    connection.query(query, function (error, results, fields) {
+        if (error) throw error;
+        console.log("registered");
+    })
+}
+
 
 app.post('/search', (req, res) => {
     let searchTerm = req.body.searchTerm
     if (searchTerm === "") {
         res.send("you didnt search anything! we need at least a term")
     }
-    let sqlSearch = "SELECT * FROM recipes WHERE name LIKE \'%" + searchTerm + "%\'";
-    let ingredientList = []
-    ingredientList = req.body.ingredientList
-    if (!(ingredientList.length === 0)) {
-        sqlSearch = sqlSearch + " AND " //TODO
-    }
-
+    let query = "SELECT * FROM recipe WHERE name LIKE \'%" + searchTerm + "%\'";
+    console.log(query);
+    connection.query(query, function (error, results, fields) {
+        if (error) throw error;
+        console.log("searched");
+    })
 })
 
 function sortRecipes(recipeOne, recipeTwo) {
@@ -59,9 +82,6 @@ function sortRecipes(recipeOne, recipeTwo) {
         return 1
     }
 }
-
-
-//app.use(bodyParser.urlencoded({ extended: true }))
 
 app.listen(serverPort, () => {
     console.log('Server at http://localhost:%d', serverPort);
