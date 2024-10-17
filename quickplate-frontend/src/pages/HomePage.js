@@ -13,6 +13,8 @@ const HomePage = () => {
     "Recommended Recipe 4",
   ]); // Initial recommended recipes brfore user serches their next meal
 
+  const [applianceFilter, setApplianceFilter] = useState([]);
+
   const handleSearch = (event) => {
     event.preventDefault();
 
@@ -27,6 +29,21 @@ const HomePage = () => {
     }
   };
 
+  const handleApplianceChange = (event) => {
+    const selectedAppliance = event.target.value;
+    setApplianceFilter((prevFilter) => {
+      if (prevFilter.includes(selectedAppliance)) {
+        // If already selected, remove it
+        return prevFilter.filter(
+          (appliance) => appliance !== selectedAppliance
+        );
+      } else {
+        // If not selected, add it
+        return [...prevFilter, selectedAppliance];
+      }
+    });
+  };
+
   return (
     <div className="homepage">
       <header className="header">
@@ -36,7 +53,7 @@ const HomePage = () => {
         <div className="search-bar">
           <input
             type="text"
-            placeholder="Search Your Next Food Recipe"
+            placeholder="Search Your Next Meal Here..."
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="search-input"
@@ -61,7 +78,42 @@ const HomePage = () => {
         <aside className="filters">
           <h3>Filters</h3>
           <ul>
-            <li>Filter by Cooking Appliance</li>
+            <li>
+              <h4>Filter by Cooking Appliance</h4>
+              <div className="filter-item">
+                <label htmlFor="oven">
+                  <input
+                    type="checkbox"
+                    id="oven"
+                    value="Oven"
+                    onChange={handleApplianceChange}
+                  />
+                  Oven
+                </label>
+              </div>
+              <div className="filter-item">
+                <label htmlFor="stovetop">
+                  <input
+                    type="checkbox"
+                    id="stovetop"
+                    value="Stovetop"
+                    onChange={handleApplianceChange}
+                  />
+                  Stovetop
+                </label>
+              </div>
+              <div className="filter-item">
+                <label htmlFor="microwave">
+                  <input
+                    type="checkbox"
+                    id="microwave"
+                    value="Microwave"
+                    onChange={handleApplianceChange}
+                  />
+                  Microwave
+                </label>
+              </div>
+            </li>
             <li>Filter by Ingredients</li>
             <li>Filter by Tags (Events)</li>
             <li>Filter by Excluded Ingredients</li>
