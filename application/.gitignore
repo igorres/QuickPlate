@@ -1,3 +1,6 @@
+
+node_modules
+
 # ignore credentials folder
 #/credentials/
 # ignore .env file
@@ -8,3 +11,4 @@
 
 # ignore .DS_Store
 .DS_Store
+
