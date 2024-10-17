@@ -3,42 +3,54 @@ import { Link } from "react-router-dom";
 import "../styles/HomePage.css";
 
 const HomePage = () => {
-  // State for search query and results
-  const [query, setQuery] = useState("");
+  const [query, setQuery] = useState(""); 
   const [results, setResults] = useState([]);
   const [recommendedRecipes] = useState([
-    "Recommended Recipe 1",
-    "Recommended Recipe 2",
-    "Recommended Recipe 3",
-    "Recommended Recipe 4",
-  ]); // Initial recommended recipes brfore user serches their next meal
-
+    "Recommended Recipe",
+    "Recommended Recipe",
+    "Recommended Recipe",
+    "Recommended Recipe",
+  ]);
+   // State for appliance filters
   const [applianceFilter, setApplianceFilter] = useState([]);
 
+  // Handle search submissions based on both query and filters
   const handleSearch = (event) => {
     event.preventDefault();
 
-    if (query) {
+    // If user uses filters
+    if (applianceFilter.length > 0) {
+      const searchResults = [
+        `Filtered Result for "${query}" with appliances: ${applianceFilter.join(", ")}`,
+        `Filtered Result for "${query}" with appliances: ${applianceFilter.join(", ")}`,
+        `Filtered Result for "${query}" with appliances: ${applianceFilter.join(", ")}`,
+        `Filtered Result for "${query}" with appliances: ${applianceFilter.join(", ")}`,
+      ];
+      setResults(searchResults);
+    } 
+    // If no filters are applied, search normally by query
+    else if (query) {
       const searchResults = [
         `Search Result for "${query}" 1`,
         `Search Result for "${query}" 2`,
         `Search Result for "${query}" 3`,
         `Search Result for "${query}" 4`,
       ];
-      setResults(searchResults); // This part will Update with search results
+      setResults(searchResults);
+    }
+    // If no query and no filters, reset the results
+    else {
+      setResults(recommendedRecipes);
     }
   };
 
+  // Handle appliance filter changes
   const handleApplianceChange = (event) => {
     const selectedAppliance = event.target.value;
     setApplianceFilter((prevFilter) => {
       if (prevFilter.includes(selectedAppliance)) {
-        // If already selected, remove it
-        return prevFilter.filter(
-          (appliance) => appliance !== selectedAppliance
-        );
+        return prevFilter.filter((appliance) => appliance !== selectedAppliance);
       } else {
-        // If not selected, add it
         return [...prevFilter, selectedAppliance];
       }
     });
@@ -53,19 +65,17 @@ const HomePage = () => {
         <div className="search-bar">
           <input
             type="text"
-            placeholder="Search Your Next Meal Here..."
+            placeholder="Search Your Next Food Recipe"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             className="search-input"
           />
           <button onClick={handleSearch} className="search-button">
             🔍
-          </button>{" "}
-          {/* This gives a small button with search icon */}
+          </button>
         </div>
         <div className="login-signup">
           <button className="login-btn">Login</button>
-          {/* Replace the signup button with Link component */}
           <Link to="/signup">
             <button className="signup-btn">SignUp</button>
           </Link>
@@ -122,9 +132,7 @@ const HomePage = () => {
 
         {/* Recipes Section */}
         <section className="recipes">
-          <h3>
-            {results.length > 0 ? "Search Results" : "Recommended Dishes"}
-          </h3>
+          <h3>{results.length > 0 ? "Search Results" : "Recommended Dishes"}</h3>
           <div className="recipes-grid">
             {results.length > 0
               ? results.map((result, index) => (
