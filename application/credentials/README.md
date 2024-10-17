@@ -11,16 +11,53 @@ up to date with the latest information.
 ## Contents
 
 - **SSH Access to Cloud Server**
-  - Guide on how to securely connect to the cloud server via SSH.
-  - Includes instructions on key management, login procedures, PEM files (if needed), and troubleshooting common issues.
+  - Download your_lastName.pem (CEO uses CSC648T06KeyPair.pem) and securely store it. Use terminal/powershell to enter the directory with your_lastName.pem in it.
+  - Edit your_KeyPair.pem permission through below commands
+- Window:
+  - icacls.exe your_lastName.pem /reset
+  - icacls.exe your_lastName.pem /grant:r “$($env:username):(r)”
+  - icacls.exe your_lastName.pem /inheritance:r
+- Linux:
+  - chmod 400 your_lastName.pem
+  - In the command line, type:
+- (Only for CEO) ”ssh -i CSC648T06KeyPair.pem ec2-user@(Current Public IPv4 DNS)”
+- (Other member)”ssh -i your_lastName.pem your_username@(Current Public IPv4 DNS)”
+  - If failed to login by bad permissions, go back to edit permission or contact the IT department.
+  - “yes” to continue
+  - Now you are in the cloud server if you see the picture of bird
+
 
 - **SSH Access to Database**
-  - Tutorial for accessing the database server securely using SSH.
-  - Details on database credentials, security best practices, and maintaining access logs.
+  - Open  mysql-workbench and configure connections to local host
+    - SSH host name: ec2-35-174-220-128.compute-1.amazonaws.com
+    - SSH username: ec2-user
+    - SSH password: csc648T06
+    - SSH key file: .pem
+    - Hostname: database-1.c1ua2ey2uskl.us-east-2.rds.amazonaws.com
+    - Port: 3306
+    - Username: adminjg
+    - Password: mypasswordjg
 
 - **API Keys and Secret Management**
-  - Instructions on how to securely store, retrieve, and rotate API keys and other sensitive secrets.
-  - Includes guidance on using vaults or environment variables for enhanced security.
+  - Store secrets securely:
+    - Create .env file in credentials directory
+    - Add API keys as key-value pair
+    - Add credentials directory and .env to .gitignore
+  - Using Key or other Secrets
+    - Load .env  at runtime
+    - At application entry point of app.js add:
+    - require('dotenv').config();
+    - const apiKey = precess.PEM_FILE_PATH;
+    - console.log(apiKey);
+    - Access environment variable using prcess.env
+  - Rotate keys
+    - Generate new API key from AWS
+    - Update .env file by replacing old key with new key
+    - Restart Application
+    - Revoke old keys
+  - Security Best Practices
+    - Limit access using file permissions
+    - chmod 600 .env
 
 
 ## Security Guidelines

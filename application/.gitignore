@@ -1,1 +1,14 @@
+
 node_modules
+
+# ignore credentials folder
+#/credentials/
+# ignore .env file
+.env
+
+# ignore .pem file
+.pem
+
+# ignore .DS_Store
+.DS_Store
+
