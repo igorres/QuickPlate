@@ -723,13 +723,13 @@ in your default branch (Master or Main branch)**
 
       | **Item**               | **Credentials**                                              |
       |------------------------|--------------------------------------------------------------|
-      | **Website URL**        | 35.174.220.128                                               |
-      | **SSH URL**            | ec2-35-174-220-128.compute-1amazonaws.com                    |
+      | **Website URL**        | 3.146.213.229                                                |
+      | **SSH URL**            | ec2-3-146-213-229.us-east-2.compute.amazonaws.com            |
       | **SSH Username**       | ec2-user                                                     |
       | **SSH Password/Key**   | CSC648T06KeyPair.pem                                         |
-      | **Database URL**       | database-1.c1ua2ey2uskl.us-east-2.rds.amazonaws.com          |
-      | **Database Username**  | adminjg                                                      |
-      | **Database Password**  | mypasswordjg                                                 |
+      | **Database URL**       | database-1.cbikui6qqjq6.us-east-2.rds.amazonaws.com          |
+      | **Database Username**  | team06                                                       |
+      | **Database Password**  | team06*csc648                                                |
 
       **Additional Information:**
       - Setup Instructions for Prototype
