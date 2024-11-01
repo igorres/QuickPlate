@@ -2,6 +2,7 @@ const express = require("express")
 const cors = require("cors")
 const path = require("path")
 const mysql = require("mysql2")
+// require('dotenv').config()
 
 const app = express(); //server declaration
 const serverPort = 5000; //this server should strictly be backend!
@@ -10,10 +11,16 @@ const connection = mysql.createConnection({
     /*
      * CHANGE PER WORKING ENVIRONMENT! this only works on joseph's laptop
     */
-    host: 'localhost',
-    user: 'root',
-    password: 'Hello123',
-    database: 'quickplatedb'
+    // host: 'localhost',
+    // user: 'root',
+    // password: 'Hello123',
+    // database: 'quickplatedb'
+
+    host      : "database-1.cbikui6qqjq6.us-east-2.rds.amazonaws.com",
+    user      : "team06",
+    password  : "team06*csc648",
+    database  : "QuickPlateDB" ,
+    port      : "3306"
 });
 connection.connect(function(error) {
     if (error) throw error;

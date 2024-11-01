@@ -1,6 +1,6 @@
-import mysql from 'mysql';
-import ado from 'node-adodb';
-//var mysql = require('mysql');
+// import mysql from 'mysql';
+// import ado from 'node-adodb';
+const mysql = require('mysql2');
 /*
 // TODO: save the below sercet var to the .env file
 var connection = mysql.createConnection({
@@ -19,22 +19,52 @@ var connection = mysql.createConnection({
   port      : "3306"
 });
 //*/
-connection.connect(function(err) {
-  if (err) {
-    console.error('Database connection failed: ' + err.stack);
+connection.connect(function(error) {
+  if (error) {
+    console.error('Database connection failed: ' + error.stack);
     return;
   }
 
   console.log('Connected to database.');
 });
 
-Connection.query('SELECT * FROM user', (error, results) => {
-  if (error) {
-    console.error('Error executing MySQL query:', error);
-  } else {
-    console.log('mysql query results:', results);
-  }
-});
+function insertRecord(tableName, fields, placeholders, values, callback) {
+  let query = `INSERT INTO ${tableName} (${fields}) VALUES (${placeholders})`;
+  
+  connection.query(query, values, (error, result) => {
+    if (error) {
+      return callback(error, null);
+    }
+    callback(null, result.insertId);  // return the object's ID
+  });
+}
+
+function deleteRecordByID(tableName, fieldName, id, callback) {
+  let query = `DELETE FROM ${tableName} WHERE ${fieldName} = ?`;
+  
+  connection.query(query, id, (error, result) => {
+    if (error) {
+      return callback(error, null);
+    }
+    callback(null, result.affectedRows); // return number of rows affected
+  });
+}
+
+function updateRecordByID(tableName, fields, values, condition, callback){
+  let fieldEqualVar = new Array;
+  fields.forEach(field => {
+    fieldEqualVar.push(`${field} = ?`);
+  });
+  let setFields = fieldEqualVar.join(', ');
+  let query = `UPDATE ${tableName} SET ${setFields} WHERE ${condition}`;
+
+  connection.query(query, values, (error, result) => {
+    callback(error, result);
+  });
+
+}
+
+module.exports = {connection, insertRecord, deleteRecordByID, updateRecordByID};
 
 /*
 // ado connection
@@ -55,4 +85,4 @@ adoConnection
     console.error('Error executing ado query:', error);  
   });
 */
-connection.end();
+// connection.end();
