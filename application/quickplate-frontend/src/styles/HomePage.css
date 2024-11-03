@@ -11,28 +11,14 @@ html {
   display: flex;
   flex-direction: column;
   height: 100vh;
-}
-
-/* Header Section */
-.header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 20px;
-  background-color: #f8f9fa;
-}
-
-.logo {
-  font-size: 24px;
-  font-weight: bold;
-  margin-left: 100px;
+  overflow-x: hidden;
 }
 
 .search-bar {
   display: flex;
   flex-grow: 1;
-  margin-left: 20px;
-  margin-right: 40px;
+  margin-left: 80px;
+  margin-right: 50px;
   align-items: center;
 }
 
@@ -45,25 +31,16 @@ html {
 }
 
 .search-button {
-  padding: 10px;
   background-color: #b3e0ff;
-  color: white;
   border: none;
   border-radius: 5px;
   cursor: pointer;
   width: 40px;
   height: 35px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
 }
 
 .search-button:hover {
   background-color: #b3e0ff;
-}
-
-.login-signup {
-  display: flex;
 }
 
 .login-btn,
@@ -73,21 +50,22 @@ html {
   color: white;
   border: none;
   border-radius: 5px;
-  margin-left: 10px;
+  margin-right: 50px;
   height: 35px;
   cursor: pointer;
 }
 
-.login-btn:hover,
+/* .login-btn:hover,
 .signup-btn:hover {
   background-color: #218838;
-}
-
+} */
+/* 
 /* Content Section */
 .content {
   display: flex;
   flex-grow: 1;
   padding: 20px;
+  /* width: 100%; */
 }
 
 /* Filters Section */
@@ -97,10 +75,6 @@ html {
   padding: 20px;
   margin-right: 20px;
   border-radius: 5px;
-}
-
-.filters h3 {
-  margin-bottom: 10px;
 }
 
 .filters ul {
@@ -114,7 +88,6 @@ html {
   background-color: #fff;
   border: 1px solid #ccc;
   border-radius: 5px;
-  cursor: pointer;
 }
 
 /* Recipes Section */
@@ -149,8 +122,4 @@ html {
   color: white;
   margin: 0 15px;
   text-decoration: none;
-}
-
-.footer a:hover {
-  text-decoration: underline;
 }

@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 import "../styles/HomePage.css";
 
 const HomePage = () => {
-  const [query, setQuery] = useState(""); 
+  const [query, setQuery] = useState("");
   const [results, setResults] = useState([]);
   const [recommendedRecipes] = useState([
     "Recommended Recipe",
@@ -11,7 +11,7 @@ const HomePage = () => {
     "Recommended Recipe",
     "Recommended Recipe",
   ]);
-   // State for appliance filters
+  // State for appliance filters
   const [applianceFilter, setApplianceFilter] = useState([]);
 
   // Handle search submissions based on both query and filters
@@ -21,13 +21,21 @@ const HomePage = () => {
     // If user uses filters
     if (applianceFilter.length > 0) {
       const searchResults = [
-        `Filtered Result for "${query}" with appliances: ${applianceFilter.join(", ")}`,
-        `Filtered Result for "${query}" with appliances: ${applianceFilter.join(", ")}`,
-        `Filtered Result for "${query}" with appliances: ${applianceFilter.join(", ")}`,
-        `Filtered Result for "${query}" with appliances: ${applianceFilter.join(", ")}`,
+        `Filtered Result for "${query}" with appliances: ${applianceFilter.join(
+          ", "
+        )}`,
+        `Filtered Result for "${query}" with appliances: ${applianceFilter.join(
+          ", "
+        )}`,
+        `Filtered Result for "${query}" with appliances: ${applianceFilter.join(
+          ", "
+        )}`,
+        `Filtered Result for "${query}" with appliances: ${applianceFilter.join(
+          ", "
+        )}`,
       ];
       setResults(searchResults);
-    } 
+    }
     // If no filters are applied, search normally by query
     else if (query) {
       const searchResults = [
@@ -49,7 +57,9 @@ const HomePage = () => {
     const selectedAppliance = event.target.value;
     setApplianceFilter((prevFilter) => {
       if (prevFilter.includes(selectedAppliance)) {
-        return prevFilter.filter((appliance) => appliance !== selectedAppliance);
+        return prevFilter.filter(
+          (appliance) => appliance !== selectedAppliance
+        );
       } else {
         return [...prevFilter, selectedAppliance];
       }
@@ -60,7 +70,7 @@ const HomePage = () => {
     <div className="homepage">
       <header className="header">
         <div className="logo">
-          <h1>Logo</h1>
+          <h1>QuickPlate</h1>
         </div>
         <div className="search-bar">
           <input
@@ -75,7 +85,9 @@ const HomePage = () => {
           </button>
         </div>
         <div className="login-signup">
-          <button className="login-btn">Login</button>
+          <Link to="/login">
+            <button className="login-btn">Login</button>
+          </Link>
           <Link to="/signup">
             <button className="signup-btn">SignUp</button>
           </Link>
@@ -132,7 +144,9 @@ const HomePage = () => {
 
         {/* Recipes Section */}
         <section className="recipes">
-          <h3>{results.length > 0 ? "Search Results" : "Recommended Dishes"}</h3>
+          <h3>
+            {results.length > 0 ? "Search Results" : "Recommended Dishes"}
+          </h3>
           <div className="recipes-grid">
             {results.length > 0
               ? results.map((result, index) => (
