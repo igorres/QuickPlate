@@ -23,4 +23,24 @@ export const signUp = async (userData) => {
   }
 };
 
+export const login = async (userData) => {
+  try {
+    const response = await fetch(`${apiUrl}/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userData),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.message || "Login failed");
+    }
+
+    return await response.json();
+  } catch (error) {
+    throw new Error(error.message || "Something went wrong.");
+  }
+};
 // We can add more API functions here as much as needed for other pages like HomePage, sign in page and other

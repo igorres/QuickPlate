@@ -1,0 +1,87 @@
+import React, { useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import { login } from "../services/api";
+import "../styles/Login.css";
+
+const Login = () => {
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  const [rememberMe, setRememberMe] = useState(false);
+  const navigate = useNavigate();
+
+  const handleLogin = async (event) => {
+    event.preventDefault();
+
+    const loginData = { email, password };
+    try {
+      const result = await login(loginData);
+      console.log("Login successful", result);
+      window.alert("Login Successful!");
+      navigate("/home");
+    } catch (error) {
+      console.error("Login failed:", error.message);
+      window.alert("Login failed. Please check your credentials and try again.");
+    }
+  };
+
+  return (
+    <div className="login-page">
+      {/* Header with Logo */}
+      <header className="header">
+        <Link to="/" className="logo">
+          <h1>QuickPlate</h1>
+        </Link>
+      </header>
+
+      {/* Main Content */}
+      <main className="login-container">
+        <h1>Welcome to QuickPlate</h1>
+        <p>Please sign in to begin</p>
+        <form onSubmit={handleLogin}>
+          <div className="login-field">
+            <label htmlFor="email">Email:</label>
+            <input
+              type="email"
+              id="email"
+              placeholder="Enter your email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              required
+            />
+          </div>
+          <div className="login-field">
+            <label htmlFor="password">Password:</label>
+            <input
+              type="password"
+              id="password"
+              placeholder="Enter your password"
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              required
+            />
+          </div>
+          <div className="login-options">
+            <div className="remember-me">
+              <input
+                type="checkbox"
+                id="rememberMe"
+                checked={rememberMe}
+                onChange={(e) => setRememberMe(e.target.checked)}
+              />
+              <label htmlFor="rememberMe">Remember me</label>
+            </div>
+            <Link to="/forgot-password" className="forgot-password">
+              Forgot Password?
+            </Link>
+          </div>
+          <button type="submit" className="login-button">Sign In</button>
+        </form>
+        <p>
+          Don’t have an account? <Link to="/signup">Sign Up</Link>
+        </p>
+      </main>
+    </div>
+  );
+};
+
+export default Login;
