@@ -47,8 +47,9 @@ const HomePage = () => {
           {/* This gives a small button with search icon */}
         </div>
         <div className="login-signup">
-          <button className="login-btn">Login</button>
-          {/* Replace the signup button with Link component */}
+          <Link to = "/login">
+            <button className="login-btn">Login</button>
+          </Link>
           <Link to="/signup">
             <button className="signup-btn">SignUp</button>
           </Link>
