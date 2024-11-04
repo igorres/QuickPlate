@@ -75,7 +75,10 @@ const HomePage = () => {
           </button>
         </div>
         <div className="login-signup">
-          <button className="login-btn">Login</button>
+
+          <Link to = "/login">
+            <button className="login-btn">Login</button>
+          </Link>
           <Link to="/signup">
             <button className="signup-btn">SignUp</button>
           </Link>
