@@ -6,15 +6,13 @@ const HomePage = () => {
   const [query, setQuery] = useState("");
   const [recommendedRecipes] = useState([
     { name: "Smashed Potato", tags: ["Birthday"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "Most Liked Recipe" },
-    { name: "Roasted Carrots", tags: ["Holidays"], allergens: ["Ingredients"], difficulty: "Medium", time: "> 15 minutes", rating: "Most Liked Recipe" },
-    { name: "Grilled Cheese", tags: ["Anniversaries"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "" },
-    { name: "Caesar Salad", tags: ["Social gatherings"], allergens: [], difficulty: "Hard", time: "> 15 minutes", rating: "" },
+    { name: "Smashed Potato", tags: ["Holidays"], allergens: ["Ingredients"], difficulty: "Medium", time: "> 15 minutes", rating: "Most Liked Recipe" },
+    { name: "Smashed Potato", tags: ["Anniversaries"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "" },
   ]);
   const [trendingRecipes] = useState([
-    "Smashed Potato",
-    "Smashed Potato",
-    "Smashed Potato",
-    "Smashed Potato",
+    { name: "Smashed Potato" },
+    { name: "Smashed Potato" },
+    { name: "Smashed Potato" },
   ]);
   const [results, setResults] = useState([]);
   const [searchInfo, setSearchInfo] = useState(
@@ -50,7 +48,6 @@ const HomePage = () => {
       const matchesTime = timeFilter ? recipe.time === timeFilter : true;
       const matchesRatings = ratingsFilter ? recipe.rating === ratingsFilter : true;
 
-      // Include the recipe only if it matches all active filters
       return matchesQuery && matchesTags && matchesAllergens && matchesDifficulty && matchesTime && matchesRatings;
     });
 
@@ -58,7 +55,7 @@ const HomePage = () => {
     setSearchInfo(
       filteredResults.length > 0
         ? `Search results for "${query}" with applied filters`
-        : "No results found. Try adjusting your filters or search term."
+        : "No results found. Here are some recommendations you might like:"
     );
   };
 
@@ -196,29 +193,36 @@ const HomePage = () => {
         {/* Recipes Section */}
         <section className="recipes">
           <p className="recipe-info">{searchInfo}</p>
-          <h3>{results.length > 0 ? "Search Results:" : "Recommended Recipe:"}</h3>
           <div className="recipes-grid">
             {results.length > 0
               ? results.map((result, index) => (
-                  <div key={index} className="recipe-card">
-                    {result.name}
+                  <div key={index} className="recipe-item">
+                    <div className="recipe-card"></div>
+                    <div className="recipe-name">{result.name}</div>
                   </div>
                 ))
               : recommendedRecipes.map((recipe, index) => (
-                  <div key={index} className="recipe-card">
-                    {recipe.name}
+                  <div key={index} className="recipe-item">
+                    <div className="recipe-card"></div>
+                    <div className="recipe-name">{recipe.name}</div>
                   </div>
                 ))}
           </div>
 
-          <h3>Trending Recipe:</h3>
-          <div className="recipes-grid">
-            {trendingRecipes.map((recipe, index) => (
-              <div key={index} className="recipe-card">
-                {recipe}
+          {/* Trending Recipes Section - Show only if no search results */}
+          {results.length === 0 && (
+            <>
+              <h3>Trending Recipes:</h3>
+              <div className="recipes-grid">
+                {trendingRecipes.map((recipe, index) => (
+                  <div key={index} className="recipe-item">
+                    <div className="recipe-card"></div>
+                    <div className="recipe-name">{recipe.name}</div>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
+            </>
+          )}
         </section>
       </div>
 
