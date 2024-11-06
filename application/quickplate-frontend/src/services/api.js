@@ -43,4 +43,27 @@ export const login = async (userData) => {
     throw new Error(error.message || "Something went wrong.");
   }
 };
-// We can add more API functions here as much as needed for other pages like HomePage, sign in page and other
+
+// Function to send password reset email
+export const sendPasswordResetEmail = async (email) => {
+  try {
+    const response = await fetch(`${apiUrl}/forgot-password`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({ email }), // Send email in the request body
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.message || "Failed to send password reset email");
+    }
+
+    return await response.json(); // Return response if successful
+  } catch (error) {
+    throw new Error(error.message || "Something went wrong while sending the reset email.");
+  }
+};
+
+

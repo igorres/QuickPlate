@@ -70,9 +70,9 @@ const Login = () => {
               />
               <label htmlFor="rememberMe">Remember me</label>
             </div>
-            <Link to="/forgot-password" className="forgot-password">
-              Forgot Password?
-            </Link>
+            <Link to="/forgotpassword" className="forgot-password">
+            Forgot Password?
+          </Link>
           </div>
           <button type="submit" className="login-button">Sign In</button>
         </form>

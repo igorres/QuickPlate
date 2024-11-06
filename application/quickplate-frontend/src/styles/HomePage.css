@@ -43,8 +43,11 @@ html {
   background-color: #b3e0ff;
 }
 
+
+.recipedetail,
 .login-btn,
-.signup-btn {
+.signup-btn
+{
   padding: 10px 20px;
   background-color: #28a745;
   color: white;
