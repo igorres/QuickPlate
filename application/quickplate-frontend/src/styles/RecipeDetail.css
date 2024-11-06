@@ -1,0 +1,161 @@
+/* General Styles */
+.homepage {
+    font-family: Arial, sans-serif;
+  }
+  
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px;
+    background-color: #f8f8f8;
+  }
+  
+  .logo h1 {
+    margin: 0;
+  }
+  
+  .search-bar {
+    display: flex;
+  }
+  
+  .search-input {
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+  }
+  
+  .search-button {
+    padding: 10px;
+    border: none;
+    background-color: #007bff;
+    color: white;
+    border-radius: 5px;
+    cursor: pointer;
+  }
+  
+  .login-signup button {
+    margin-left: 10px;
+  }
+  
+  .content {
+    display: flex;
+    padding: 20px;
+  }
+  
+  .filters {
+    width: 25%;
+    padding-right: 20px;
+  }
+  
+  .recipes {
+    width: 75%;
+  }
+  
+ /* Recipe Image and Info Container */
+ .recipe-image-info {
+    display: flex;
+    align-items: flex-start;
+    gap: 40px; /* Increased space between the image and info */
+    margin-bottom: 20px;
+  }
+  
+  .recipe-image {
+    width: 430px;
+    height: auto;
+    border-radius: 5px;
+    object-fit: cover;
+  }
+  
+  .recipe-info {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+  }
+  
+  .recipe-info p {
+    margin: 10px 0;
+    font-size: 1em;
+    color: #555;
+  }
+  .button-section {
+    display: flex;
+    gap: 15px; /* Add space between buttons */
+    margin-top: 15px;
+}
+
+.button-section button {
+    background-color: green;        /* Green background color */
+    color: white;                   /* White text color */
+    border: none;                   /* Remove default border */
+    border-radius: 25px;            /* Make the button oval */
+    padding: 10px 20px;             /* Add some padding for better size */
+    cursor: pointer;                /* Change cursor to pointer on hover */
+    transition: background-color 0.3s; /* Smooth transition for hover effect */
+}
+
+.button-section button:hover {
+    background-color: darkgreen; /* Darker shade on hover */
+}
+  
+  /* Recipe Content Styles */
+  .recipe-content {
+    display: flex;             /* Use flexbox for side by side layout */
+    justify-content: space-between; /* Distribute space between elements */
+  }
+  
+  .ingredients,
+  .directions {
+    width: 45%;               /* Set a width for both sections */
+  }
+  
+  /* Table Styles */
+  table {
+    width: 100%;              /* Make the table full width */
+    border-collapse: collapse; /* Collapse borders for a cleaner look */
+  }
+  
+  th, td {
+    border: 1px solid #ddd;   /* Light border for table cells */
+    padding: 8px;             /* Padding for table cells */
+    text-align: left;         /* Align text to the left */
+  }
+  
+  th {
+    background-color: #f2f2f2; /* Light grey background for header */
+  }
+  
+  .footer {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px;
+    background-color: #f8f8f8;
+  }
+  .directions ol {
+    padding-left: 20px; /* Adjust as needed, reduce or set to 0 */
+    margin-left: 0; /* Aligns the bullet points to the left */
+}
+
+.directions li {
+    text-align: left; /* Ensures text is aligned to the left */
+    padding-left: 0; /* Optional: remove additional padding */
+     margin-bottom: 10px; /* Add space between each bullet point */
+      
+}
+.save-list-btn {
+    background-color: #28a745; /* Green color to match other buttons */
+    color: white;
+    border: none;
+    border-radius: 5px;
+    padding: 10px 20px;
+    margin-top: 15px;
+    margin-left: 105px; /* Space above the button */
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+    display: block;
+    width: fit-content;
+  }
+  
+  .save-list-btn:hover {
+    background-color: #218838; /* Darker green on hover */
+  }
