@@ -78,6 +78,10 @@ const HomePage = () => {
 
       navigate('/ListOfRecipes');
   };
+  const navigateRecipeDetails = () => {
+
+      navigate('/RecipeDetail');
+  };
 
   return (
     <div className="homepage">
@@ -206,14 +210,18 @@ const HomePage = () => {
             {results.length > 0
               ? results.map((result, index) => (
                   <div key={index} className="recipe-item">
-                    <div className="recipe-card"></div>
-                    <div className="recipe-name">{result.name}</div>
+                    <button className="clickable-area" onClick={() => navigateRecipeDetails(result)}>
+                      <div className="recipe-card"> </div>
+                      <div className="recipe-name">{result.name}</div>
+                    </button>
                   </div>
                 ))
               : recommendedRecipes.map((recipe, index) => (
                   <div key={index} className="recipe-item">
-                    <div className="recipe-card"></div>
-                    <div className="recipe-name">{recipe.name}</div>
+                    <button className="clickable-area" onClick={() => navigateRecipeDetails(recipe)}>
+                      <div className="recipe-card"></div>
+                      <div className="recipe-name">{recipe.name}</div>
+                    </button>
                   </div>
                 ))}
           </div>
@@ -225,8 +233,10 @@ const HomePage = () => {
               <div className="recipes-grid">
                 {trendingRecipes.map((recipe, index) => (
                   <div key={index} className="recipe-item">
-                    <div className="recipe-card"></div>
-                    <div className="recipe-name">{recipe.name}</div>
+                    <button className="clickable-area" onClick={() => navigateRecipeDetails(recipe)}>
+                      <div className="recipe-card"></div>
+                      <div className="recipe-name">{recipe.name}</div>
+                    </button>
                   </div>
                 ))}
               </div>
