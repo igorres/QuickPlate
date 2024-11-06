@@ -1,4 +1,5 @@
 const db = require('./db'); 
+const recipe = require('./modules/Recipe');
 
 
 const username = 'testuser';
@@ -6,25 +7,45 @@ const password = 'testpassword';
 const email = 'test@example.com';
 const firstName = 'Ray';
 const lastName = 'L';
+const data = {
+    username: username, 
+    password: password, 
+    email: email,
+    firstName: firstName,
+    lastName:lastName
+}
+const info={
+    exclude: ['peanut', 'dairy'],
+    include: ['chicken', 'Sugar'],
+    difficulty: 'med'
+}
 
-db.updateRecordByID(
-    'RegisteredUser',
-    ['username', 'password', 'first_name', 'last_name'],
-    ['pw','e','f','l'],
-    ['user_id = 0'],
+recipe.search(info, 
     (err, result) => {
         if (err) {
-            console.error('Update failed:', err);
+            console.error('failed:', err);
             return;
         }
-        console.log('Update successful:', result);
+        console.log('successful:', result);
     }
 )
+
+// db.updateRecordByID(
+//     'RegisteredUser',
+//     ['username', 'password', 'first_name', 'last_name'],
+//     ['pw','e','f','l'],
+//     ['user_id = 0'],
+//     (err, result) => {
+//         if (err) {
+//             console.error('Update failed:', err);
+//             return;
+//         }
+//         console.log('Update successful:', result);
+//     }
+// )
 // db.insertRecord(
 //     'RegisteredUser',                          // Table name
-//     'username, password, email, first_name, last_name',  // Fields
-//     '?, ?, ?, ?, ?',                            // Placeholders
-//     [username, password, email, firstName, lastName],    // Values
+//     data,                            // Placeholders
 //     (err, result) => {
 //         if (err) {
 //             console.error('Insert failed:', err);

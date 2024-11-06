@@ -28,15 +28,27 @@ connection.connect(function(error) {
   console.log('Connected to database.');
 });
 
-function insertRecord(tableName, fields, placeholders, values, callback) {
-  let query = `INSERT INTO ${tableName} (${fields}) VALUES (${placeholders})`;
+function insertRecord(tableName, data, callback) {
+  let fields = [];
+  let values = [];
+  let placeholders = [];
+
+  for (let keyValues of Object.entries(data)) {
+    console.log(keyValues)
+    fields.push(keyValues[0]); 
+    values.push(keyValues[1]);            
+    placeholders.push('?');
+  }
   
-  connection.query(query, values, (error, result) => {
-    if (error) {
-      return callback(error, null);
-    }
-    callback(null, result.insertId);  // return the object's ID
-  });
+  let query = `INSERT INTO ${tableName} (${fields.join(', ')}) VALUES (${placeholders.join(', ')})`;
+  console.log(query)
+  return callback(null, 1);
+  // connection.query(query, values, (error, result) => {
+  //   if (error) {
+  //     return callback(error, null);
+  //   }
+  //   callback(null, result.insertId);  // return the object's ID
+  // });
 }
 
 function deleteRecordByID(tableName, fieldName, id, callback) {
