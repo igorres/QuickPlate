@@ -67,24 +67,3 @@ export const sendPasswordResetEmail = async (email) => {
 };
 
 
-// Function to update password
-export const updatePassword = async (newPassword, token) => {
-  try {
-    const response = await fetch(`${apiUrl}/reset-password`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ newPassword, token }), // Send new password and token
-    });
-
-    if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(errorData.message || "Failed to update password");
-    }
-
-    return await response.json(); // Return response if successful
-  } catch (error) {
-    throw new Error(error.message || "Something went wrong while updating the password.");
-  }
-};
