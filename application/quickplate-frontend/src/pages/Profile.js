@@ -47,7 +47,7 @@ const Profile = () => {
       {/* Body */}
 
         <body className="content-box">
-            {/* Filters Section */}
+            {/* Profile Card */}
             <div class="profile-card">
                 <img src="default-profile.jpg" alt="Profile Picture" id="profile-picture" />
 
@@ -61,29 +61,33 @@ const Profile = () => {
             </div>
 
 
-            <div class="user-bio">
+            <div className="container">
+                <div class="user-bio">
 
-                <label for="bio">Bio:</label>
-                <p id="bio-section" name="bio">This is an example of a user's bio for our prototype</p>
-            </div>
-
-
-            <div class="user-recipes">
-                <label for="uploaded"> Recipes Uploaded: </label>
-                <button class="upload-button">Upload</button>
-
-                <p id="upload-section" name="uploaded">List of Recipe uploaded by user are listed in this area...</p>
-
-            </div>
+                    <label for="bio">Bio:</label>
+                    <p id="bio-section" name="bio">This is an example of a user's bio for our prototype</p>
+                </div>
 
 
-            <div class="favorites">
-                <label for="favorited">Favorites: </label>
-                <ul>
-                    <li>Recipe #1: </li>
-                    <li>Recipe #2: </li>
-                    <li>Recipe #3: </li>
-                </ul>
+                <div class="user-recipes">
+                    <label for="uploaded"> Recipes Uploaded: </label>
+                    <Link to="/UploadRecipe">
+                        <button class="upload-button">Upload</button>
+                    </Link>
+
+                    <p id="upload-section" name="uploaded">List of Recipe uploaded by user are listed in this area...</p>
+
+                </div>
+
+
+                <div class="favorites">
+                    <label for="favorited">Favorites: </label>
+                    <ul>
+                        <li>Recipe #1: </li>
+                        <li>Recipe #2: </li>
+                        <li>Recipe #3: </li>
+                    </ul>
+                </div>
             </div>
       </body>
 
