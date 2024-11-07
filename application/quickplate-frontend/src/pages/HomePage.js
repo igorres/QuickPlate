@@ -1,8 +1,12 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import {useNavigate} from 'react-router-dom';
 import "../styles/HomePage.css";
 
 const HomePage = () => {
+
+  const navigate = useNavigate();
+
   const [query, setQuery] = useState("");
   const [recommendedRecipes] = useState([
     { name: "Smashed Potato", tags: ["Birthday"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "Most Liked Recipe" },
@@ -70,6 +74,15 @@ const HomePage = () => {
     setSearchInfo("Please search a recipe or choose an easy-to-cook meal below...");
   };
 
+  const navigateLoR = () => {
+
+      navigate('/ListOfRecipes');
+  };
+  const navigateRecipeDetails = () => {
+
+      navigate('/RecipeDetail');
+  };
+
   return (
     <div className="homepage">
       {/* Header */}
@@ -85,7 +98,7 @@ const HomePage = () => {
             onChange={(e) => setQuery(e.target.value)}
             className="search-input"
           />
-          <button onClick={handleSearch} className="search-button">
+          <button onClick={navigateLoR} className="search-button">
             🔍
           </button>
         </div>
@@ -197,14 +210,18 @@ const HomePage = () => {
             {results.length > 0
               ? results.map((result, index) => (
                   <div key={index} className="recipe-item">
-                    <div className="recipe-card"></div>
-                    <div className="recipe-name">{result.name}</div>
+                    <button className="clickable-area" onClick={() => navigateRecipeDetails(result)}>
+                      <div className="recipe-card"> </div>
+                      <div className="recipe-name">{result.name}</div>
+                    </button>
                   </div>
                 ))
               : recommendedRecipes.map((recipe, index) => (
                   <div key={index} className="recipe-item">
-                    <div className="recipe-card"></div>
-                    <div className="recipe-name">{recipe.name}</div>
+                    <button className="clickable-area" onClick={() => navigateRecipeDetails(recipe)}>
+                      <div className="recipe-card"></div>
+                      <div className="recipe-name">{recipe.name}</div>
+                    </button>
                   </div>
                 ))}
           </div>
@@ -216,8 +233,10 @@ const HomePage = () => {
               <div className="recipes-grid">
                 {trendingRecipes.map((recipe, index) => (
                   <div key={index} className="recipe-item">
-                    <div className="recipe-card"></div>
-                    <div className="recipe-name">{recipe.name}</div>
+                    <button className="clickable-area" onClick={() => navigateRecipeDetails(recipe)}>
+                      <div className="recipe-card"></div>
+                      <div className="recipe-name">{recipe.name}</div>
+                    </button>
                   </div>
                 ))}
               </div>

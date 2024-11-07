@@ -1,6 +1,8 @@
 import React, { useState } from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const IngredientList = () => {
+    const navigate = useNavigate();
 
     const initialIngredients = [ 
         { id: 1, name: 'Eggs', quantity: 2 }, 
@@ -16,15 +18,9 @@ const IngredientList = () => {
 
         setIngredients((prevIngredients) =>
             prevIngredients.map((ingredient) =>
-                ingredients.id === id ? {...ingredient, quantity: value} : ingredient
+                ingredient.id === id ? {...ingredient, quantity: value} : ingredient
             )
         );
-    };
-
-    const addIngredient = () => {
-
-        const newIngredient = { id: Date.now(), name: '', quantity: 1 };
-        setIngredients([...ingredients, newIngredient]);
     };
 
     const handleNameChange = (id, value) => {
@@ -38,12 +34,23 @@ const IngredientList = () => {
         );
     };
 
+    const navigateHome = () => {
+
+        navigate('/');
+    };
+
+    const navigateProfile = () => {
+
+        navigate('/Profile');
+    };
+
     return (
 
         <div className="ingredient-list">
             <header className="header">
-                <div className="logo">QuickPlate</div>
+                <div className="logo" /* onClick={navigateHome} style={{ cursor: *pointer* }} */>QuickPlate</div>
                 <h2>List of Needed Ingredients</h2>
+                <button  className="exit-button" /*style={{ position: *absolute*, top: *10px*, right: *10px*}}*/> x </button>
             </header>
 
             <div className="ingredients-table">
@@ -72,13 +79,6 @@ const IngredientList = () => {
                     </div>
                 ))}
                 
-            </div>
-
-            <button onClick={addIngredient} className="add-more-button">Add more</button>
-
-            <div className="action-buttons">
-                <button className="cancel-button">Cancel</button>
-                <button className="save-button">Save List</button>
             </div>
 
         </div>

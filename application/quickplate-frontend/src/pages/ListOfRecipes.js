@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 
 const FilterSection = () => {
 
@@ -28,17 +29,22 @@ const FilterSection = () => {
                 <label><input type="checkbox" /> Hard</label>
             </div>
 
+            <div className="filter-group">
+                <h4>Time</h4>
+                <label><input type="checkbox" /> &lt; 15 minutes</label>
+                <label><input type="checkbox" /> &gt; 15 minutes</label>
+            </div>
+
             <div className="filter-group"> 
                 <h4>Ratings</h4>
-                <label><input type="checkbox" /> High to Low</label>
-                <label><input type="checkbox" /> Low to High</label>
+                <label><input type="checkbox" />Most Liked Recipes</label>
             </div>
 
         </aside>
     );
 };
 
-const RecipeItem = () => {
+const RecipeItem = ({ onViewClick }) => {
 
     return (
         <div className="recipe-item"> 
@@ -46,7 +52,7 @@ const RecipeItem = () => {
             <div className="recipe-details">
                 <h4> Recipe Name</h4>
                 <p>Prep Time | Difficulty | Likes</p>
-                <button className="view-button">View</button>
+                <button className="view-button" onClick={onViewClick}>View</button>
             </div>
         </div>
     );
@@ -54,14 +60,36 @@ const RecipeItem = () => {
 
 const RecipeList = () => {
 
+    const navigate = useNavigate();
+
+    const handleViewClick = () => {
+
+        navigate('/RecipeDetail');
+    };
+
+    const handleLoginClick = () => {
+
+        navigate('/Login');
+    };
+
+    const handleSignUpClick = () => {
+
+        navigate('/SignUp');
+    };
+
+    const handleLogoClick = () => {
+
+        navigate('/');
+    };
+
     return (
 
         <div className="recipe-list-page">
             <header className="header">
-                <div className="logo">Quickplate</div>
+                <div className="logo" onClick={handleLogoClick}>Quickplate</div>
                 <input type="text" placeholder="Search your next meal here..." className="search-bar" />
-                <button className="login-button">Login</button>
-                <button className="signup-button">Sign up</button>
+                <button className="login-button" onClick={handleLoginClick}>Login</button>
+                <button className="signup-button" onClick={handleSignUpClick}>Sign up</button>
             </header>
 
             <div className="content">
@@ -72,7 +100,7 @@ const RecipeList = () => {
                     <h2>Recipe search results:</h2>
                     <div className="recipe-items">
                         {[...Array(7)].map((_, index) => (
-                            <RecipeItem key={index} />
+                            <RecipeItem key={index} onViewClick={handleViewClick} />
                         ))}
                     </div>
                     <button className="load-more-button">Load More</button>
