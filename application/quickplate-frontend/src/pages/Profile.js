@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
+import {useNavigate} from 'react-router-dom';
 import "../styles/Profile.css";
 
 
@@ -12,6 +13,9 @@ const Profile = () => {
     "",
     "Favorites",
   ]);  // State for appliance filters
+
+  const navigate = useNavigate();
+
   const [applianceFilter, setApplianceFilter] = useState([]);
 
   // Handle search submissions based on both query and filters
@@ -20,6 +24,18 @@ const Profile = () => {
 
     // If user uses filters
   };
+
+  const navigateLoR = () => {
+
+    navigate('/ListOfRecipes');
+  };
+
+  const navigateUpload = () => {
+
+    navigate('/UploadRecipe');
+};
+
+
 
   return (
     <div className="profile">
@@ -35,9 +51,9 @@ const Profile = () => {
             onChange={(e) => setQuery(e.target.value)}
             className="search-input"
           />
-          <button onClick={handleSearch} className="search-button">
-            🔍
-          </button>
+            <button onClick={navigateLoR} className="search-button">
+                🔍
+            </button>
         </div>
         <div className="login-signup">
             <h3 className="profile_name">Profile Name</h3>
@@ -49,13 +65,19 @@ const Profile = () => {
         <body className="content-box">
             {/* Profile Card */}
             <div class="profile-card">
-                <img src="default-profile.jpg" alt="Profile Picture" id="profile-picture" />
+                <img src="https://t4.ftcdn.net/jpg/00/64/67/63/360_F_64676383_LdbmhiNM6Ypzb3FM4PPuFP9rHe7ri8Ju.jpg" alt="Profile Picture" id="profile-picture" />
 
                 <h2 id="username">Username</h2>
 
                 <div className="personalInfo">
-                    <label for="personal-info">Personal info: </label>
-                    <p id="info" name="personal-info">Name: </p>
+                    <div class="personal">
+                        <label for="personal-info">Personal info: </label>
+                    </div>
+                    <p id="info" name="personal-info">Name: John Roberts</p>
+                    <p id="info">Age: 34</p>
+                    <p id="info">Gender: Male</p>
+                    <p id="info">Occupation: Chief</p>
+                    <p id="info">Email: jrobert@example.com</p>
 
                 </div>
             </div>
@@ -71,9 +93,8 @@ const Profile = () => {
 
                 <div class="user-recipes">
                     <label for="uploaded"> Recipes Uploaded: </label>
-                    <Link to="/UploadRecipe">
-                        <button class="upload-button">Upload</button>
-                    </Link>
+
+                    <button onClick={navigateUpload} class="upload-button">Upload</button>
 
                     <p id="upload-section" name="uploaded">List of Recipe uploaded by user are listed in this area...</p>
 
@@ -81,12 +102,10 @@ const Profile = () => {
 
 
                 <div class="favorites">
-                    <label for="favorited">Favorites: </label>
-                    <ul>
-                        <li>Recipe #1: </li>
-                        <li>Recipe #2: </li>
-                        <li>Recipe #3: </li>
-                    </ul>
+                    <label for="favorited" id="header">Favorites: </label>
+                    <Link to="/RecipeDetail">
+                        <p class="recipe-list">All Favorite marked Recipes are listed here...</p>
+                    </Link>
                 </div>
             </div>
       </body>
