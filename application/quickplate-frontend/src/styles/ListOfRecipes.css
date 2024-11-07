@@ -1,142 +1,124 @@
-/* General Styling */
-body,
-html {
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
-  box-sizing: border-box;
-}
-
-.homepage {
-  display: flex;
-  flex-direction: column;
-  height: 100vh;
-  overflow-x: hidden;
-}
-
-.search-bar {
-  display: flex;
-  flex-grow: 1;
-  margin-left: 80px;
-  margin-right: 50px;
-  align-items: center;
-}
-
-.search-input {
-  flex-grow: 1;
-  padding: 10px;
-  margin-left: 100px;
-  border-radius: 5px;
-  border: 1px solid #ccc;
-}
-
-.search-button {
-  background-color: #b3e0ff;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  width: 40px;
-  height: 35px;
-}
-
-.search-button:hover {
-  background-color: #b3e0ff;
-}
-
-
-.recipedetail,
-.login-btn,
-.signup-btn
-{
-  padding: 10px 20px;
-  background-color: #28a745;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  margin-right: 50px;
-  height: 35px;
-  cursor: pointer;
-}
-
-/* .login-btn:hover,
-.signup-btn:hover {
-  background-color: #218838;
-} */
-/* 
-/* Content Section */
-.content {
-  display: flex;
-  flex-grow: 1;
-  padding: 20px;
-  /* width: 100%; */
-}
-
-/* Filters Section */
-.filters {
-  width: 250px;
-  background-color: #f1f1f1;
-  padding: 20px;
-  margin-right: 20px;
-  border-radius: 5px;
-}
-
-.filter-header {
+.header {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 15px;
+  padding: 10px 20px;
+  position: relative;
 }
 
-.clear-btn {
-  background-color: transparent;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  padding: 5px 10px;
-  font-size: 12px;
+.logo {
+  font-size: 24px;
   cursor: pointer;
+  color: var(--accent-dark);
 }
 
-.clear-btn:hover {
+.search-bar {
+ display: flex;
+ flex-grow: 1;
+ margin-left: 80px;
+ margin-right: 50px;
+ align-items: center;
+}
+
+
+.search-input {
+ flex-grow: 1;
+ padding: 10px;
+ margin-left: 100px;
+ border-radius: 5px;
+ border: 1px solid #ccc;
+}
+
+.search-button {
+ background-color: #b3e0ff;
+ border: none;
+ border-radius: 5px;
+ cursor: pointer;
+ width: 40px;
+ height: 35px;
+}
+
+.search-button:hover {
+ background-color: #b3e0ff;
+}
+
+.login-btn,
+.signup-btn
+{
+ padding: 10px 20px;
+ background-color: #28a745;
+ color: white;
+ border: none;
+ border-radius: 5px;
+ margin-right: 50px;
+ height: 35px;
+ cursor: pointer;
+}
+
+.login-button:hover, .signup-button:hover {
   background-color: #ddd;
 }
 
-.filter-group {
-  margin-bottom: 20px;
+.recipe-results {
+
+  width: 100%;
 }
 
-.filter-group h4 {
+/* Style for individual recipe items */
+.recipe-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  margin-bottom: 10px;
+  width: 100%;
+  border: 1px solid #ccc;  /* Outline around each recipe item */
+  border-radius: 8px;
+  background-color: #ffffff;
+  box-shadow: 0px 2px 4px rgba(0, 0, 0, 0.1); /* Optional for a slight shadow */
+  box-sizing: border-box;
+}
+
+.recipe-left {
+
+  display: flex;
+  alighn-items: center;
+}
+
+.recipe-thumbnail {
+  width: 80px;  /* Adjust size as needed */
+  height: 80px;
+  background-color: #f0f0f0;
+  border-radius: 5px;
+  margin-right: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.recipe-details h4 {
+
   margin: 0;
   font-size: 18px;
   font-weight: bold;
-  color: #333;
-  margin-bottom: 10px;
 }
 
-.filter-group label {
-  display: flex;
-  align-items: center;
-  font-size: 16px;
-  margin-bottom: 8px;
+.recipe-details {
+  flex-grow: 1;
 }
 
-.filter-group input[type="checkbox"] {
-  margin-right: 8px;
+.view-button {
+  padding: 5px 10px;
+  background-color: #4CAF50;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 14px;
+}
+
+.view-button:hover {
+  background-color: #45a049;
 }
 
 
-/* Footer Section */
-.footer {
-    background-color: #343a40;
-    color: white;
-    padding: 20px;
-    display: flex;
-    justify-content: space-around;
-    align-items: center;
-    border-top: 1px solid #ccc; /* Optional border for separation */
-  }
-  
-  .footer a {
-    color: white;
-    text-decoration: none;
-    font-weight: bold; /* Makes the text more prominent */
-  }
