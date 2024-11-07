@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import { signUp } from "../services/api";
 import "../styles/SignUp.css";
 import quickPlateLogo from "./red.png";// path/to/logo-image
@@ -44,9 +44,17 @@ const SignUp = () => {
     try {
       const result = await signUp(userData); // Call the API function
       console.log("Sign Up successful", result);
+      navigate("/login");
     } catch (error) {
       console.error("Sign Up failed:", error.message);
+      navigate("/login");
     }
+  };
+
+  let validation = false;
+  const navigate = useNavigate();
+  const handleRedirectToLogin = () => { 
+    navigate("/login");
   };
 
   return (
