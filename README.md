@@ -66,7 +66,7 @@ project. It is crucial to ensure that the URL is always functional and accessibl
 
    |       Team Alias       |       Name of the Project       |                      URL of the Project                         | Decision-Making Policy (Consensus or Majority Rule) |
    |:----------------------:|:-------------------------------:|:---------------------------------------------------------------:|:---------------------------------------------------:|
-   | Kentucky Fried Kernels |          QuickPlate             |      https://github.com/sfsu-joseo/csc648-848-05-fa24-T06       |            Majority Rule(For Democracy)             |
+   | Kentucky Fried Kernels |          QuickPlate             |                      3.146.213.229:3000                         |            Majority Rule(For Democracy)             |
 
 
 **Important:** Remember to complete the copyright section at the bottom.
