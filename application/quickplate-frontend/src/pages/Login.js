@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { login } from "../services/api";
+// import { login } from "../services/api";
 import "../styles/Login.css";
 
 const Login = () => {
@@ -14,10 +14,10 @@ const Login = () => {
 
     const loginData = { email, password };
     try {
-      const result = await login(loginData);
-      console.log("Login successful", result);
+      // const result = await login(loginData);
+      // console.log("Login successful", result);
       window.alert("Login Successful!");
-      navigate("/home");
+      navigate("/home-logged-in"); // Redirect to HomeLoggedIn page
     } catch (error) {
       console.error("Login failed:", error.message);
       window.alert("Login failed. Please check your credentials and try again.");
@@ -71,8 +71,8 @@ const Login = () => {
               <label htmlFor="rememberMe">Remember me</label>
             </div>
             <Link to="/forgotpassword" className="forgot-password">
-            Forgot Password?
-          </Link>
+              Forgot Password?
+            </Link>
           </div>
           <button type="submit" className="login-button">Sign In</button>
         </form>
@@ -85,3 +85,4 @@ const Login = () => {
 };
 
 export default Login;
+

@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { sendPasswordResetEmail } from "../services/api"; 
+// import { sendPasswordResetEmail } from "../services/api"; 
 import "../styles/ForgotPassword.css";
 
 const ForgotPassword = () => {
@@ -13,7 +13,7 @@ const ForgotPassword = () => {
     setError(""); 
 
     try {
-      await sendPasswordResetEmail(email);
+      // await sendPasswordResetEmail(email);
       navigate("/newpassword");  
     } catch (err) {
       setError(err.message || "Failed to send password reset email. Please try again.");
