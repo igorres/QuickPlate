@@ -1,59 +1,158 @@
-/* src/styles/UploadRecipe.css */
+/* Header & Footer */
+.homepage {
+    font-family: Arial, sans-serif;
+}
 
-.upload-recipe-content {
-    flex-grow: 1;
+.header {
     display: flex;
-    flex-direction: column;
+    justify-content: space-between;
     align-items: center;
     padding: 20px;
-    background-color: #fafafa;
-  }
-  
-  .upload-recipe-form {
-    width: 80%;
-    max-width: 600px;
+    background-color: #f8f8f8;
+}
+
+.logo h1 {
+    margin: 0;
+}
+
+.search-bar {
     display: flex;
-    flex-direction: column;
-    gap: 15px;
-    padding: 20px;
-    background-color: #ffffff;
-    border-radius: 10px;
-    box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
-  }
-  
-  .upload-recipe-form label {
-    font-size: 16px;
-    font-weight: bold;
-    color: #333;
-  }
-  
-  .upload-recipe-form input[type="text"],
-  .upload-recipe-form textarea,
-  .upload-recipe-form input[type="file"] {
-    width: 100%;
+}
+
+.search-input {
     padding: 10px;
     border: 1px solid #ccc;
     border-radius: 5px;
-    font-size: 14px;
-  }
-  
-  .upload-recipe-form textarea {
-    height: 100px;
-    resize: vertical;
-  }
-  
-  .submit-button {
-    padding: 10px 20px;
-    background-color: #28a745;
-    color: white;
+}
+
+.search-button {
+    padding: 10px;
     border: none;
+    background-color: #007bff;
+    color: white;
     border-radius: 5px;
     cursor: pointer;
-    font-size: 16px;
-    margin-top: 10px;
-  }
-  
-  .submit-button:hover {
-    background-color: #218838;
-  }
+}
+
+.footer {
+    display: flex;
+    justify-content: space-around;
+    padding: 10px;
+    background-color: #f8f8f8;
+}
+
+/*************************************** Body ********************************************/
+.uploadRecipe-container {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-template-areas: 
+        "info       info        upload"
+        "ingredient instruction upload"
+        "submit     submit      submit";
+    gap: 5px; 
+    width: 80%;
+    max-width: 1200px;
+    min-width: 1000px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* section style */
+.uploadRecipe-section {
+    background-color: #fff;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+/* info style */
+#uploadRecipe-info-section {
+    grid-area: info;
+    text-align: center;
+    justify-content: center;
+}
+
+.uploadRecipe-info-row {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    margin-bottom: 10px;
+}
+.uploadRecipe-info-row input {
+    border-radius: 15px;
+}
+
+
+/* ingredient style */
+#uploadRecipe-ingredient-section {
+    grid-area: ingredient;
+}
+
+.uploadRecipe-ingredient-row {
+    display: flex;
+    align-items: center;
+    gap: 10px; 
+    margin-bottom: 10px;
+}
+
+.uploadRecipe-ingredient-row h2{padding: 10px;}
+.uploadRecipe-ingredient-row h2.unit{padding-right: 85px;}
+.uploadRecipe-ingredient-row input{
+    padding: 10px;
+    border-radius: 15px;
+}
+.uploadRecipe-ingredient-row .name {width: 250px;}
+.uploadRecipe-ingredient-row .amount {width: 100px;}
+.uploadRecipe-ingredient-row .unit {width: 50px;}
+
+/* instruction style */
+#uploadRecipe-instruction-section {
+    grid-area: instruction;
+}
+
+.uploadRecipe-instruction-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    /* padding-right: 10px; */
+    gap: 10px;
+}
+
+.uploadRecipe-instruction-column {
+    display: flex;
+    flex-direction: column;
+    /* width: 1000px; */
+}
+
+.uploadRecipe-instruction-column textarea {
+    width: auto;
+    border-radius: 15px;
+}
+
+
+/* upload style */
+#uploadRecipe-upload-section {
+    grid-area: upload;
+}
+
+/* difficulty section style */
+.difficulty-section {
+
+}
+
+/* submit style */
+#uploadRecipe-submit-section {
+    grid-area: submit;
+    display: flex;
+    justify-content: center;
+}
+
+.uploadRecipe-submit-row {
+    display: flex;
+    justify-content: center;
+    gap: 10px; 
+    width: 100%;
+    margin-bottom: 10px;
+}
+
   
