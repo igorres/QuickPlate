@@ -37,17 +37,34 @@
   background-color: #b3e0ff;
 }
 
-
-
-
 .profile_name{
-  padding: 10px 20px;
-  background-color: #80e8f5;
-  color: white;
+  text-align: center;
+  color: rgb(0, 0, 0);
   border: none;
   border-radius: 5px;
   margin-right: 50px;
   height: 25px;
+}
+
+.dropdown{
+    display: none;
+    border-style: solid;
+    width: 100px;
+    margin-top: 10px;
+    background-color: rgb(225, 223, 223);
+}
+
+.dropdown a{
+    display: flex;
+    text-align: center;
+    margin-left: 15px;
+    color: black;
+    text-decoration: none;
+    border-radius: 5px;
+}
+
+.show{
+    display: block;
 }
 
 /* Content Section */
@@ -55,20 +72,18 @@
   display: flex;
   justify-content: center;
   padding: 20px;
-  background-color: gray;
+  background-color: white;
+  border-style: solid;
+  border-color: #343a40;
   height:100%;
   margin-bottom: 10px;
   margin-left: 10px;
   margin-right: 10px;
-  
-  /* width: 100%; */
 }
 
 /* DONE */
 label {
-    /* display: flex; Make label take a full line */
-    font-weight: bold; /* Bold font for the label */
-    background-color: white;
+    font-weight: bold;
     width: 50%;
     height: 20px;
     margin-top: 10px;
@@ -82,17 +97,17 @@ label {
     background-color: white;
     border-radius: 5px;
     font-size: 16px;
-    width: 1000px;
+    width: 995px;
     height: 150px;
-    box-sizing: border-box; /* Ensures padding and borders don't affect width */
+    box-sizing: border-box;
     border: 1px solid rgb(0, 0, 0);
     grid-column: span 2;
 }
 
 .container{
     display: grid;
-    grid-template-columns: 1fr 1fr; /* 2 equal columns */
-    grid-template-rows: auto auto; /* 2 rows */
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto;
 }
 
 #upload-section{
@@ -108,7 +123,6 @@ label {
     padding-right: 5px;
     border: 1px solid rgb(0, 0, 0);
     margin: 0;
-    /* box-sizing: border-box; Ensures padding and borders don't affect width */
 }
 
 
@@ -138,50 +152,73 @@ label {
 
 
 .favorites{
-    /* display: flex; */
     display: grid;
     position: relative;
     border: 1px solid rgb(0, 0, 0);
-    width: 200px;
-    height: 225px;
+    margin-top: 10px;
+    width: 190px;
+    height: 280px;
     border-spacing: 10px;
-    background-color: #b3e0ff;
+    background-color: white;
     grid-column: 2;
+    margin-right: 5px;
+    margin-left: 5px;
 }
 
+.recipe-list{
+    padding: 10px;
+    margin-top: 0;
+}
+
+#header{
+    padding-top: 10px;
+    padding-left: 10px;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 16px;
+    width: 150px;
+}
+
+
+
 .profile-card{
-    background-color: #ccc;
     display: flex;
     flex-direction: column;
     align-items: center;
-    border-style: solid;
     width: 350px;
     margin-bottom: 3px;
     margin-right: 10px;
 }
 
-
-
 .personalInfo{
-    /* display: flex;
-    margin-top: 15%;
-    background-color: white; */
     display: flex;
-    margin-top: 40%;
+    flex-direction: column;
+    margin-top: 30px;
     margin-left: 5px;
     margin-right: 5px;
     width: 160px;
-    height: 50%;
+    height: 255px;
     border-spacing: 10px;
     padding-bottom: 10px;
     padding-right: 10px;
-    background-color: #b3e0ff;
+    background-color: #ffffff;
+    border-style: solid;
+    border-color: #343a40;
+}
+
+#profile-picture{
+    height: 100px;
+    margin-top: 25px;
 }
 
 #info{
-    text-align: start;
+    display: inline-block;
+    text-align: left;
+    font-size: 15px;
+    padding-left: 5px;
+    margin-top: 5px;
+    margin-bottom: 5px;
 }
-
 
 
 /* Footer Section */
