@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { updatePassword } from "../services/api";  
+// import { updatePassword } from "../services/api";
 import "../styles/NewPassword.css";
 
 const NewPassword = () => {
@@ -9,7 +9,7 @@ const NewPassword = () => {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [popupVisible, setPopupVisible] = useState(false);
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -20,12 +20,12 @@ const NewPassword = () => {
     }
 
     try {
-      const newPasswordData = { newPassword };  
-      const response = await updatePassword(newPasswordData);
-      console.log("Password updated successfully:", response);
+      const newPasswordData = { newPassword };
+      // const response = await updatePassword(newPasswordData);
+      // console.log("Password updated successfully:", response);
       setMessage("Your password has been successfully reset.");
       setError("");
-  
+
       setPopupVisible(true);
     } catch (err) {
       console.error("Error updating password:", err);
@@ -33,10 +33,9 @@ const NewPassword = () => {
     }
   };
 
-  
   const handlePopupClose = () => {
-    setPopupVisible(false); 
-    navigate("/login");  
+    setPopupVisible(false);
+    navigate("/login");
   };
 
   return (
@@ -61,7 +60,10 @@ const NewPassword = () => {
       {/* Main Content */}
       <main className="new-password-container">
         <h2>Create Your New Password</h2>
-        <p>Use a secure password such as using a combination of letters, numbers, and symbols.</p>
+        <p>
+          Use a secure password such as using a combination of letters, numbers,
+          and symbols.
+        </p>
         <form onSubmit={handleSubmit}>
           <div className="new-password-field">
             <label htmlFor="newPassword">New Password</label>
@@ -85,7 +87,9 @@ const NewPassword = () => {
               required
             />
           </div>
-          <button type="submit" className="new-password-button">Submit</button>
+          <button type="submit" className="new-password-button">
+            Submit
+          </button>
         </form>
         {error && <p className="error-message">{error}</p>}
       </main>

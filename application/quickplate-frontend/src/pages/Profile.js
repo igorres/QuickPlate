@@ -33,8 +33,11 @@ const Profile = () => {
   const navigateUpload = () => {
 
     navigate('/UploadRecipe');
-};
+  };
 
+  function dropDownMenu(){
+    document.getElementById("options").classList.toggle("show");
+  };
 
 
   return (
@@ -56,7 +59,11 @@ const Profile = () => {
             </button>
         </div>
         <div className="login-signup">
-            <h3 className="profile_name">Profile Name</h3>
+            <button onClick={dropDownMenu} className="profile_name">Profile Name</button>
+            <div id="options" className="dropdown">
+                <a href="/Profile">Profile</a>
+                <a href="/">Logout</a>
+            </div>
         </div>
       </header>
 
@@ -65,10 +72,8 @@ const Profile = () => {
         <body className="content-box">
             {/* Profile Card */}
             <div class="profile-card">
-                <img src="https://t4.ftcdn.net/jpg/00/64/67/63/360_F_64676383_LdbmhiNM6Ypzb3FM4PPuFP9rHe7ri8Ju.jpg" alt="Profile Picture" id="profile-picture" />
-
+                <img src="https://t4.ftcdn.net/jpg/00/64/67/63/360_F_64676383_LdbmhiNM6Ypzb3FM4PPuFP9rHe7ri8Ju.jpg" alt="Profile Picture" id="profile-picture"/>
                 <h2 id="username">Username</h2>
-
                 <div className="personalInfo">
                     <div class="personal">
                         <label for="personal-info">Personal info: </label>
@@ -78,28 +83,21 @@ const Profile = () => {
                     <p id="info">Gender: Male</p>
                     <p id="info">Occupation: Chief</p>
                     <p id="info">Email: jrobert@example.com</p>
-
                 </div>
             </div>
 
 
             <div className="container">
                 <div class="user-bio">
-
                     <label for="bio">Bio:</label>
                     <p id="bio-section" name="bio">This is an example of a user's bio for our prototype</p>
                 </div>
 
-
                 <div class="user-recipes">
                     <label for="uploaded"> Recipes Uploaded: </label>
-
                     <button onClick={navigateUpload} class="upload-button">Upload</button>
-
                     <p id="upload-section" name="uploaded">List of Recipe uploaded by user are listed in this area...</p>
-
                 </div>
-
 
                 <div class="favorites">
                     <label for="favorited" id="header">Favorites: </label>

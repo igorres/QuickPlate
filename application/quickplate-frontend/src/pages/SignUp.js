@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import { signUp } from "../services/api";
+import { Link, useNavigate } from "react-router-dom"; // Import useNavigate
+// import { signUp } from "../services/api";
 import "../styles/SignUp.css";
 
 const SignUp = () => {
@@ -11,6 +11,8 @@ const SignUp = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isHuman, setIsHuman] = useState(false);
   const [agreeTerms, setAgreeTerms] = useState(false);
+  
+  const navigate = useNavigate(); // Initialize useNavigate
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -27,13 +29,15 @@ const SignUp = () => {
 
     const userData = { firstName, lastName, email, password };
     console.log("User Data:", userData);
-    window.alert("Sign Up Successful!");
 
     try {
-      const result = await signUp(userData);
-      console.log("Sign Up successful", result);
+      // const result = await signUp(userData);
+      // console.log("Sign Up successful", result);
+      window.alert("Sign Up Successful!");
+      navigate("/login"); // Navigate to login page on successful signup
     } catch (error) {
       console.error("Sign Up failed:", error.message);
+      window.alert("Sign Up failed. Please try again.");
     }
   };
 
