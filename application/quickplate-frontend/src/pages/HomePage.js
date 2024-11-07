@@ -1,6 +1,13 @@
 import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import "../styles/HomePage.css";
+import { search } from "../services/api";
+
+const info={
+  exclude: ['peanut', 'dairy'],
+  include: ['chicken', 'Sugar'],
+  difficulty: 'med'
+}
 
 const HomePage = () => {
   const [query, setQuery] = useState(""); 
@@ -15,7 +22,7 @@ const HomePage = () => {
   const [applianceFilter, setApplianceFilter] = useState([]);
 
   // Handle search submissions based on both query and filters
-  const handleSearch = (event) => {
+  const handleSearch = async (event) => {
     event.preventDefault();
 
     // If user uses filters
@@ -41,6 +48,14 @@ const HomePage = () => {
     // If no query and no filters, reset the results
     else {
       setResults(recommendedRecipes);
+    }
+    try {
+      const result = await search(info); // Call the API function
+      console.log("search result: ", result);
+  
+    } catch (error) {
+      console.error("search failed:", error.message);
+    
     }
   };
 

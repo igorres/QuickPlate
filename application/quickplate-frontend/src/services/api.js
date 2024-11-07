@@ -24,6 +24,28 @@ export const signUp = async (userData) => {
   }
 };
 
+export const search = async (userData) => {
+
+  try {
+    const response = await fetch(`${apiUrl}/search`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userData),
+    });
+
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.message || "Search failed");
+    }
+
+    return await response.json();
+  } catch (error) {
+    throw new Error(error.message || "Something went wrong.");
+  }
+};
+
 export const logIn = async (userData) => {
 
   try {
