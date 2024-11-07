@@ -26,6 +26,7 @@ function App() {
         <Route path="/Profile" element={<Profile />} />
         <Route path="/UploadRecipe" element={<UploadRecipe />} />
         <Route path="/RecipeDetail" element={<RecipeDetail />} />
+        {/* <Route path="/AccessRestricted" element={<AccessRestricted />} /> */}
         <Route path="/AccessRestricted" element={<AccessRestricted />} />
         <Route path="/IngredientList" element={<IngredientList />} />
         <Route path="/ListOfRecipes" element={<ListOfRecipes />} />

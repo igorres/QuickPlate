@@ -1,14 +1,19 @@
-/* eslint-disable jsx-a11y/anchor-is-valid */
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom"; // Ensure useNavigate is imported
 import "../styles/RecipeDetail.css";
 
 const RecipeDetail = () => {
+  const navigate = useNavigate();
   // eslint-disable-next-line no-unused-vars
   const [applianceFilter, setApplianceFilter] = useState([]);
   const [likes, setLikes] = useState(0); // State to manage likes count
   // eslint-disable-next-line no-unused-vars
   const [neededIngredients, setNeededIngredients] = useState([]); 
+
+  const handleSaveRecipeClick = () => {
+    navigate("/AccessRestricted"); // Ensure the path matches the route in App.js
+  };
+
 
   const recipe = {
     title: "Delicious Pasta",
@@ -35,7 +40,9 @@ const RecipeDetail = () => {
     ],
   };
 
- 
+  // const handleSaveRecipeClick = () => {
+  //   navigate("/access-restricted"); // Redirects to AccessRestricted page
+  // };
   const handleApplianceChange = (event) => {
     const selectedAppliance = event.target.value;
     setApplianceFilter((prevFilter) => {
@@ -43,6 +50,8 @@ const RecipeDetail = () => {
         return prevFilter.filter((appliance) => appliance !== selectedAppliance);
       } else {
         return [...prevFilter, selectedAppliance];
+
+        navigate("/access-restricted");
       }
     });
   };
@@ -178,9 +187,10 @@ const RecipeDetail = () => {
                   ))}
                 </tbody>
               </table>
-              <button className="save-recipe-btn">Save Recipe</button>
-            </div>
-
+              <button className="save-recipe-btn" onClick={handleSaveRecipeClick}>
+                Save Recipe
+              </button>
+              </div>
             <div className="directions">
               <h4>Directions:</h4>
               <ol>
