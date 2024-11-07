@@ -1,25 +1,24 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import { sendPasswordResetEmail } from "../services/api";
+import { Link, useNavigate } from "react-router-dom";
+import { sendPasswordResetEmail } from "../services/api"; // Import the mock API function
 import "../styles/ForgotPassword.css";
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState("");
-  const [message, setMessage] = useState("");
   const [error, setError] = useState("");
+  const navigate = useNavigate(); // Hook for navigation
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setMessage("");
-    setError("");
+    setError(""); // Clear previous errors
 
     try {
-      console.log("Sending password reset email to:", email);
-      const response = await sendPasswordResetEmail(email);
-      console.log("Response from API:", response);
-      setMessage("Password reset email sent successfully.");
+      // Call the mock API function to send the password reset email
+      await sendPasswordResetEmail(email);
+
+      // Immediately navigate to New Password page after successful email submission
+      navigate("/newpassword");  // Navigate to New Password page
     } catch (err) {
-      console.error("Error sending password reset email:", err);
       setError(err.message || "Failed to send password reset email. Please try again.");
     }
   };
@@ -36,7 +35,7 @@ const ForgotPassword = () => {
       {/* Main Content */}
       <main className="forgot-password-container">
         <h2>Forgot Password?</h2>
-        <p>No worries, we’ll send you reset instruction.</p>
+        <p>No worries, we’ll send you reset instructions.</p>
         <form onSubmit={handleSubmit}>
           <div className="forgot-password-field">
             <label htmlFor="email">Email associated with QuickPlate</label>
@@ -51,7 +50,6 @@ const ForgotPassword = () => {
           </div>
           <button type="submit" className="forgot-password-button">Reset Password</button>
         </form>
-        {message && <p className="success-message">{message}</p>}
         {error && <p className="error-message">{error}</p>}
 
         {/* Back to Login Link */}

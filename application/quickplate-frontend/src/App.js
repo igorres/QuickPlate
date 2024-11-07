@@ -4,6 +4,7 @@ import SignUp from "./pages/SignUp";
 import HomePage from "./pages/HomePage";
 import AccessRestricted from "./pages/AccessRestricted";
 import ForgotPassword from "./pages/ForgotPassword";
+import NewPassword from "./pages/NewPassword"; 
 import IngredientList from "./pages/IngredientList";
 import ListOfRecipes from "./pages/ListOfRecipes";
 import Login from "./pages/Login";
@@ -19,6 +20,7 @@ function App() {
         <Route path="/signup" element={<SignUp />} />
         <Route path="/Login" element={<Login />} />
         <Route path="/forgotpassword" element={<ForgotPassword />} />
+        <Route path="/newpassword" element={<NewPassword />} />
         <Route path="/Profile" element={<Profile />} />
         <Route path="/UploadRecipe" element={<UploadRecipe />} />
         <Route path="/RecipeDetail" element={<RecipeDetail />} />

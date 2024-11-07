@@ -44,26 +44,24 @@ export const login = async (userData) => {
   }
 };
 
-// Function to send password reset email
+// Mock function to simulate sending password reset email
 export const sendPasswordResetEmail = async (email) => {
   try {
-    const response = await fetch(`${apiUrl}/forgot-password`, {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json",
-      },
-      body: JSON.stringify({ email }), // Send email in the request body
-    });
-
-    if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(errorData.message || "Failed to send password reset email");
-    }
-
-    return await response.json(); // Return response if successful
+    // Simulating a successful API response with a delay
+    await new Promise((resolve) => setTimeout(resolve, 1000));  // Mock network delay
+    return { success: true, message: "Password reset email sent." }; // Simulated successful response
   } catch (error) {
-    throw new Error(error.message || "Something went wrong while sending the reset email.");
+    throw new Error("Failed to send password reset email.");
   }
 };
 
-
+// Mock function to simulate updating password
+export const updatePassword = async (newPasswordData) => {
+  try {
+    // Simulating a successful API response with a delay
+    await new Promise((resolve) => setTimeout(resolve, 1000));  // Mock network delay
+    return { success: true, message: "Password updated successfully." };  // Simulated successful response
+  } catch (error) {
+    throw new Error("Failed to update password.");
+  }
+};
