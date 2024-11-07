@@ -1,23 +1,20 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { sendPasswordResetEmail } from "../services/api"; // Import the mock API function
+import { sendPasswordResetEmail } from "../services/api"; 
 import "../styles/ForgotPassword.css";
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
-  const navigate = useNavigate(); // Hook for navigation
+  const navigate = useNavigate(); 
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setError(""); // Clear previous errors
+    setError(""); 
 
     try {
-      // Call the mock API function to send the password reset email
       await sendPasswordResetEmail(email);
-
-      // Immediately navigate to New Password page after successful email submission
-      navigate("/newpassword");  // Navigate to New Password page
+      navigate("/newpassword");  
     } catch (err) {
       setError(err.message || "Failed to send password reset email. Please try again.");
     }

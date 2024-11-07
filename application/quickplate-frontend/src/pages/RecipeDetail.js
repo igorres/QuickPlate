@@ -4,13 +4,15 @@ import { Link } from "react-router-dom";
 import "../styles/RecipeDetail.css";
 
 const RecipeDetail = () => {
+  // eslint-disable-next-line no-unused-vars
   const [applianceFilter, setApplianceFilter] = useState([]);
   const [likes, setLikes] = useState(0); // State to manage likes count
+  // eslint-disable-next-line no-unused-vars
+  const [neededIngredients, setNeededIngredients] = useState([]); 
 
-  // Example recipe data
   const recipe = {
     title: "Delicious Pasta",
-    image: "path_to_your_image.jpg", // Replace with actual image path
+    image: "path_to_your_image.jpg", 
     ingredients: [
       { quantity: "200g", item: "Pasta" },
       { quantity: "2 tbsp", item: "Olive Oil" },
@@ -20,20 +22,20 @@ const RecipeDetail = () => {
       { quantity: "for serving", item: "Parmesan cheese" },
     ],
     directions: [
-        "Boil a large pot of water with a pinch of salt.",
-       "Add 200g of pasta to the boiling water and cook according to the package instructions, until al dente.",
-       " While the pasta is cooking, heat 2 tablespoons of olive oil in a large skillet over medium heat.",
-       " Add 1 clove of minced garlic to the skillet and sauté until fragrant, about 1-2 minutes.",
-       " Once the pasta is cooked, drain it but save a small cup of pasta water.",
-        "Add the cooked pasta to the skillet with the garlic, tossing to coat in the olive oil.",
-       " Season the pasta with salt and pepper to taste, adjusting as needed.",
-        "If the pasta seems dry, add a small splash of the reserved pasta water to help coat the noodles.",
-        "Transfer the pasta to serving plates, and garnish with freshly grated Parmesan cheese.",
-        "Serve hot and enjoy!"
+      "Boil a large pot of water with a pinch of salt.",
+      "Add 200g of pasta to the boiling water and cook according to the package instructions, until al dente.",
+      "While the pasta is cooking, heat 2 tablespoons of olive oil in a large skillet over medium heat.",
+      "Add 1 clove of minced garlic to the skillet and sauté until fragrant, about 1-2 minutes.",
+      "Once the pasta is cooked, drain it but save a small cup of pasta water.",
+      "Add the cooked pasta to the skillet with the garlic, tossing to coat in the olive oil.",
+      "Season the pasta with salt and pepper to taste, adjusting as needed.",
+      "If the pasta seems dry, add a small splash of the reserved pasta water to help coat the noodles.",
+      "Transfer the pasta to serving plates, and garnish with freshly grated Parmesan cheese.",
+      "Serve hot and enjoy!"
     ],
   };
 
-  // Handle appliance filter changes
+ 
   const handleApplianceChange = (event) => {
     const selectedAppliance = event.target.value;
     setApplianceFilter((prevFilter) => {
@@ -45,9 +47,14 @@ const RecipeDetail = () => {
     });
   };
 
-  // Handle like button click
+  
   const handleLikeClick = () => {
     setLikes(likes + 1); // Increment the likes count
+  };
+
+
+  const handleAddIngredient = (ingredient) => {
+    setNeededIngredients((prevList) => [...prevList, ingredient]);
   };
 
   return (
@@ -124,33 +131,34 @@ const RecipeDetail = () => {
 
         {/* Recipe Section */}
         <section className="recipes">
-  <h3>{recipe.title}</h3>
-  <div className="recipe-image-info">
-    <img src="/recipe-image.jpg" alt={recipe.title} className="recipe-image" />
-    <div className="recipe-info">
-      <p><strong>Prep Time:</strong> 20 minutes</p>
-      <p><strong>Calories:</strong> 300 kcal</p>
-      <p><strong>Servings:</strong> 2</p>
-    </div>
-  </div>
+          <h3>{recipe.title}</h3>
+          <div className="recipe-image-info">
+            <img src="/recipe-image.jpg" alt={recipe.title} className="recipe-image" />
+            <div className="recipe-info">
+              <p><strong>Prep Time:</strong> 20 minutes</p>
+              <p><strong>Calories:</strong> 300 kcal</p>
+              <p><strong>Servings:</strong> 2</p>
+            </div>
+          </div>
 
           {/* Button Section */}
           <div className="button-section">
             <button className="vegetarian-btn">Vegetarian</button>
             <button className="beginner-btn">Beginner</button>
             <button className="likes-btn" onClick={handleLikeClick}>
-            👍 Likes {likes}
+              👍 Likes {likes}
             </button>
           </div>
 
           <div className="recipe-content">
-          <div className="ingredients">
+            <div className="ingredients">
               <h4>Ingredients:</h4>
               <table>
                 <thead>
                   <tr>
                     <th>Quantity</th>
                     <th>Ingredient</th>
+                    
                   </tr>
                 </thead>
                 <tbody>
@@ -158,11 +166,19 @@ const RecipeDetail = () => {
                     <tr key={index}>
                       <td>{ingredient.quantity}</td>
                       <td>{ingredient.item}</td>
+                      <td>
+                        <button
+                          className="add-ingredient-btn"
+                          onClick={() => handleAddIngredient(ingredient.item)}
+                        >
+                          Add to List
+                        </button>
+                      </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-              <button className="save-list-btn">Save List</button>
+              <button className="save-recipe-btn">Save Recipe</button>
             </div>
 
             <div className="directions">

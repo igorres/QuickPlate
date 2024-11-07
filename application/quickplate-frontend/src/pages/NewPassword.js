@@ -1,6 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import { updatePassword } from "../services/api";  // Import updatePassword
+import { updatePassword } from "../services/api";  
 import "../styles/NewPassword.css";
 
 const NewPassword = () => {
@@ -9,26 +9,23 @@ const NewPassword = () => {
   const [message, setMessage] = useState("");
   const [error, setError] = useState("");
   const [popupVisible, setPopupVisible] = useState(false);
-  const navigate = useNavigate(); // Use navigate hook for redirect
+  const navigate = useNavigate(); 
 
-  // Handle form submission
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    // Check if the passwords match
     if (newPassword !== confirmPassword) {
       setError("Passwords do not match!");
       return;
     }
 
     try {
-      const newPasswordData = { newPassword };  // Send the new password data
+      const newPasswordData = { newPassword };  
       const response = await updatePassword(newPasswordData);
       console.log("Password updated successfully:", response);
       setMessage("Your password has been successfully reset.");
       setError("");
-      
-      // Show the popup after successful password reset
+  
       setPopupVisible(true);
     } catch (err) {
       console.error("Error updating password:", err);
@@ -36,10 +33,10 @@ const NewPassword = () => {
     }
   };
 
-  // Handle popup close and redirect to the login page
+  
   const handlePopupClose = () => {
-    setPopupVisible(false); // Hide the popup
-    navigate("/login");  // Redirect to the login page
+    setPopupVisible(false); 
+    navigate("/login");  
   };
 
   return (
