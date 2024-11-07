@@ -1,48 +1,140 @@
-import React from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 
-const FilterSection = () => {
+const FilterSection = ({ onClearFilters }) => {
+    
+    const [selectedTags, setSelectedTags] = useState({
+        Birthday: false,
+        Holidays: false,
+        Anniversaries: false,
+        SportsGatherings: false,
+        SocialGatherings: false,
+    });
+
+    const [selectedDifficulty, setSelectedDifficulty] = useState({
+        Easy: false,
+        Medium: false,
+        Hard: false,
+    });
+
+    const [selectedRatings, setSelectedRatings] = useState({
+        HighToLow: false,
+        LowToHigh: false,
+    });
+
+    const [selectedTime, setSelectedTime] = useState(null); 
+
+    
+    const clearFilters = () => {
+        setSelectedTags({
+            Birthday: false,
+            Holidays: false,
+            Anniversaries: false,
+            SportsGatherings: false,
+            SocialGatherings: false,
+        });
+        setSelectedDifficulty({
+            Easy: false,
+            Medium: false,
+            Hard: false,
+        });
+        setSelectedRatings({
+            HighToLow: false,
+            LowToHigh: false,
+        });
+        setSelectedTime(null);
+        if (onClearFilters) onClearFilters();
+    };
 
     return (
-
         <aside className="filter-section">
             <h3>Filters</h3>
-            <button className="clear-filters">Clear</button>
+            <button className="clear-filters" onClick={clearFilters}>Clear</button>
+
             <div className="filter-group">
                 <h4>Tags</h4>
-                <label><input type="checkbox" /> Birthday</label>
-                <label><input type="checkbox" /> Holidays</label>
-                <label><input type="checkbox" /> Anniversaries</label>
-                <label><input type="checkbox" /> Sports Gatherings</label>
-                <label><input type="checkbox" /> Social Gatherings</label>
-            </div>
-
-            <div className="filter-group"> 
-                <h4>Food Allergens</h4>
-                <label><input type="checkbox" /> Ingredients</label>
+                {Object.keys(selectedTags).map((tag) => (
+                    <label key={tag}>
+                        <input
+                            type="checkbox"
+                            checked={selectedTags[tag]}
+                            onChange={() =>
+                                setSelectedTags((prevTags) => ({
+                                    ...prevTags,
+                                    [tag]: !prevTags[tag],
+                                }))
+                            }
+                        />
+                        {tag}
+                    </label>
+                ))}
             </div>
 
             <div className="filter-group">
                 <h4>Difficulty</h4>
-                <label><input type="checkbox" /> Easy</label>
-                <label><input type="checkbox" /> Medium</label>
-                <label><input type="checkbox" /> Hard</label>
+                {Object.keys(selectedDifficulty).map((level) => (
+                    <label key={level}>
+                        <input
+                            type="checkbox"
+                            checked={selectedDifficulty[level]}
+                            onChange={() =>
+                                setSelectedDifficulty((prevDifficulty) => ({
+                                    ...prevDifficulty,
+                                    [level]: !prevDifficulty[level],
+                                }))
+                            }
+                        />
+                        {level}
+                    </label>
+                ))}
+            </div>
+
+            <div className="filter-group">
+                <h4>Ratings</h4>
+                {Object.keys(selectedRatings).map((rating) => (
+                    <label key={rating}>
+                        <input
+                            type="checkbox"
+                            checked={selectedRatings[rating]}
+                            onChange={() =>
+                                setSelectedRatings((prevRatings) => ({
+                                    ...prevRatings,
+                                    [rating]: !prevRatings[rating],
+                                }))
+                            }
+                        />
+                        {rating.replace(/([A-Z])/g, ' $1').trim()} {}
+                    </label>
+                ))}
             </div>
 
             <div className="filter-group">
                 <h4>Time</h4>
-                <label><input type="checkbox" /> &lt; 15 minutes</label>
-                <label><input type="checkbox" /> &gt; 15 minutes</label>
+                <label>
+                    <input
+                        type="radio"
+                        name="time"
+                        value="<15"
+                        checked={selectedTime === "<15"}
+                        onChange={() => setSelectedTime("<15")}
+                    />
+                    &lt; 15 minutes
+                </label>
+                <label>
+                    <input
+                        type="radio"
+                        name="time"
+                        value=">15"
+                        checked={selectedTime === ">15"}
+                        onChange={() => setSelectedTime(">15")}
+                    />
+                    &gt; 15 minutes
+                </label>
             </div>
-
-            <div className="filter-group"> 
-                <h4>Ratings</h4>
-                <label><input type="checkbox" />Most Liked Recipes</label>
-            </div>
-
         </aside>
     );
 };
+
 
 const RecipeItem = ({ onViewClick }) => {
 
