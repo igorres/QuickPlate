@@ -22,7 +22,7 @@ const AccessRestricted = () => {
 
       {/* Restricted Pop-Up */}
         <body className="restrictedForm">
-            <Link to="/">
+            <Link to="/RecipeDetail">
                 <button className="Leave">X</button>
             </Link>
             <h1>Limited Access</h1>
