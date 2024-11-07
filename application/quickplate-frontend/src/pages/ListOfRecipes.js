@@ -1,8 +1,9 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import '../styles/ListOfRecipes.css';
 
 const FilterSection = ({ onClearFilters }) => {
-    
+
     const [selectedTags, setSelectedTags] = useState({
         Birthday: false,
         Holidays: false,
@@ -44,7 +45,7 @@ const FilterSection = ({ onClearFilters }) => {
         });
         setSelectedTime(null);
         if (onClearFilters) onClearFilters();
-    };
+    }; 
 
     return (
         <aside className="filter-section">
@@ -139,13 +140,15 @@ const FilterSection = ({ onClearFilters }) => {
 const RecipeItem = ({ onViewClick }) => {
 
     return (
-        <div className="recipe-item"> 
-            <div className="recipe-thumbnail">[Image]</div>
-            <div className="recipe-details">
-                <h4> Recipe Name</h4>
-                <p>Prep Time | Difficulty | Likes</p>
-                <button className="view-button" onClick={onViewClick}>View</button>
+        <div className="recipe-item">
+            <div className="recipe-left">
+                <div className="recipe-thumbnail">[Image]</div>
+                <div className="recipe-details">
+                    <h4> Recipe Name</h4>
+                    <p>Prep Time | Difficulty | Likes</p>
+                </div>
             </div>
+            <button className="view-button" onClick={onViewClick}>View</button>
         </div>
     );
 };
@@ -174,12 +177,22 @@ const RecipeList = () => {
         navigate('/');
     };
 
+    const navigateLoR = () => {
+
+        navigate('/ListOfRecipes');
+    }; 
+
     return (
 
         <div className="recipe-list-page">
             <header className="header">
                 <div className="logo" onClick={handleLogoClick}>Quickplate</div>
-                <input type="text" placeholder="Search your next meal here..." className="search-bar" />
+                <div>
+                    <input type="text" placeholder="Search your next meal here..." className="search-bar" />
+                    <button onClick={navigateLoR} className="search-button">
+                	    🔍
+       	            </button>
+                </div>
                 <button className="login-button" onClick={handleLoginClick}>Login</button>
                 <button className="signup-button" onClick={handleSignUpClick}>Sign up</button>
             </header>
