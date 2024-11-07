@@ -4,23 +4,16 @@ import "../styles/HomeLoggedIn.css"; // This is the updated CSS for the HomeLogg
 
 const HomeLoggedIn = () => {
   const navigate = useNavigate();
-
   const [query, setQuery] = useState("");
+  const [showDropdown, setShowDropdown] = useState(false); // State to show/hide dropdown
   const [recommendedRecipes] = useState([
-    { name: "Smashed Potato", tags: ["Birthday"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "Most Liked Recipe" },
-    { name: "Smashed Potato", tags: ["Holidays"], allergens: ["Ingredients"], difficulty: "Medium", time: "> 15 minutes", rating: "Most Liked Recipe" },
-    { name: "Smashed Potato", tags: ["Anniversaries"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "" },
+    { name: "Pasta" },
+    { name: "Pasta"},
+    { name: "Pasta"},
   ]);
-  const [trendingRecipes] = useState([
-    { name: "Smashed Potato" },
-    { name: "Smashed Potato" },
-    { name: "Smashed Potato" },
-  ]);
+  const [trendingRecipes] = useState([{ name: "Pasta" }, { name: "Pasta" }, { name: "Pasta" }]);
   const [results, setResults] = useState([]);
-  const [searchInfo, setSearchInfo] = useState(
-    "Please search a recipe or choose an easy-to-cook meal below..."
-  );
-
+  const [searchInfo, setSearchInfo] = useState("Please search a recipe or choose an easy-to-cook meal below...");
   const [tagsFilter, setTagsFilter] = useState([]);
   const [allergensFilter, setAllergensFilter] = useState([]);
   const [difficultyLevel, setDifficultyLevel] = useState("");
@@ -30,9 +23,7 @@ const HomeLoggedIn = () => {
   const handleFilterChange = (event, filterSetter) => {
     const value = event.target.value;
     filterSetter((prevFilter) =>
-      prevFilter.includes(value)
-        ? prevFilter.filter((item) => item !== value)
-        : [...prevFilter, value]
+      prevFilter.includes(value) ? prevFilter.filter((item) => item !== value) : [...prevFilter, value]
     );
   };
 
@@ -51,11 +42,7 @@ const HomeLoggedIn = () => {
     });
 
     setResults(filteredResults);
-    setSearchInfo(
-      filteredResults.length > 0
-        ? `Search results for "${query}" with applied filters`
-        : "No results found. Here are some recommendations you might like:"
-    );
+    setSearchInfo(filteredResults.length > 0 ? `Search results for "${query}" with applied filters` : "No results found. Here are some recommendations you might like:");
   };
 
   const clearFilters = () => {
@@ -69,11 +56,23 @@ const HomeLoggedIn = () => {
   };
 
   const navigateLoR = () => {
-      navigate('/ListOfRecipes');
+    navigate("/ListOfRecipes");
   };
 
   const navigateRecipeDetails = () => {
-      navigate('/RecipeDetail');
+    navigate("/RecipeDetail");
+  };
+
+  const handleProfileClick = () => {
+    setShowDropdown((prev) => !prev); // Toggle dropdown visibility
+  };
+
+  const handleNavigateProfile = () => {
+    navigate("/profile");
+  };
+
+  const handleLogout = () => {
+    navigate("/"); // Navigate to HomePage on logout
   };
 
   return (
@@ -96,9 +95,13 @@ const HomeLoggedIn = () => {
           </button>
         </div>
         <div className="profile-button">
-          <Link to="/profile">
-            <button className="profile-btn">Profile</button>
-          </Link>
+          <button onClick={handleProfileClick} className="profile-btn">Profile</button>
+          {showDropdown && (
+            <div className="dropdown-menu">
+              <button onClick={handleNavigateProfile} className="dropdown-item">Profile</button>
+              <button onClick={handleLogout} className="dropdown-item">Logout</button>
+            </div>
+          )}
         </div>
       </header>
 
@@ -117,13 +120,7 @@ const HomeLoggedIn = () => {
             <h4>Tags</h4>
             {["Birthday", "Holidays", "Anniversaries", "Sports gatherings", "Social gatherings"].map((tag) => (
               <label key={tag}>
-                <input
-                  type="checkbox"
-                  value={tag}
-                  onChange={(e) => handleFilterChange(e, setTagsFilter)}
-                  checked={tagsFilter.includes(tag)}
-                />{" "}
-                {tag}
+                <input type="checkbox" value={tag} onChange={(e) => handleFilterChange(e, setTagsFilter)} checked={tagsFilter.includes(tag)} /> {tag}
               </label>
             ))}
           </div>
@@ -147,14 +144,7 @@ const HomeLoggedIn = () => {
             <h4>Difficulty</h4>
             {["Easy", "Medium", "Hard"].map((level) => (
               <label key={level}>
-                <input
-                  type="radio"
-                  name="difficulty"
-                  value={level}
-                  checked={difficultyLevel === level}
-                  onChange={(e) => setDifficultyLevel(e.target.value)}
-                />{" "}
-                {level}
+                <input type="radio" name="difficulty" value={level} checked={difficultyLevel === level} onChange={(e) => setDifficultyLevel(e.target.value)} /> {level}
               </label>
             ))}
           </div>
@@ -164,14 +154,7 @@ const HomeLoggedIn = () => {
             <h4>Time</h4>
             {["< 15 minutes", "> 15 minutes"].map((timeOption) => (
               <label key={timeOption}>
-                <input
-                  type="radio"
-                  name="time"
-                  value={timeOption}
-                  checked={timeFilter === timeOption}
-                  onChange={(e) => setTimeFilter(e.target.value)}
-                />{" "}
-                {timeOption}
+                <input type="radio" name="time" value={timeOption} checked={timeFilter === timeOption} onChange={(e) => setTimeFilter(e.target.value)} /> {timeOption}
               </label>
             ))}
           </div>
@@ -180,14 +163,7 @@ const HomeLoggedIn = () => {
           <div className="filter-group">
             <h4>Ratings</h4>
             <label>
-              <input
-                type="radio"
-                name="ratings"
-                value="Most Liked Recipe"
-                checked={ratingsFilter === "Most Liked Recipe"}
-                onChange={(e) => setRatingsFilter(e.target.value)}
-              />{" "}
-              Most Liked Recipe
+              <input type="radio" name="ratings" value="Most Liked Recipe" checked={ratingsFilter === "Most Liked Recipe"} onChange={(e) => setRatingsFilter(e.target.value)} /> Most Liked Recipe
             </label>
           </div>
         </aside>
@@ -200,7 +176,7 @@ const HomeLoggedIn = () => {
               ? results.map((result, index) => (
                   <div key={index} className="recipe-item">
                     <button className="clickable-area" onClick={() => navigateRecipeDetails(result)}>
-                      <div className="recipe-card"> </div>
+                      <div className="recipe-card"></div>
                       <div className="recipe-name">{result.name}</div>
                     </button>
                   </div>

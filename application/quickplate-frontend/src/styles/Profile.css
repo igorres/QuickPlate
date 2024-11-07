@@ -48,18 +48,19 @@
 
 .dropdown{
     display: none;
-    border-style: solid;
+    /* border-style: solid; */
     width: 100px;
     margin-top: 10px;
-    background-color: rgb(225, 223, 223);
+    color: white;
+    border: none;
 }
 
 .dropdown a{
     display: flex;
     text-align: center;
     margin-left: 15px;
-    color: black;
-    text-decoration: none;
+    /* color: black; */
+    /* text-decoration: none; */
     border-radius: 5px;
 }
 
