@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom"; // Import useNavigate
+import Header from "../components/Header";
 // import { signUp } from "../services/api";
 import "../styles/SignUp.css";
+import "../components/Header";
 
 const SignUp = () => {
   const [firstName, setFirstName] = useState("");
@@ -11,7 +13,7 @@ const SignUp = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isHuman, setIsHuman] = useState(false);
   const [agreeTerms, setAgreeTerms] = useState(false);
-  
+
   const navigate = useNavigate(); // Initialize useNavigate
 
   const handleSubmit = async (event) => {
@@ -32,7 +34,7 @@ const SignUp = () => {
 
     try {
       // const result = await signUp(userData);
-      // console.log("Sign Up successful", result);
+      //console.log("Sign Up successful", result);
       window.alert("Sign Up Successful!");
       navigate("/login"); // Navigate to login page on successful signup
     } catch (error) {
@@ -43,19 +45,17 @@ const SignUp = () => {
 
   return (
     <div className="signup-page">
-      <header className="header">
-        <Link to="/" className="logo">
-          <h1>QuickPlate</h1>
-        </Link>
-      </header>
-
+      <Header />
       <div className="container">
         <form onSubmit={handleSubmit} className="signup-form">
+          <div className="account-login">
+            Already have an account? <Link to="/login">Login</Link>
+          </div>
           <div className="name-fields">
             <div className="user-data">
-              <label htmlFor="firstname">First name</label>
+              <label htmlFor="firstname">First name:</label>
               <input
-                type="text"
+                type="box"
                 id="firstname"
                 placeholder="first name"
                 value={firstName}
@@ -64,9 +64,9 @@ const SignUp = () => {
               />
             </div>
             <div className="user-data">
-              <label htmlFor="lastname">Last name</label>
+              <label htmlFor="lastname">Last name:</label>
               <input
-                type="text"
+                type="box"
                 id="lastname"
                 placeholder="last name"
                 value={lastName}
@@ -76,7 +76,7 @@ const SignUp = () => {
             </div>
           </div>
           <div className="user-data">
-            <label htmlFor="email">Email</label>
+            <label htmlFor="email">Email:</label>
             <input
               type="email"
               id="email"
@@ -87,7 +87,7 @@ const SignUp = () => {
             />
           </div>
           <div className="user-data">
-            <label htmlFor="password">Password</label>
+            <label htmlFor="password">Password:</label>
             <input
               type="password"
               id="password"
@@ -98,7 +98,7 @@ const SignUp = () => {
             />
           </div>
           <div className="user-data">
-            <label htmlFor="confirm-password">Confirm Password</label>
+            <label htmlFor="confirm-password">Confirm Password:</label>
             <input
               type="password"
               id="confirm-password"
@@ -135,15 +135,12 @@ const SignUp = () => {
             </div>
           </div>
           <button type="submit" className="signup-button">Sign up</button>
+          <div className="footer-links">
+            <Link to="/privacy-policy">Privacy Policy</Link> |{" "}
+            <Link to="/terms-of-use">Terms of Use</Link>
+          </div>
+          <p className="footer-company">@quickplate.inc</p>
         </form>
-        <p className="account-login">
-          Already have an account? <Link to="/login">Login</Link>
-        </p>
-        <div className="footer-links">
-          <Link to="/privacy-policy">Privacy Policy</Link> |{" "}
-          <Link to="/terms-of-use">Terms of Use</Link>
-        </div>
-        <p className="footer-company">@quickplate.inc</p>
       </div>
     </div>
   );

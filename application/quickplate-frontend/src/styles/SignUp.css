@@ -6,101 +6,121 @@ html {
   box-sizing: border-box;
 }
 
-
 .signup-page {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    height: 100vh;
-  }
-  
-  .header {
-    width: 100%;
-    display: flex;
-    align-items: center;
-    padding: 20px;
-    background-color: #f8f9fa;
-  }
-  
-  .logo {
-    font-size: 24px;
-    font-weight: bold;
-    color: #000; /* Black color for consistency */
-    text-decoration: none; /* Remove underline */
-  }
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 100vh;
+  margin: 0;
+}
 
-  .signup-form {
-    display: flex;
-    flex-direction: column;
-    gap: 15px;
-  }
-  
-  .name-fields {
-    width: 96%;
-    display: flex;
-    margin-top: 30px;
-    gap: 40px;
-  }
-  
-  .user-data label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
-    font-size: 14px;
-  }
-  
-  .user-data input {
-    width: 96%;
-    padding: 10px;
-    font-size: 14px;
-    border: 1px solid #ddd;
-    border-radius: 5px;
-  }
-  
-  .checkbox-group {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    font-size: 14px;
-  }
+.container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  max-width: 600px;
+  padding: 20px;
+}
 
-  .signup-button {
-    width: 100%;
 
-    padding: 10px;
-    font-size: 16px;
-    background-color: #007bff;
-    color: white;
-    border: none;
-    cursor: pointer;
-    border-radius: 5px;
-    margin-top: 10px;
-  }
-  
-  .account-login {
-    text-align: center;
-    margin-top: 10px;
-  }
-  
-  .footer-links {
-    text-align: center;
-  }
-  
-  .footer-links a {
-    text-align: center;
-    color: #007bff;
-    text-decoration: none;
-    margin: 10px;
-  }
-  
-  .footer-links a:hover {
-    text-decoration: underline;
-  }
-  
-  .footer-company {
-    text-align: center;
-    margin-top: 10px;
-    font-size: 12px;
-    color: #666;
-  }
-  
+.signup-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin: 0 auto;
+  max-width: 400px;
+  width: 100%;
+  gap: 15px;
+  flex: 1;
+}
+
+.name-fields {
+  width: 90%;
+  display: flex;
+  margin-top: 15px;
+  margin-bottom: 15px;
+  gap: 5px;
+}
+
+#firstname, #lastname, #email, #password, #confirm-password {
+  background-color: white;
+  border-radius: 0;
+  border-color: #000;
+  border-width: 2px;
+}
+
+.user-data {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: left;
+}
+
+.user-data label {
+  display: block;
+  font-weight: bold;
+  font-size: 14px;
+  text-align: center;
+}
+
+.user-data input {
+  width: 80%;
+  padding: 10px;
+  font-size: 14px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  text-align: center;
+
+}
+
+.checkbox-group {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  font-size: 14px;
+  margin-bottom: 20px;
+  text-align: center;
+}
+
+.signup-button {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  background-color: #007bff;
+  color: white;
+  border: none;
+  cursor: pointer;
+  border-radius: 5px;
+}
+
+.account-login {
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.footer-links {
+  text-align: center;
+  margin-top: 10px;
+}
+
+.footer-links a {
+  color: #007bff;
+  text-decoration: none;
+  margin: 0 10px;
+}
+
+.footer-links a:hover {
+  text-decoration: underline;
+}
+
+.footer-company {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #666;
+}

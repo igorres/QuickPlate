@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
+import Header from "../components/Header";
 // import { login } from "../services/api";
 import "../styles/Login.css";
 
@@ -26,12 +27,7 @@ const Login = () => {
 
   return (
     <div className="login-page">
-      {/* Header with Logo */}
-      <header className="header">
-        <Link to="/" className="logo">
-          <h1>QuickPlate</h1>
-        </Link>
-      </header>
+      <Header />
 
       {/* Main Content */}
       <main className="login-container">
@@ -79,6 +75,7 @@ const Login = () => {
         <p>
           Don’t have an account? <Link to="/signup">Sign Up</Link>
         </p>
+        <p className="footer-company">@quickplate.inc</p>
       </main>
     </div>
   );
