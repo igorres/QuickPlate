@@ -5,7 +5,7 @@
   display: flex;
   flex-direction: column;
   height: 100vh;
-  overflow-x: hidden;
+  /*overflow-x: hidden;*/
 }
 
 .search-bar {
@@ -70,17 +70,25 @@
 
 /* Content Section */
 .content-box {
+  flex-grow: 1;
   display: flex;
-  justify-content: center;
-  flex-direction: column;
   padding: 20px;
-  background-color: white;
-  border-style: solid;
-  border-color: #343a40;
-  height:100%;
+}
+
+.profile-card {
+  border: 2px solid black;
+  align-items: center;
+}
+
+#profile-picture{
+  display: block;
+  height: 100px;
+  margin-top: 25px;
+}
+
+#username {
+  text-align: center;
   margin-bottom: 10px;
-  margin-left: 10px;
-  margin-right: 10px;
 }
 
 /* DONE */
@@ -107,9 +115,11 @@ label {
 }
 
 .profile_container{
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: auto auto;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
 }
 
 #upload-section{
@@ -135,10 +145,47 @@ label {
     border: 1px solid rgb(0, 0, 0);
     border-radius: 5px;
     width: 950px;
-    margin-top: 10px;
+    margin: 20px;
     background-color: white;
     padding: 20px;
     grid-column: 1;
+    flex: 1;
+}
+
+.recipe-list {
+  margin-top: 10px;
+  padding: 10px;
+  overflow-y: auto;
+  border: 1px solid black;
+  max-height: 200px;
+}
+
+.recipe-item {
+  padding: 8px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid black;
+}
+
+.favorites{
+  display: grid;
+  position: relative;
+  border: 1px solid rgb(0, 0, 0);
+  margin: 20px;
+  width: 190px;
+  height: 280px;
+  border-spacing: 10px;
+  background-color: white;
+  grid-column: 2;
+  margin-right: 5px;
+  margin-left: 5px;
+  flex: 1;
+  min-width: 250px;
+}
+
+.user-bio {
+  margin: 20px;
+  flex: 1;
+  
 }
 
 /* DONE */
@@ -152,26 +199,6 @@ label {
     margin-left: 325px;
 }
 
-
-.favorites{
-    display: grid;
-    position: relative;
-    border: 1px solid rgb(0, 0, 0);
-    margin-top: 10px;
-    width: 190px;
-    height: 280px;
-    border-spacing: 10px;
-    background-color: white;
-    grid-column: 2;
-    margin-right: 5px;
-    margin-left: 5px;
-}
-
-.recipe-list{
-    padding: 10px;
-    margin-top: 0;
-}
-
 #header{
     padding-top: 10px;
     padding-left: 10px;
@@ -179,17 +206,6 @@ label {
     margin-bottom: 10px;
     font-size: 16px;
     width: 150px;
-}
-
-
-
-.profile-card{
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    width: 350px;
-    margin-bottom: 3px;
-    margin-right: 10px;
 }
 
 .personalInfo{
@@ -206,11 +222,6 @@ label {
     background-color: #ffffff;
     border-style: solid;
     border-color: #343a40;
-}
-
-#profile-picture{
-    height: 100px;
-    margin-top: 25px;
 }
 
 #info{

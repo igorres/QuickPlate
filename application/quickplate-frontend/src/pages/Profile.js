@@ -13,6 +13,7 @@ const Profile = () => {
     "",
     "Favorites",
   ]);  // State for appliance filters
+  const [uploadedRecipes, setUploadedRecipes] = useState([]);
 
   const navigate = useNavigate();
 
@@ -95,13 +96,23 @@ const Profile = () => {
                 <div class="user-recipes">
                     <label for="uploaded"> Recipes Uploaded: </label>
                     <button onClick={navigateUpload} class="upload-button">Upload</button>
-                    <p id="upload-section" name="uploaded">List of Recipe uploaded by user are listed in this area...</p>
+                    <div className="recipe-list">
+                      {uploadedRecipes > 0 ? (
+                        uploadedRecipes.map((recipe) => (
+                          <div key={recipe.id} className="recipe-item">
+                            {recipe.name}
+                          </div>
+                        ))
+                      ) : (
+                        <p>Nothing uploaded yet.</p>
+                      )}
+                    </div>
                 </div>
 
                 <div class="favorites">
                     <label for="favorited" id="header">Favorites: </label>
                     <Link to="/RecipeDetail">
-                        <p class="recipe-list">All Favorite marked Recipes are listed here...</p>
+                        <p class="favorite-list">All Favorite marked Recipes are listed here...</p>
                     </Link>
                 </div>
             </div>
