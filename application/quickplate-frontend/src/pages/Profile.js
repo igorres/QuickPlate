@@ -86,7 +86,6 @@ const Profile = () => {
                 </div>
             </div>
 
-
             <div className="profile_container">
                 <div class="user-bio">
                     <label for="bio">Bio:</label>
