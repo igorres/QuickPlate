@@ -16,7 +16,9 @@ var connection = mysql.createConnection({
   user      : "team06",
   password  : "team06*csc648",
   database  : "QuickPlateDB" ,
-  port      : "3306"
+  port      : "3306",
+  // waitForConnections: true,
+  // connectionLimit: 50 // mysql instance limit is around 100
 });
 //*/
 connection.connect(function(error) {
@@ -33,21 +35,53 @@ function insertRecord(tableName, data, callback) {
   let values = [];
   let placeholders = [];
 
-  for (let keyValues of Object.entries(data)) {
-    fields.push(keyValues[0]); 
-    values.push(keyValues[1]);            
+  for (let [key, value] of Object.entries(data)) {
+    fields.push(key); 
+    values.push(value);            
     placeholders.push('?');
   }
   
   let query = `INSERT INTO ${tableName} (${fields.join(', ')}) VALUES (${placeholders.join(', ')})`;
-  // console.log(query)
-  // return callback(null, 1);
+  
   connection.query(query, values, (error, result) => {
     if (error) {
       return callback(error, null);
     }
     callback(null, result.insertId);  // return the object's ID
   });
+}
+
+function insertIngredient(ingredient) { // insert tempt ingredient
+  let query = `INSERT INTO Ingredient (name, calories) VALUES (?, -1)`;
+  if(typeof ingredient !== 'string') throw new Error("invaild ingredient format");
+  connection.query(query, ingredient, (error, result) => {
+    if (error) {
+      console.log("Insert ingredient failed! value: " + ingredient + " \n");
+      return -1;
+    }
+    return result.insertId; // return ingredient id
+  });
+}
+
+function insertContain(listOfData, callback) {
+  const tableName = 'Contain';
+  failedInsert = [];
+  let completed = 0;
+  
+  listOfData.forEach(data => {
+    insertRecord(tableName, data, (error, result) => {
+      completed++;
+      if (error) {
+        failedInsert.push(data);
+      }
+
+      // Check if all insertions are completed
+      if (completed === listOfData.length) {
+        callback(null, failedInsert);
+      }
+    });
+  });
+  
 }
 
 function deleteRecordByID(tableName, fieldName, id, callback) {
@@ -61,39 +95,41 @@ function deleteRecordByID(tableName, fieldName, id, callback) {
   });
 }
 
-function updateRecordByID(tableName, fields, values, condition, callback){
-  let fieldEqualVar = new Array;
-  fields.forEach(field => {
-    fieldEqualVar.push(`${field} = ?`);
-  });
-  let setFields = fieldEqualVar.join(', ');
-  let query = `UPDATE ${tableName} SET ${setFields} WHERE ${condition}`;
+// only update one row
+function updateRecordByID(tableName, data, id, callback){
+  if (!data || Object.keys(data).length === 0) {
+    callback(null, 0); // No fields to update
+    return;
+  }
+  if (!id || Object.keys(id).length !== 1) {//id is valid and has only one key-value pair
+    callback(Error("invaild id for updateRecord"));
+    return;
+  }
+
+  let fields = [];
+  let values = [];
+  
+  for (let [key, value] of Object.entries(data)) {
+    fields.push(`${key} = ?`); 
+    values.push(value);
+  }
+
+  let idKey = Object.keys(id)[0];
+  let idValue = Object.values(id)[0];
+  let condition = `${idKey} = ?`;
+
+  // Add the id value to the values array
+  values.push(idValue);
+
+  let query = `UPDATE ${tableName} SET ${fields.join(', ')} WHERE ${condition}`;
 
   connection.query(query, values, (error, result) => {
     callback(error, result);
   });
-
 }
+
+
 
 module.exports = {connection, insertRecord, deleteRecordByID, updateRecordByID};
 
-/*
-// ado connection
-const adoConnectionString = `Provider=MSDASQL;Driver={MySQL ODBC 8.0 Driver};
-                            Server=${process.env.RDS_HOSTNAME};
-                            Database=${process.env.RDS_DATABASE};
-                            User=${process.env.RDS_USERNAME};
-                            Password=${process.env.RDS_PASSWORD};
-                            Option=3;`;
-const adoConnection = ado.open(adoConnectionString);
-
-adoConnection
-  .query('SELECT * FROM user')
-  .then(data => {
-    console.log('ado query results:', data); 
-  })
-  .catch(error => {
-    console.error('Error executing ado query:', error);  
-  });
-*/
 // connection.end();

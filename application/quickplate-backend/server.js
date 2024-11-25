@@ -2,6 +2,8 @@ const express = require("express")
 const cors = require("cors")
 const path = require("path")
 const mysql = require("mysql2")
+const {Recipe} = require("./modules/Recipe")
+
 // require('dotenv').config()
 
 const app = express(); //server declaration
@@ -45,12 +47,17 @@ app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
 app.post('/signup', function (req, res) {
-    console.log("recieved signup info:");
-    res.set("Access-Control-Allow-Origin", "*");
-    console.log(req.body);
-    registerUser(req.body);
-    // res.end("thank you");
-    res.json({ message: "Sign up successful!" });
+    try {
+        console.log("recieved signup info:");
+        res.set("Access-Control-Allow-Origin", "*");
+        console.log(req.body);
+        // registerUser(req.body);
+        // res.end("thank you");
+        res.json({ message: "Sign up successful!" });
+    } catch (error) {
+        res.json({ message: "Sign up Failed" });
+    }
+    
 })
 
 function registerUser(userInfo) {
@@ -69,16 +76,33 @@ function registerUser(userInfo) {
 
 
 app.post('/search', (req, res) => {
-    let searchTerm = req.body.searchTerm
-    if (searchTerm === "") {
-        res.send("you didnt search anything! we need at least a term")
+    // let searchTerm = req.body.searchTerm
+    // Recipe.search(req.body)
+    // if (searchTerm === "") {
+    //     res.send("you didnt search anything! we need at least a term")
+    // }
+    // let query = "SELECT * FROM recipe WHERE name LIKE \'%" + searchTerm + "%\'";
+    // console.log(query);
+    // connection.query(query, function (error, results, fields) {
+    //     if (error) throw error;
+    //     console.log("searched");
+    // })
+    try {
+        Recipe.search(req.body,
+            (err, result) => {
+                if (err) {
+                    console.error('failed:', err);
+                    return;
+                }
+                if(result) res.status(200).json({ message: result });
+
+                res.status(404).json({ message: "No result found." });
+            }
+        )
+    } catch (error) {
+        res.json({ message: error });
+        res.json({ message: "Error!" });
     }
-    let query = "SELECT * FROM recipe WHERE name LIKE \'%" + searchTerm + "%\'";
-    console.log(query);
-    connection.query(query, function (error, results, fields) {
-        if (error) throw error;
-        console.log("searched");
-    })
 })
 
 function sortRecipes(recipeOne, recipeTwo) {

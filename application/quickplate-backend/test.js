@@ -1,5 +1,5 @@
 const db = require('./db'); 
-const recipe = require('./modules/Recipe');
+const {Recipe} = require('./modules/Recipe');
 
 
 const username = 'testuser';
@@ -20,7 +20,7 @@ const info={
     difficulty: 'med'
 }
 
-recipe.search(info, 
+Recipe.search(info, 
     (err, result) => {
         if (err) {
             console.error('failed:', err);

@@ -1,4 +1,6 @@
 const db = require("../db")
+// const s = require('./Search')
+const tableName = 'Recipe';
 
 const fields = ['author', 'instructions', 'calories', 'difficulty_rating', 'recipe_name'];
 
@@ -17,14 +19,57 @@ class Recipe{
     
         
     // }
+    static #fieldMap = {
+        recipeID: 'recipe_id', // input: userID, output: user_id
+        author: 'author',
+        instructions: 'instructions',
+        calories: 'calories',
+        difficulty_rating: 'difficulty_rating',
+        recipe_name: 'recipe_name'
+    };
 
-    // static edit(recipe, modifyFields, values){
+    static #mapToDatabaseFields(data) {
+        let mapping = {};
+        for (let [key, value] of Object.entries(data)) {
+            // Map the key to the database field name or keep the original key
+            const dbKey = this.#fieldMap[key] || key;
+            mapping[dbKey] = value;
+        }
+        return mapping;
+    }
+
+    /*
+    Parameters: data = [recipe:[info for recipe table, example in #fieldMap], 
+                       ingredient: [ ['egg', 20, 'kg' ], ['suger', 10, 'g'] ] ]
+    return: boolean value or throw error
+    */
+    static create(data){
+        // const tableName = 'RegisteredUser';
+        const recipeINFO = this.#mapToDatabaseFields(data.recipeINFO);
+        const ingredientINFO = data.ingredientINFO;
+        const recipeID = -1;
         
-    // }
+        // insert record to recipe table
+        db.insertRecord(tableName, userData, (error, result) => {
+            if (error) {
+                new Error("Insert Recipe table failed! \n");
+            }
+            recipeID = result; 
+        });
 
-    // static delete(recipe){
+        if(recipeID<0) throw new Error("Failed to get the recipe id, unknow error.\n");
+        Search 
+        // insert record to contain table
 
-    // }
+    }
+
+    static edit(recipe, modifyFields, values){
+        
+    }
+
+    static delete(recipe){
+
+    }
 
 
     /*
@@ -46,62 +91,8 @@ class Recipe{
 
     }
     */
-    static search(data, callback) {
-        let query = `SELECT r.recipe_id, r.difficulty_rating, r.recipe_name
-                    FROM Recipe r 
-                    LEFT JOIN Contain c ON r.recipe_id = c.recipe_id
-                    LEFT JOIN Ingredient i ON c.ingredient_id = i.ingredient_id
-                    `; // result will return recipe_id, difficulty_rating, recipe_name
-        let values = [];
-        let conditions = [];
-
-         // Handle allergens (exclude recipes)
-         if (data.exclude && data.exclude.length > 0) {
-            conditions.push(`r.recipe_id NOT IN (
-                SELECT c.recipe_id
-                FROM Contain c
-                JOIN Ingredient i ON c.ingredient_id = i.ingredient_id
-                WHERE i.name IN (?))`);
-            values.push(data.exclude);
-        }
-
-        // Handle ingredients (include recipes)
-        if (data.include && data.include.length > 0) {
-            conditions.push(`r.recipe_id IN (
-                SELECT c.recipe_id
-                FROM Contain c
-                JOIN Ingredient i ON c.ingredient_id = i.ingredient_id
-                WHERE i.name IN (?))`);
-            values.push(data.include);
-        }
-
-        // Handle difficulty rating (easy, medium, hard)
-        if (data.difficulty) {
-            conditions.push(`r.difficulty_rating = ?`);
-            values.push(data.difficulty);
-        }
-
-
-        // Handle rating (number of likes)
-        if (data.rating) {
-            conditions.push(`r.rating >= ?`);
-            values.push(data.rating); 
-        }
-
-        // Combine all conditions
-        if (conditions.length > 0) {
-            query += ` WHERE ${conditions.join(' AND ')}`;
-        }
-
-        // search query
-        db.connection.query(query, values, (error, result) => {
-            if (error) {
-                return callback(error, null);
-            }
-            callback(null, result); 
-        });
-    }
+    
 
 }
 
-module.exports = Recipe;
+module.exports = {Recipe};
