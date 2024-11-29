@@ -42,7 +42,6 @@ const Profile = () => {
     document.getElementById("options").classList.toggle("show");
   };
 
-
   return (
     <div className="profile">
       <header className="header">

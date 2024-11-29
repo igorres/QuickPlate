@@ -66,6 +66,7 @@
 //   }
 // };
 
+/*
 export const fetchUserProfile = async (token) => {
     try {
         const response = await fetch(`${apiURL}/profile`, {
@@ -86,5 +87,5 @@ export const fetchUserProfile = async (token) => {
         throw new Error(error.message || "Unkown issue when fetching user profile");
     }
 };
-
+*/
 

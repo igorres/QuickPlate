@@ -48,9 +48,6 @@ const SignUp = () => {
       <Header />
       <div className="container">
         <form onSubmit={handleSubmit} className="signup-form">
-          <div className="account-login">
-            Already have an account? <Link to="/login">Login</Link>
-          </div>
           <div className="name-fields">
             <div className="user-data">
               <label htmlFor="firstname">First name:</label>
@@ -135,6 +132,9 @@ const SignUp = () => {
             </div>
           </div>
           <button type="submit" className="signup-button">Sign up</button>
+          <div className="account-login">
+            Already have an account? <Link to="/login">Login</Link>
+          </div>
           <div className="footer-links">
             <Link to="/privacy-policy">Privacy Policy</Link> |{" "}
             <Link to="/terms-of-use">Terms of Use</Link>

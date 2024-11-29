@@ -2,10 +2,11 @@ import React, { createContext, useState, useEffect } from "react"
 import { fetchUserProfile } from "../services/api"
 
 export const AuthContext = createContext();
+
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
     const [token, setToken] = useState(localStorage.getItem("authToken")); //might need to change this to sessionStorage, more protection
-    //and with sessionStorage, the token lasts only while the tab or broswer is active.
+    //and with sessionStorage, the token lasts only while the tab or browser is active.
 
     useEffect(() => {
         const getUserProfile = async () => {
