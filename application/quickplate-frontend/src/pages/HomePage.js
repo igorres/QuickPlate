@@ -1,6 +1,13 @@
 import React, { useState } from "react";
 import Header from "../components/Header"; // Import the Header component
 import "../styles/HomePage.css";
+import { search } from "../services/api";
+
+const info={
+  exclude: ['peanut', 'dairy'],
+  include: ['chicken', 'Sugar'],
+  difficulty: 'med'
+}
 
 const HomePage = () => {
   const [recommendedRecipes] = useState([
@@ -13,6 +20,7 @@ const HomePage = () => {
     { name: "Smashed Potato" },
     { name: "Smashed Potato" },
   ]);
+
   const [results, setResults] = useState([]);
   const [searchInfo, setSearchInfo] = useState(
     "Please search a recipe or choose an easy-to-cook meal below..."
@@ -33,6 +41,7 @@ const HomePage = () => {
         ? prevFilter.filter((item) => item !== value)
         : [...prevFilter, value]
     );
+
   };
 
   // Search handler
@@ -73,10 +82,12 @@ const HomePage = () => {
 
   return (
     <div className="homepage">
+
       {/* Use the Header component */}
       <Header onSearch={handleSearch} />
 
       {/* Content Section */}
+
       <div className="content">
         {/* Filters Section */}
         <aside className="filters">
