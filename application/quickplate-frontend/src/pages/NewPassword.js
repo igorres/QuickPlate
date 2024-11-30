@@ -1,6 +1,6 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-// import { updatePassword } from "../services/api";
+import { useNavigate } from "react-router-dom";
+import Header from "../components/Header"; // Importing your custom Header component
 import "../styles/NewPassword.css";
 
 const NewPassword = () => {
@@ -40,12 +40,8 @@ const NewPassword = () => {
 
   return (
     <div className="new-password-page">
-      {/* Header with Logo */}
-      <header className="header">
-        <Link to="/" className="logo">
-          <h1>QuickPlate</h1>
-        </Link>
-      </header>
+      {/* Replacing the header code with your custom Header component */}
+      <Header />
 
       {/* Success Popup */}
       {popupVisible && (

@@ -232,18 +232,3 @@ label {
     margin-top: 5px;
     margin-bottom: 5px;
 }
-
-
-/* Footer Section */
-.footer {
-  background-color: #343a40;
-  color: white;
-  padding: 20px;
-  text-align: center;
-}
-
-.footer a {
-  color: white;
-  margin: 0 15px;
-  text-decoration: none;
-}
