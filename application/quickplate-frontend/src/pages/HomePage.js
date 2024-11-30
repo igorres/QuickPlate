@@ -1,13 +1,8 @@
 import React, { useState } from "react";
-import { Link } from "react-router-dom";
-import {useNavigate} from 'react-router-dom';
+import Header from "../components/Header"; // Import the Header component
 import "../styles/HomePage.css";
 
 const HomePage = () => {
-
-  const navigate = useNavigate();
-
-  const [query, setQuery] = useState("");
   const [recommendedRecipes] = useState([
     { name: "Smashed Potato", tags: ["Birthday"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "Most Liked Recipe" },
     { name: "Smashed Potato", tags: ["Holidays"], allergens: ["Ingredients"], difficulty: "Medium", time: "> 15 minutes", rating: "Most Liked Recipe" },
@@ -23,14 +18,14 @@ const HomePage = () => {
     "Please search a recipe or choose an easy-to-cook meal below..."
   );
 
-  // Filter state variables
+  // Filters state variables
   const [tagsFilter, setTagsFilter] = useState([]);
   const [allergensFilter, setAllergensFilter] = useState([]);
   const [difficultyLevel, setDifficultyLevel] = useState("");
   const [timeFilter, setTimeFilter] = useState("");
   const [ratingsFilter, setRatingsFilter] = useState("");
 
-  // Update filters based on checkbox changes
+  // Filter change handler
   const handleFilterChange = (event, filterSetter) => {
     const value = event.target.value;
     filterSetter((prevFilter) =>
@@ -40,10 +35,8 @@ const HomePage = () => {
     );
   };
 
-  // Handle search submissions with combined filters
-  const handleSearch = (event) => {
-    event.preventDefault();
-
+  // Search handler
+  const handleSearch = (query) => {
     const filteredResults = recommendedRecipes.filter((recipe) => {
       const matchesQuery = query ? recipe.name.toLowerCase().includes(query.toLowerCase()) : true;
       const matchesTags = tagsFilter.length ? tagsFilter.every((tag) => recipe.tags.includes(tag)) : true;
@@ -63,7 +56,7 @@ const HomePage = () => {
     );
   };
 
-  // Reset filters
+  // Clear all filters
   const clearFilters = () => {
     setTagsFilter([]);
     setAllergensFilter([]);
@@ -74,45 +67,16 @@ const HomePage = () => {
     setSearchInfo("Please search a recipe or choose an easy-to-cook meal below...");
   };
 
-  const navigateLoR = () => {
-
-      navigate('/ListOfRecipes');
-  };
-  const navigateRecipeDetails = () => {
-
-      navigate('/RecipeDetail');
+  const navigateRecipeDetails = (recipe) => {
+    console.log(`Navigating to details for ${recipe.name}`); // Replace with actual navigation logic
   };
 
   return (
     <div className="homepage">
-      {/* Header */}
-      <header className="header">
-        <div className="logo">
-          <h1>QuickPlate</h1>
-        </div>
-        <div className="search-bar">
-          <input
-            type="text"
-            placeholder="Search your next meal here..."
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className="search-input"
-          />
-          <button onClick={navigateLoR} className="search-button">
-            🔍
-          </button>
-        </div>
-        <div className="login-signup">
-          <Link to="/login">
-            <button className="login-btn">Login</button>
-          </Link>
-          <Link to="/signup">
-            <button className="signup-btn">Sign Up</button>
-          </Link>
-        </div>
-      </header>
+      {/* Use the Header component */}
+      <Header onSearch={handleSearch} />
 
-      {/* Filters and Recipe Section */}
+      {/* Content Section */}
       <div className="content">
         {/* Filters Section */}
         <aside className="filters">
@@ -141,7 +105,7 @@ const HomePage = () => {
 
           {/* Food Allergens Filter */}
           <div className="filter-group">
-            <h4>Food allergens</h4>
+            <h4>Food Allergens</h4>
             <label>
               <input
                 type="checkbox"
@@ -209,43 +173,22 @@ const HomePage = () => {
           <div className="recipes-grid">
             {results.length > 0
               ? results.map((result, index) => (
-                  <div key={index} className="recipe-item">
-                    <button className="clickable-area" onClick={() => navigateRecipeDetails(result)}>
-                      <div className="recipe-card"> </div>
-                      <div className="recipe-name">{result.name}</div>
-                    </button>
+                  <div key={index} className="recipe-item" onClick={() => navigateRecipeDetails(result)}>
+                    <div className="recipe-card"></div>
+                    <div className="recipe-name">{result.name}</div>
                   </div>
                 ))
-              : recommendedRecipes.map((recipe, index) => (
-                  <div key={index} className="recipe-item">
-                    <button className="clickable-area" onClick={() => navigateRecipeDetails(recipe)}>
-                      <div className="recipe-card"></div>
-                      <div className="recipe-name">{recipe.name}</div>
-                    </button>
+              : trendingRecipes.map((recipe, index) => (
+                  <div key={index} className="recipe-item" onClick={() => navigateRecipeDetails(recipe)}>
+                    <div className="recipe-card"></div>
+                    <div className="recipe-name">{recipe.name}</div>
                   </div>
                 ))}
           </div>
-
-          {/* Trending Recipes Section - Show only if no search results */}
-          {results.length === 0 && (
-            <>
-              <h3>Trending Recipes:</h3>
-              <div className="recipes-grid">
-                {trendingRecipes.map((recipe, index) => (
-                  <div key={index} className="recipe-item">
-                    <button className="clickable-area" onClick={() => navigateRecipeDetails(recipe)}>
-                      <div className="recipe-card"></div>
-                      <div className="recipe-name">{recipe.name}</div>
-                    </button>
-                  </div>
-                ))}
-              </div>
-            </>
-          )}
         </section>
       </div>
 
-      {/* Footer */}
+      {/* Footer Section */}
       <footer className="footer">
         <a href="#">About us</a>
         <a href="#">Terms and Conditions</a>

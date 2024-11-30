@@ -65,3 +65,27 @@
 //     throw new Error("Failed to update password.");
 //   }
 // };
+
+/*
+export const fetchUserProfile = async (token) => {
+    try {
+        const response = await fetch(`${apiURL}/profile`, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+            },
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.message || "Could not fetch user profile");
+        }
+
+        return await response.json();
+    }catch (error) {
+        throw new Error(error.message || "Unkown issue when fetching user profile");
+    }
+};
+*/
+

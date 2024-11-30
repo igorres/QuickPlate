@@ -1,6 +1,6 @@
 import React, { useState } from "react";
+import Header from "../components/Header";
 import { Link, useNavigate } from "react-router-dom"; // Import useNavigate
-// import { signUp } from "../services/api";
 import "../styles/SignUp.css";
 
 const SignUp = () => {
@@ -11,7 +11,7 @@ const SignUp = () => {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isHuman, setIsHuman] = useState(false);
   const [agreeTerms, setAgreeTerms] = useState(false);
-  
+
   const navigate = useNavigate(); // Initialize useNavigate
 
   const handleSubmit = async (event) => {
@@ -31,8 +31,6 @@ const SignUp = () => {
     console.log("User Data:", userData);
 
     try {
-      // const result = await signUp(userData);
-      // console.log("Sign Up successful", result);
       window.alert("Sign Up Successful!");
       navigate("/login"); // Navigate to login page on successful signup
     } catch (error) {
@@ -43,32 +41,27 @@ const SignUp = () => {
 
   return (
     <div className="signup-page">
-      <header className="header">
-        <Link to="/" className="logo">
-          <h1>QuickPlate</h1>
-        </Link>
-      </header>
-
+      <Header />
       <div className="container">
         <form onSubmit={handleSubmit} className="signup-form">
           <div className="name-fields">
             <div className="user-data">
-              <label htmlFor="firstname">First name</label>
+              <label htmlFor="firstname">First name:</label>
               <input
                 type="text"
                 id="firstname"
-                placeholder="first name"
+                placeholder="First name"
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 required
               />
             </div>
             <div className="user-data">
-              <label htmlFor="lastname">Last name</label>
+              <label htmlFor="lastname">Last name:</label>
               <input
                 type="text"
                 id="lastname"
-                placeholder="last name"
+                placeholder="Last name"
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
                 required
@@ -76,7 +69,7 @@ const SignUp = () => {
             </div>
           </div>
           <div className="user-data">
-            <label htmlFor="email">Email</label>
+            <label htmlFor="email">Email:</label>
             <input
               type="email"
               id="email"
@@ -87,7 +80,7 @@ const SignUp = () => {
             />
           </div>
           <div className="user-data">
-            <label htmlFor="password">Password</label>
+            <label htmlFor="password">Password:</label>
             <input
               type="password"
               id="password"
@@ -98,7 +91,7 @@ const SignUp = () => {
             />
           </div>
           <div className="user-data">
-            <label htmlFor="confirm-password">Confirm Password</label>
+            <label htmlFor="confirm-password">Confirm Password:</label>
             <input
               type="password"
               id="confirm-password"
@@ -109,16 +102,6 @@ const SignUp = () => {
             />
           </div>
           <div className="checkbox-group">
-            <div>
-              <input
-                type="checkbox"
-                id="notarobot"
-                checked={isHuman}
-                onChange={(e) => setIsHuman(e.target.checked)}
-                required
-              />
-              <label htmlFor="notarobot">I am not a Robot</label>
-            </div>
             <div>
               <input
                 type="checkbox"
@@ -133,17 +116,28 @@ const SignUp = () => {
                 <Link to="/terms">Terms of Use</Link>.
               </label>
             </div>
+            <div>
+              <input
+                type="checkbox"
+                id="notarobot"
+                checked={isHuman}
+                onChange={(e) => setIsHuman(e.target.checked)}
+                required
+              />
+              <label htmlFor="notarobot">I am not a Robot</label>
+            </div>
           </div>
-          <button type="submit" className="signup-button">Sign up</button>
+          <button type="submit" className="signup-button">
+            Sign up
+          </button>
+          <div className="footer-links">
+            <div className="account-login">
+              Already have an account? <Link to="/login">Login</Link>
+            </div>
+            <Link to="/privacy-policy">Privacy Policy</Link> |{" "}
+            <Link to="/terms-of-use">Terms of Use</Link>
+          </div>
         </form>
-        <p className="account-login">
-          Already have an account? <Link to="/login">Login</Link>
-        </p>
-        <div className="footer-links">
-          <Link to="/privacy-policy">Privacy Policy</Link> |{" "}
-          <Link to="/terms-of-use">Terms of Use</Link>
-        </div>
-        <p className="footer-company">@quickplate.inc</p>
       </div>
     </div>
   );

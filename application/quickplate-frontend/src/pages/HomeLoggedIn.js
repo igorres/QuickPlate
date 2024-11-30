@@ -1,15 +1,15 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
+import Header from "../components/Header";
+import { useNavigate } from "react-router-dom";
 import "../styles/HomeLoggedIn.css"; // This is the updated CSS for the HomeLoggedIn page
 
 const HomeLoggedIn = () => {
   const navigate = useNavigate();
   const [query, setQuery] = useState("");
-  const [showDropdown, setShowDropdown] = useState(false); // State to show/hide dropdown
   const [recommendedRecipes] = useState([
     { name: "Pasta" },
-    { name: "Pasta"},
-    { name: "Pasta"},
+    { name: "Pasta" },
+    { name: "Pasta" },
   ]);
   const [trendingRecipes] = useState([{ name: "Pasta" }, { name: "Pasta" }, { name: "Pasta" }]);
   const [results, setResults] = useState([]);
@@ -55,55 +55,14 @@ const HomeLoggedIn = () => {
     setSearchInfo("Please search a recipe or choose an easy-to-cook meal below...");
   };
 
-  const navigateLoR = () => {
-    navigate("/ListOfRecipes");
-  };
-
-  const navigateRecipeDetails = () => {
-    navigate("/RecipeDetail");
-  };
-
-  const handleProfileClick = () => {
-    setShowDropdown((prev) => !prev); // Toggle dropdown visibility
-  };
-
-  const handleNavigateProfile = () => {
-    navigate("/profile");
-  };
-
-  const handleLogout = () => {
-    navigate("/"); // Navigate to HomePage on logout
+  const navigateRecipeDetails = (recipe) => {
+    navigate("/RecipeDetail", { state: { recipe } }); // Navigate to RecipeDetail with recipe details
   };
 
   return (
     <div className="homepage">
-      {/* Header */}
-      <header className="header">
-        <div className="logo">
-          <h1>QuickPlate</h1>
-        </div>
-        <div className="search-bar">
-          <input
-            type="text"
-            placeholder="Search your next meal here..."
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className="search-input"
-          />
-          <button onClick={navigateLoR} className="search-button">
-            🔍
-          </button>
-        </div>
-        <div className="profile-button">
-          <button onClick={handleProfileClick} className="profile-btn">Profile</button>
-          {showDropdown && (
-            <div className="dropdown-menu">
-              <button onClick={handleNavigateProfile} className="dropdown-item">Profile</button>
-              <button onClick={handleLogout} className="dropdown-item">Logout</button>
-            </div>
-          )}
-        </div>
-      </header>
+      {/* Using the Header component */}
+      <Header onSearch={handleSearch} />
 
       {/* Filters and Recipe Section */}
       <div className="content">
@@ -181,7 +140,7 @@ const HomeLoggedIn = () => {
                     </button>
                   </div>
                 ))
-              : recommendedRecipes.map((recipe, index) => (
+              : trendingRecipes.map((recipe, index) => (
                   <div key={index} className="recipe-item">
                     <button className="clickable-area" onClick={() => navigateRecipeDetails(recipe)}>
                       <div className="recipe-card"></div>
