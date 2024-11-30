@@ -1,9 +1,7 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom"; // Import useNavigate
 import Header from "../components/Header";
-// import { signUp } from "../services/api";
+import { Link, useNavigate } from "react-router-dom"; // Import useNavigate
 import "../styles/SignUp.css";
-import "../components/Header";
 
 const SignUp = () => {
   const [firstName, setFirstName] = useState("");
@@ -33,8 +31,6 @@ const SignUp = () => {
     console.log("User Data:", userData);
 
     try {
-      // const result = await signUp(userData);
-      //console.log("Sign Up successful", result);
       window.alert("Sign Up Successful!");
       navigate("/login"); // Navigate to login page on successful signup
     } catch (error) {
@@ -52,9 +48,9 @@ const SignUp = () => {
             <div className="user-data">
               <label htmlFor="firstname">First name:</label>
               <input
-                type="box"
+                type="text"
                 id="firstname"
-                placeholder="first name"
+                placeholder="First name"
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 required
@@ -63,9 +59,9 @@ const SignUp = () => {
             <div className="user-data">
               <label htmlFor="lastname">Last name:</label>
               <input
-                type="box"
+                type="text"
                 id="lastname"
-                placeholder="last name"
+                placeholder="Last name"
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
                 required
@@ -109,16 +105,6 @@ const SignUp = () => {
             <div>
               <input
                 type="checkbox"
-                id="notarobot"
-                checked={isHuman}
-                onChange={(e) => setIsHuman(e.target.checked)}
-                required
-              />
-              <label htmlFor="notarobot">I am not a Robot</label>
-            </div>
-            <div>
-              <input
-                type="checkbox"
                 id="agreeTerms"
                 checked={agreeTerms}
                 onChange={(e) => setAgreeTerms(e.target.checked)}
@@ -130,16 +116,27 @@ const SignUp = () => {
                 <Link to="/terms">Terms of Use</Link>.
               </label>
             </div>
+            <div>
+              <input
+                type="checkbox"
+                id="notarobot"
+                checked={isHuman}
+                onChange={(e) => setIsHuman(e.target.checked)}
+                required
+              />
+              <label htmlFor="notarobot">I am not a Robot</label>
+            </div>
           </div>
-          <button type="submit" className="signup-button">Sign up</button>
-          <div className="account-login">
-            Already have an account? <Link to="/login">Login</Link>
-          </div>
+          <button type="submit" className="signup-button">
+            Sign up
+          </button>
           <div className="footer-links">
+            <div className="account-login">
+              Already have an account? <Link to="/login">Login</Link>
+            </div>
             <Link to="/privacy-policy">Privacy Policy</Link> |{" "}
             <Link to="/terms-of-use">Terms of Use</Link>
           </div>
-          <p className="footer-company">@quickplate.inc</p>
         </form>
       </div>
     </div>
