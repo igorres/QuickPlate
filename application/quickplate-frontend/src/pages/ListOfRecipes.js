@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import '../styles/ListOfRecipes.css';
+import Header from "../components/Header";
 
 const FilterSection = ({ onClearFilters }) => {
 
@@ -185,18 +186,7 @@ const RecipeList = () => {
     return (
 
         <div className="recipe-list-page">
-            <header className="header">
-                <div className="logo" onClick={handleLogoClick}>Quickplate</div>
-                <div>
-                    <input type="text" placeholder="Search your next meal here..." className="search-bar" />
-                    <button onClick={navigateLoR} className="search-button">
-                	    🔍
-       	            </button>
-                </div>
-                <button className="login-button" onClick={handleLoginClick}>Login</button>
-                <button className="signup-button" onClick={handleSignUpClick}>Sign up</button>
-            </header>
-
+                <Header />
             <div className="content">
                 <FilterSection />
 

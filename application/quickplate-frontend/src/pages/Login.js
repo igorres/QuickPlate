@@ -13,11 +13,11 @@ const Login = () => {
   const handleLogin = async (event) => {
     event.preventDefault();
 
-    const loginData = { email, password };
+    //const loginData = { email, password };
     try {
-      const { token } = await login(loginData);
-      const userProfile = await fetchUserProfile(token);
-
+      //const { token } = await login(loginData);
+      //const userProfile = await fetchUserProfile(token);
+/*
       if (rememberMe) {
         localStorage.setItem("token", token);
         localStorage.setItem("user", JSON.stringify(userProfile));
@@ -25,8 +25,8 @@ const Login = () => {
         sessionStorage.setItem("token", token);
         sessionStorage.setItem("user", JSON.stringify(userProfile));
       }
-
-      window.alert("Welcome ${userProfile.name}");
+*/
+      window.alert("Welcome ${user.name}");
       navigate("/home-logged-in"); // Redirect to HomeLoggedIn page
     } catch (error) {
       console.error("Login failed:", error.message);

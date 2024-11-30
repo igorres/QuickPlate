@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom"; // Ensure useNavigate is imported
 import "../styles/RecipeDetail.css";
+import Header from "../components/Header";
 
 const RecipeDetail = () => {
   const navigate = useNavigate();
@@ -68,28 +69,7 @@ const RecipeDetail = () => {
 
   return (
     <div className="homepage">
-      <header className="header">
-        <Link to="/" className="logo">
-          <h1>QuickPlate</h1>
-        </Link>
-        <div className="search-bar">
-          <input
-            type="text"
-            placeholder="Search Your Next Food Recipe"
-            className="search-input"
-          />
-          <button className="search-button">🔍</button>
-        </div>
-        <div className="login-signup">
-          <Link to="/login">
-            <button className="login-btn">Login</button>
-          </Link>
-          <Link to="/signup">
-            <button className="signup-btn">SignUp</button>
-          </Link>
-        </div>
-      </header>
-
+      <Header />
       {/* Filters and Recipe Section */}
       <div className="content">
         {/* Filters Section */}
