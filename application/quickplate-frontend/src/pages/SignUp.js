@@ -1,53 +1,51 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { signUp } from "../services/api";
+
+import Header from "../components/Header";
+import { Link, useNavigate } from "react-router-dom"; // Import useNavigate
+
 import "../styles/SignUp.css";
 import quickPlateLogo from "./red.png";// path/to/logo-image
 
 const SignUp = () => {
   const [firstName, setFirstName] = useState("");
-  // const [middleName, setMiddleName] = useState("");
+
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isHuman, setIsHuman] = useState(false);
-  const [agreePolicy, setAgreePolicy] = useState(false);
+
+  const [agreeTerms, setAgreeTerms] = useState(false);
+
+  const navigate = useNavigate(); // Initialize useNavigate
+
 
   const handleSubmit = async (event) => {
     event.preventDefault();
 
-    // Check for password match
     if (password !== confirmPassword) {
-      // Show alert popup if passwords don't match
       window.alert("Passwords do not match. Please try again.");
-      return; // Prevent form submission
-    }
-
-    // Check if the user confirmed they are not a robot
-    if (!isHuman) {
-      window.alert("Please confirm you are not a robot.");
       return;
     }
 
-    // Check if the user confirmed the policy
-    if (!agreePolicy) {
-      window.alert("Please agree to the policy.");
+    if (!isHuman || !agreeTerms) {
+      window.alert("Please confirm you are not a robot and agree to the terms.");
       return;
     }
 
-    // If validation passes, collect the user data
-    const userData = { firstName, lastName, email, password }; // middle name has remove
+
+    const userData = { firstName, lastName, email, password };
+
     console.log("User Data:", userData);
-    window.alert("Sign Up Successful!");
 
     try {
-      const result = await signUp(userData); // Call the API function
-      console.log("Sign Up successful", result);
-      navigate("/login");
+
+      window.alert("Sign Up Successful!");
+      navigate("/login"); // Navigate to login page on successful signup
     } catch (error) {
       console.error("Sign Up failed:", error.message);
-      navigate("/login");
+      window.alert("Sign Up failed. Please try again.");
+
     }
   };
 
@@ -58,47 +56,33 @@ const SignUp = () => {
   };
 
   return (
-    <div className="sign-up-page">
-      <div className="header-block">
-        <Link to="/">
-          <img src={quickPlateLogo} alt="QuickPlate logo" className="logo"/>
-        </Link>
-        {/* <h2>Quickplate</h2> */}
-      </div>
 
+    <div className="signup-page">
+      <Header />
       <div className="container">
-        <h1>Let's get started by creating your account.</h1>
-        <form onSubmit={handleSubmit}>
-          <div className="lineInRow">
+        <form onSubmit={handleSubmit} className="signup-form">
+          <div className="name-fields">
             <div className="user-data">
-              <label htmlFor="firstname">First Name:</label>
+              <label htmlFor="firstname">First name:</label>
               <input
                 type="text"
                 id="firstname"
+                placeholder="First name"
                 value={firstName}
                 onChange={(e) => setFirstName(e.target.value)}
                 required
-                placeholder="Your first name"
               />
             </div>
-            {/* <div className="user-data">
-              <label htmlFor="middlename">Middle Name:</label>
-              <input
-                type="text"
-                id="middlename"
-                value={middleName}
-                onChange={(e) => setMiddleName(e.target.value)}
-              />
-            </div> */}
             <div className="user-data">
-              <label htmlFor="lastname">Last Name:</label>
+              <label htmlFor="lastname">Last name:</label>
               <input
                 type="text"
                 id="lastname"
+                placeholder="Last name"
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
                 required
-                placeholder="Your last name"
+
               />
             </div>
           </div>
@@ -107,10 +91,12 @@ const SignUp = () => {
             <input
               type="email"
               id="email"
+
+              placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
-              placeholder="Enter your email"
+
             />
           </div>
           <div className="user-data">
@@ -118,10 +104,12 @@ const SignUp = () => {
             <input
               type="password"
               id="password"
+
+              placeholder="Enter your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
-              placeholder="Enter your password"
+
             />
           </div>
           <div className="user-data">
@@ -129,62 +117,52 @@ const SignUp = () => {
             <input
               type="password"
               id="confirm-password"
+
+              placeholder="Confirm Password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
               required
-              placeholder="Re-enter your password"
             />
           </div>
-
-          <div className="lineInRow">
-            <div className="user-data">
-              <div className="row-space">
-                <input
-                  type="checkbox"
-                  id="notarobot"
-                  checked={isHuman}
-                  onChange={(e) => setIsHuman(e.target.checked)}
-                  required
-                />
-                <label htmlFor="notarobot">I am not a robot</label>
-              </div>
+          <div className="checkbox-group">
+            <div>
+              <input
+                type="checkbox"
+                id="agreeTerms"
+                checked={agreeTerms}
+                onChange={(e) => setAgreeTerms(e.target.checked)}
+                required
+              />
+              <label htmlFor="agreeTerms">
+                By creating an account, I agree to comply with and be bound by
+                the <Link to="/policy">Policy</Link> &{" "}
+                <Link to="/terms">Terms of Use</Link>.
+              </label>
             </div>
-            <div className="user-data">
-              <div className="lineInRow">
-                <input
-                  type="checkbox"
-                  id="agreepolicy"
-                  checked={agreePolicy}
-                  onChange={(e) => setAgreePolicy(e.target.checked)}
-                  required
-                />
-                <label htmlFor="agreepolicy">
-                  By creating an account, I agree to comply with 
-                  and be bound by&nbsp;
-                  <a href="/path/to/privacy-policy.pdf" target="_blank" rel="noopener noreferrer">Policy</a> 
-                  &nbsp;&&nbsp;
-                  <a href="/path/to/terms-of-use.pdf" target="_blank" rel="noopener noreferrer">Terms of Use</a>. 
-                </label>
-              </div>
+            <div>
+              <input
+                type="checkbox"
+                id="notarobot"
+                checked={isHuman}
+                onChange={(e) => setIsHuman(e.target.checked)}
+                required
+              />
+              <label htmlFor="notarobot">I am not a Robot</label>
             </div>
           </div>
-          <button type="submit">Sign Up</button>
-          <div className="padding">
-            Already have an account? &nbsp;
-            <Link to="/login">
-             <a href="./login">Login</a>
-            </Link>
+          <button type="submit" className="signup-button">
+            Sign up
+          </button>
+          <div className="footer-links">
+            <div className="account-login">
+              Already have an account? <Link to="/login">Login</Link>
+            </div>
+            <Link to="/privacy-policy">Privacy Policy</Link> |{" "}
+            <Link to="/terms-of-use">Terms of Use</Link>
           </div>
         </form>
       </div>
 
-
-      <div className="policy">
-       <h1>
-        <a href="/path/to/privacy-policy.pdf" target="_blank" rel="noopener noreferrer">Privacy Policy</a> &nbsp;|&nbsp;&nbsp;
-        <a href="/path/to/terms-of-use.pdf" target="_blank" rel="noopener noreferrer">Terms of Use</a>
-       </h1>
-      </div>
     </div>
   );
 };

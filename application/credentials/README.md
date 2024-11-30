@@ -29,14 +29,14 @@ up to date with the latest information.
 
 - **SSH Access to Database**
   - Open  mysql-workbench and configure connections to local host
-    - SSH host name: ec2-35-174-220-128.compute-1.amazonaws.com
+    - SSH host name: ec2-3-146-213-229.us-east-2.compute.amazonaws.com
     - SSH username: ec2-user
     - SSH password: csc648T06
     - SSH key file: .pem
-    - Hostname: database-1.c1ua2ey2uskl.us-east-2.rds.amazonaws.com
+    - Hostname: database-1.cbikui6qqjq6.us-east-2.rds.amazonaws.com
     - Port: 3306
-    - Username: adminjg
-    - Password: mypasswordjg
+    - Username: team06
+    - Password: team06*csc648
 
 - **API Keys and Secret Management**
   - Store secrets securely:
