@@ -21,14 +21,14 @@ var connection = mysql.createConnection({
   // connectionLimit: 50 // mysql instance limit is around 100
 });
 //*/
-connection.connect(function(error) {
-  if (error) {
-    console.error('Database connection failed: ' + error.stack);
-    return;
-  }
+// connection.connect(function(error) {
+//   if (error) {
+//     console.error('Database connection failed: ' + error.stack);
+//     return;
+//   }
 
-  console.log('Connected to database.');
-});
+//   console.log('Connected to database.');
+// });
 
 function insertRecord(tableName, data, callback) {
   let fields = [];
@@ -52,34 +52,38 @@ function insertRecord(tableName, data, callback) {
 }
 
 function insertIngredient(ingredient) { // insert tempt ingredient
-  let query = `INSERT INTO Ingredient (name, calories) VALUES (?, -1)`;
-  if(typeof ingredient !== 'string') throw new Error("invaild ingredient format");
-  connection.query(query, ingredient, (error, result) => {
-    if (error) {
-      console.log("Insert ingredient failed! value: " + ingredient + " \n");
-      return -1;
-    }
-    return result.insertId; // return ingredient id
+  return new Promise((resolve, reject) => {
+    let query = `INSERT INTO ingredients (name, calories) VALUES (?, -1)`;
+    if(typeof ingredient !== 'string') return reject(new Error("invaild ingredient format"));
+    connection.query(query, ingredient, (error, result) => {
+      if (error) {
+        console.log("Insert ingredient failed! value: " + ingredient + " \n");
+        return reject(-1);
+      }
+        resolve(result.insertId); // return ingredient id
+    });
   });
 }
 
+/**
+ * 
+ * @param {*} listOfData 
+ * e.g [ [1,1,1,'g'],[1,2,2,'g'] ] 
+ * value meaning [ {recipe_id: 1, ingredient_id: 1, amount: 1, units: g}, {recipe_id: 1, ingredient_id: 2, amount: 2, units: g}]
+ * 
+ * @param {*} callback [error, failedINsert result]
+ */
 function insertContain(listOfData, callback) {
-  const tableName = 'Contain';
-  failedInsert = [];
-  let completed = 0;
+  const placeholders = listOfData.map(() => '(?,?,?,?)').join(', ');
+  const query = `INSERT INTO contains (recipe_id, ingredients_id, amount, units) VALUES ${placeholders}`;
+  const flattenedValues = listOfData.flat();
   
-  listOfData.forEach(data => {
-    insertRecord(tableName, data, (error, result) => {
-      completed++;
-      if (error) {
-        failedInsert.push(data);
-      }
-
-      // Check if all insertions are completed
-      if (completed === listOfData.length) {
-        callback(null, failedInsert);
-      }
-    });
+  connection.query(query, flattenedValues, (error, result) => {
+    if (error) {
+      console.log("Insert contain table failed! value: " + listOfData + " \n");
+      callback(error, null);
+    }
+    callback(null, result);
   });
   
 }
@@ -117,6 +121,7 @@ function updateRecordByID(tableName, data, id, callback){
   let idKey = Object.keys(id)[0];
   let idValue = Object.values(id)[0];
   let condition = `${idKey} = ?`;
+  console.log('condition:   '+condition+'\n');
 
   // Add the id value to the values array
   values.push(idValue);
@@ -130,6 +135,12 @@ function updateRecordByID(tableName, data, id, callback){
 
 
 
-module.exports = {connection, insertRecord, deleteRecordByID, updateRecordByID};
+module.exports = {
+  connection, 
+  insertRecord, 
+  deleteRecordByID, 
+  updateRecordByID, 
+  insertContain, 
+  insertIngredient};
 
 // connection.end();

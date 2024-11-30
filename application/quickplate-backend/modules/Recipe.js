@@ -1,5 +1,5 @@
 const db = require("../db")
-// const s = require('./Search')
+const search = require('./Search')
 const tableName = 'Recipe';
 
 const fields = ['author', 'instructions', 'calories', 'difficulty_rating', 'recipe_name'];
@@ -39,28 +39,49 @@ class Recipe{
     }
 
     /*
-    Parameters: data = [recipe:[info for recipe table, example in #fieldMap], 
-                       ingredient: [ ['egg', 20, 'kg' ], ['suger', 10, 'g'] ] ]
-    return: boolean value or throw error
+    @Parameters: data = [recipeINFO:[info for recipe table, example in #fieldMap], 
+                       ingredientINFO: [ ['egg', 20, 'kg' ], ['suger', 10, 'g'] ] ]
+    @return: boolean value or throw error
     */
     static create(data){
         // const tableName = 'RegisteredUser';
-        const recipeINFO = this.#mapToDatabaseFields(data.recipeINFO);
-        const ingredientINFO = data.ingredientINFO;
-        const recipeID = -1;
+        let recipeINFO = this.#mapToDatabaseFields(data.recipeINFO);
+        let ingredientINFO = data.ingredientINFO;
+        let recipeID = -1;
+        let ListOfIngredientINFO = [];
         
-        // insert record to recipe table
-        db.insertRecord(tableName, userData, (error, result) => {
+        // reform ingredient info struct for insert contain table and get total calories
+        search.getIngredientID(ingredientINFO, (error, result) => {
             if (error) {
-                new Error("Insert Recipe table failed! \n");
+                throw new Error("Get ingredient id failed! \n");
+            }
+            
+            recipeINFO.value["calories"] = result.totalCalories;
+            ListOfIngredientINFO = result.containTableVar;
+        });
+
+        // insert record to recipe table
+        db.insertRecord(tableName, recipeINFO, (error, result) => {
+            if (error) {
+                throw new Error("Insert Recipe table failed! \n");
             }
             recipeID = result; 
         });
 
         if(recipeID<0) throw new Error("Failed to get the recipe id, unknow error.\n");
-        Search 
+    
         // insert record to contain table
+        ListOfIngredientINFO = ListOfIngredientINFO.map( row => {
+            row[0]= recipeID;
+            return row;
+        });
+        db.insertContain(ListOfIngredientINFO, (error, result) => {
+            if (error) {
+                throw new Error("Insert Contain table failed! \n");
+            }
+        });
 
+        return;
     }
 
     static edit(recipe, modifyFields, values){
