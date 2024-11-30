@@ -48,6 +48,7 @@ function testGetIngredientID() {
             if (error) {
                 resolve({ test: 'Get Ingredient ID', error });
             } else {
+                console.log(results.containTableVar)
                 resolve({ test: 'Get Ingredient ID: ', results });
             }
         });

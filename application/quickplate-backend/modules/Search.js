@@ -120,7 +120,7 @@ function getIngredientID(ingredientArray, callback) {
     let results = [];
     let totalCalories = 0;
     const ingredientNames = ingredientArray.map(item => item[0].toLowerCase());
-    console.log(ingredientNames);
+    // console.log(ingredientNames);
 
 
     let query = `SELECT i.ingredients_id, i.name, i.calories
@@ -135,9 +135,7 @@ function getIngredientID(ingredientArray, callback) {
                 throw new Error("can't get the ingredient id.\n");
             }
             // console.log(res) // result had return
-            // rows.push(res);
-            console.log(ingredientArray);
-
+            // console.log(ingredientArray);
 
             res.forEach(row => {
                 // console.log(row)
@@ -161,34 +159,25 @@ function getIngredientID(ingredientArray, callback) {
                         amount,
                         units
                     ]);
-                    console.log('middle return results: ' + results);
+                    // console.log('middle return results: ' + results);
                 }
             });
-            console.log('totalCalories results: ' + totalCalories);
-            console.log(ingredientArray);
-            ingredientArray.forEach(row => {
+            // console.log('totalCalories results: ' + totalCalories);
+            // console.log(ingredientArray);
+            ingredientArray.forEach(async row => {
+                const [name, amount, units] = row;
+                const id = await db.insertIngredient(name);
                 
+                results.push([
+                    -1,
+                    id,
+                    amount,
+                    units
+                ]);
             })
-
+            callback(null, {totalCalories: totalCalories, containTableVar: results});
         });
-        // console.log('outside result: '+rows) // no result
-
-
-        // check any unfind ingredient
-        // if (ingredientArray.length > 0) {
-        //     ingredientArray.forEach(async row => {
-        //         const [name, amount, units] = row;
-        //         // const id = await db.insertIngredient(name);
-        //         results.push([
-        //             -1,
-        //             // id,
-        //             amount,
-        //             units
-        //         ]);
-        //     });
-        // }
-
-        callback(null, { totalCalories: totalCalories, containTableVar: results });
+        
     } catch (error) {
         console.error('Error fetching ingredient IDs:', error);
         callback(error ,null);
