@@ -1,6 +1,6 @@
-// // src/services/api.js
+//src/services/api.js
 
-// const apiUrl = process.env.REACT_APP_API_URL || "http://localhost:5000";
+//const apiUrl = process.env.REACT_APP_API_URL || "http://localhost:5000";
 
 // export const signUp = async (userData) => {
 //   try {

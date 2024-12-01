@@ -4,6 +4,7 @@ import Header from "../components/Header"; // Importing Header
 import Footer from "../components/Footer"; // Importing Footer
 import Filters from "../components/Filters"; // Importing Filters component
 import '../styles/ListOfRecipes.css';
+import Header from "../components/Header";
 
 const RecipeItem = ({ onViewClick }) => {
     return (
@@ -33,7 +34,8 @@ const RecipeList = () => {
 
     return (
         <div className="recipe-list-page">
-            <Header /> {/* Adding Header Component */}
+
+                <Header />
 
             <div className="content">
                 <Filters /> {/* Using the existing Filters component */}

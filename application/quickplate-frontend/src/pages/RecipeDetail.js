@@ -3,6 +3,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Filters from "../components/Filters"; // Import the new Filters component
 import "../styles/RecipeDetail.css";
+import Header from "../components/Header";
 
 const RecipeDetail = () => {
   const [applianceFilter, setApplianceFilter] = useState([]);
