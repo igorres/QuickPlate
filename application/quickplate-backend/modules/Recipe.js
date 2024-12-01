@@ -43,45 +43,61 @@ class Recipe{
                        ingredientINFO: [ ['egg', 20, 'kg' ], ['suger', 10, 'g'] ] ]
     @return: boolean value or throw error
     */
-    static create(data){
+    static async create(data){
         // const tableName = 'RegisteredUser';
         let recipeINFO = this.#mapToDatabaseFields(data.recipeINFO);
         let ingredientINFO = data.ingredientINFO;
         let recipeID = -1;
         let ListOfIngredientINFO = [];
         
-        // reform ingredient info struct for insert contain table and get total calories
-        search.getIngredientID(ingredientINFO, (error, result) => {
-            if (error) {
-                throw new Error("Get ingredient id failed! \n");
-            }
+        try{
+            // reform ingredient info struct for insert contain table and get total calories
+            const totalCaloriesAndContainTableVar = await new Promise((resolve, reject) => {
+                search.getIngredientID(ingredientINFO, (error, result) => {
+                    if (error) {
+                        reject(new Error("Get ingredient id failed!"));
+                    }
+                    resolve(result);
+                });
+            })
+
+            recipeINFO.calories = totalCaloriesAndContainTableVar.totalCalories;
+            ListOfIngredientINFO = totalCaloriesAndContainTableVar.containTableVar;
+
+            // insert record to recipe table
+            recipeID = await new Promise((resolve, reject) => {
+                db.insertRecord(tableName, recipeINFO, (error, result) => {
+                    if (error) {
+                        reject( new Error("Insert Recipe table failed! \n"));
+                    }
+                    resolve(result);
+                });
+            });
             
-            recipeINFO.value["calories"] = result.totalCalories;
-            ListOfIngredientINFO = result.containTableVar;
-        });
 
-        // insert record to recipe table
-        db.insertRecord(tableName, recipeINFO, (error, result) => {
-            if (error) {
-                throw new Error("Insert Recipe table failed! \n");
-            }
-            recipeID = result; 
-        });
+            if(recipeID<0) throw new Error("Failed to get the recipe id, unknow error.\n");
+        
+            // insert record to contain table
+            ListOfIngredientINFO = ListOfIngredientINFO.map( row => {
+                row[0]= recipeID;
+                return row;
+            });
 
-        if(recipeID<0) throw new Error("Failed to get the recipe id, unknow error.\n");
-    
-        // insert record to contain table
-        ListOfIngredientINFO = ListOfIngredientINFO.map( row => {
-            row[0]= recipeID;
-            return row;
-        });
-        db.insertContain(ListOfIngredientINFO, (error, result) => {
-            if (error) {
-                throw new Error("Insert Contain table failed! \n");
-            }
-        });
+            await new Promise((resolve, reject) => {
+                db.insertContain(ListOfIngredientINFO, (error, result) => {
+                    if (error) {
+                        reject(new Error("Insert Contain table failed! \n"));
+                    }
+                    resolve(result);
+                });
+            });
 
-        return;
+            return true;
+
+        } catch (error){
+            console.error(error);
+            throw new Error('failed to create cecipe');
+        }
     }
 
     static edit(recipe, modifyFields, values){
@@ -91,27 +107,6 @@ class Recipe{
     static delete(recipe){
 
     }
-
-
-    /*
-    SELECT * FROM Recipe WHERE name LIKE ? OR ingredients LIKE  ? ;
-
-    SELECT Recipe.* 
-    FROM Recipe 
-    JOIN RatingSystem ON Recipe.recipe_id = RatingSystem.recipe_id
-    JOIN SearchFilter ON Recipe.recipe_id = SearchFilter.recipe_id
-    WHERE SearchFIlter.keyword LIKE ?
-        AND RatingSystem.likes >= ?
-    ORDER BY RatingSystem.likes DESC
-
-    data = {
-        exclude={'f1','f2'}
-        include={'f3','f4'}
-        difficulty={'easy'}
-        rating={300}
-
-    }
-    */
     
 
 }
