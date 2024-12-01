@@ -1,4 +1,4 @@
-const search = require('../modules/Search'); // Adjust to your db module path
+const search = require('../modules/Search'); 
 const db = require('../db');
 
 // Test 1: Simple Search

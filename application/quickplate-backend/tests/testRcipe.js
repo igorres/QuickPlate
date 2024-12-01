@@ -1,13 +1,8 @@
-const {Recipe} = require('../modules/Recipe'); // Adjust to your db module path
+const {Recipe} = require('../modules/Recipe'); 
 const db = require('../db');
 
 // Test 3: getIngredientID
 function testCreate() {
-    const ingredientArray = [
-        ['Sugar', 100, 'g'],
-        ['Flour', 200, 'g']
-        // ['UnknownIngredient', 50, 'grams']
-    ];
     
     data = {recipeINFO: {author: 'author', instructions: 'instructions', difficulty_rating: 'easy',recipe_name: 'recipe_name'}, 
             ingredientINFO: [ ['egg', 20, 'kg' ], ['sugar', 10, 'g'] ]};

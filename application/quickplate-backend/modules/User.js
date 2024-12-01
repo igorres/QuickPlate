@@ -1,4 +1,5 @@
 const db = require("../db");
+const search = require('./Search');
 const bcrypt = require('bcrypt');
 const tableName = 'RegisteredUser';
 
@@ -33,38 +34,57 @@ class User{
     static #hashPassword(password){
         return bcrypt.hashSync(password, 10);
     }
-    static verifyPassword(enteredPassword, storedHash) {// Compares the password with the hash
-        return bcrypt.compareSync(enteredPassword, storedHash); 
+
+    static verifyPassword(username, password) {// Compares the password with the hash
+        return new Promise((resolve) => {
+            search.getDataBySpecifyColumn(tableName, 'username', username, (err, res) => {
+                if(err) {resolve(false);}
+
+                if(res.length > 0 && bcrypt.compareSync(password, res[0].password)) {
+                    resolve(true);
+                }
+                resolve(false);
+            });
+        });
     }
 
+    /**
+     * 
+     * @param {*} data  e.g 
+     */
     static create(data){
         // const tableName = 'RegisteredUser';
-        const userData = this.#mapToDatabaseFields(data);
+        let userData = this.#mapToDatabaseFields(data);
         userData.password = this.#hashPassword(userData.password) // Hashing a password
-        db.insertRecord(tableName, userData, (error, result) => {
-            if (error) {
-                console.error('Error creating user:', error);
-                return false;
-            }
-            return true;
-        });
+
+        return new Promise( (resolve, reject) => {
+            db.insertRecord(tableName, userData, (error, result) => {
+                if (error) {
+                    console.error('Error creating user:', error);
+                    reject("Failed to create a user!");
+                }
+                resolve(result); //return a user id
+            });
+        })
     }
 
     static edit(data){
         const userData = this.#mapToDatabaseFields(data);
-
-        id = {user_id: userData.user_id};
-        if (!id.user_id){
+        if (!userData.user_id){
             throw new Error("id is empty");
         }
+
+        let id = {user_id: userData.user_id};
         delete userData.user_id;
 
-        db.updateRecordByID(tableName, userData, id, (error, result) => {
-            if (error) {
-                console.error('Error updating user:', error);
-                return false;
-            }
-            return true;
+        return new Promise( (resolve, reject) => {
+            db.updateRecordByID(tableName, userData, id, (error, result) => {
+                if (error) {
+                    console.error('Error updating user:', error);
+                    reject(error);
+                }
+                resolve(result);
+            });
         });
     }
 

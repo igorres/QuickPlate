@@ -182,7 +182,24 @@ function getIngredientID(ingredientArray, callback) {
         console.error('Error fetching ingredient IDs:', error);
         callback(error ,null);
     }
+}
+
+function getDataBySpecifyColumn(tableName, column, value, callback) {
+
+    const query = `
+                SELECT *
+                FROM ${tableName} 
+                WHERE ${column} = ?;
+    `
+    
+    db.connection.query(query, value, (err, res) => {
+        if (err) {
+            callback(err,null);
+        }
+        callback(null,res);
+    })
 
 }
 
-module.exports = {simpleSearch, advancedSearch, getIngredientID};
+
+module.exports = {simpleSearch, advancedSearch, getIngredientID, getDataBySpecifyColumn};
