@@ -2,18 +2,18 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    width: 100%; /* Full-width header */
-    padding: 10px 20px; /* Add padding for spacing */
+    width: 100%;
+    padding: 10px 20px;
     box-sizing: border-box;
-    background-color: #fff; /* Match the background color */
-    border-bottom: 1px solid #ccc; /* Subtle bottom border */
+    background-color: #fff; 
+    border-bottom: 1px solid #ccc;
   }
   
   .header .logo {
     font-size: 24px;
     font-weight: bold;
-    color: #b3a76d; /* Logo color */
-    cursor: pointer; /* Make the logo clickable */
+    color: #b3a76d;
+    cursor: pointer;
   }
   
   .header .search-bar {

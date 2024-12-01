@@ -34,13 +34,6 @@
     cursor: pointer;
 }
 
-.footer {
-    display: flex;
-    justify-content: space-around;
-    padding: 10px;
-    background-color: #f8f8f8;
-}
-
 /*************************************** Body ********************************************/
 .uploadRecipe-container {
     display: grid;

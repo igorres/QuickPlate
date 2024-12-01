@@ -1,24 +1,18 @@
 import React, { useState } from "react";
-import { Link, useNavigate } from "react-router-dom"; // Ensure useNavigate is imported
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+import Filters from "../components/Filters"; // Import the new Filters component
 import "../styles/RecipeDetail.css";
 import Header from "../components/Header";
 
 const RecipeDetail = () => {
-  const navigate = useNavigate();
-  // eslint-disable-next-line no-unused-vars
   const [applianceFilter, setApplianceFilter] = useState([]);
   const [likes, setLikes] = useState(0); // State to manage likes count
-  // eslint-disable-next-line no-unused-vars
-  const [neededIngredients, setNeededIngredients] = useState([]); 
-
-  const handleSaveRecipeClick = () => {
-    navigate("/AccessRestricted"); // Ensure the path matches the route in App.js
-  };
-
+  const [neededIngredients, setNeededIngredients] = useState([]);
 
   const recipe = {
     title: "Delicious Pasta",
-    image: "path_to_your_image.jpg", 
+    image: "path_to_your_image.jpg",
     ingredients: [
       { quantity: "200g", item: "Pasta" },
       { quantity: "2 tbsp", item: "Olive Oil" },
@@ -37,31 +31,13 @@ const RecipeDetail = () => {
       "Season the pasta with salt and pepper to taste, adjusting as needed.",
       "If the pasta seems dry, add a small splash of the reserved pasta water to help coat the noodles.",
       "Transfer the pasta to serving plates, and garnish with freshly grated Parmesan cheese.",
-      "Serve hot and enjoy!"
+      "Serve hot and enjoy!",
     ],
   };
 
-  // const handleSaveRecipeClick = () => {
-  //   navigate("/access-restricted"); // Redirects to AccessRestricted page
-  // };
-  const handleApplianceChange = (event) => {
-    const selectedAppliance = event.target.value;
-    setApplianceFilter((prevFilter) => {
-      if (prevFilter.includes(selectedAppliance)) {
-        return prevFilter.filter((appliance) => appliance !== selectedAppliance);
-      } else {
-        return [...prevFilter, selectedAppliance];
-
-        navigate("/access-restricted");
-      }
-    });
-  };
-
-  
   const handleLikeClick = () => {
     setLikes(likes + 1); // Increment the likes count
   };
-
 
   const handleAddIngredient = (ingredient) => {
     setNeededIngredients((prevList) => [...prevList, ingredient]);
@@ -70,53 +46,11 @@ const RecipeDetail = () => {
   return (
     <div className="homepage">
       <Header />
+
       {/* Filters and Recipe Section */}
       <div className="content">
-        {/* Filters Section */}
-        <aside className="filters">
-          <h3>Filters</h3>
-          <ul>
-            <li>
-              <h4>Filter by Cooking Appliance</h4>
-              <div className="filter-item">
-                <label htmlFor="oven">
-                  <input
-                    type="checkbox"
-                    id="oven"
-                    value="Oven"
-                    onChange={handleApplianceChange}
-                  />
-                  Oven
-                </label>
-              </div>
-              <div className="filter-item">
-                <label htmlFor="stovetop">
-                  <input
-                    type="checkbox"
-                    id="stovetop"
-                    value="Stovetop"
-                    onChange={handleApplianceChange}
-                  />
-                  Stovetop
-                </label>
-              </div>
-              <div className="filter-item">
-                <label htmlFor="microwave">
-                  <input
-                    type="checkbox"
-                    id="microwave"
-                    value="Microwave"
-                    onChange={handleApplianceChange}
-                  />
-                  Microwave
-                </label>
-              </div>
-            </li>
-            <li>Filter by Ingredients</li>
-            <li>Filter by Tags (Events)</li>
-            <li>Filter by Excluded Ingredients</li>
-          </ul>
-        </aside>
+        {/* Replacing filters section with Filters component */}
+        <Filters />
 
         {/* Recipe Section */}
         <section className="recipes">
@@ -147,7 +81,6 @@ const RecipeDetail = () => {
                   <tr>
                     <th>Quantity</th>
                     <th>Ingredient</th>
-                    
                   </tr>
                 </thead>
                 <tbody>
@@ -167,10 +100,10 @@ const RecipeDetail = () => {
                   ))}
                 </tbody>
               </table>
-              <button className="save-recipe-btn" onClick={handleSaveRecipeClick}>
+              <button className="save-recipe-btn">
                 Save Recipe
               </button>
-              </div>
+            </div>
             <div className="directions">
               <h4>Directions:</h4>
               <ol>
@@ -182,14 +115,7 @@ const RecipeDetail = () => {
           </div>
         </section>
       </div>
-
-      {/* Footer Section */}
-      <footer className="footer">
-        <a href="#">About Us</a>
-        <a href="#">Privacy</a>
-        <a href="#">Contact Us</a>
-        <a href="#">Security</a>
-      </footer>
+      <Footer />
     </div>
   );
 };

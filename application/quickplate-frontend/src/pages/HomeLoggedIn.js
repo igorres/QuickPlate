@@ -1,5 +1,6 @@
 import React, { useState } from "react";
 import Header from "../components/Header";
+import Footer from "../components/Footer";
 import { useNavigate } from "react-router-dom";
 import "../styles/HomeLoggedIn.css"; // This is the updated CSS for the HomeLoggedIn page
 
@@ -61,9 +62,7 @@ const HomeLoggedIn = () => {
 
   return (
     <div className="homepage">
-      {/* Using the Header component */}
-      <Header onSearch={handleSearch} />
-
+      <Header />
       {/* Filters and Recipe Section */}
       <div className="content">
         <aside className="filters">
@@ -168,14 +167,7 @@ const HomeLoggedIn = () => {
           )}
         </section>
       </div>
-
-      {/* Footer */}
-      <footer className="footer">
-        <a href="#">About us</a>
-        <a href="#">Terms and Conditions</a>
-        <a href="#">Our Privacy Policy</a>
-        <a href="#">Contact us</a>
-      </footer>
+      <Footer />
     </div>
   );
 };

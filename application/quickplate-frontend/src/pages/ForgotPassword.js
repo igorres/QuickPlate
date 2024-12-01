@@ -1,20 +1,20 @@
 import React, { useState } from "react";
+import Header from "../components/Header";
 import { Link, useNavigate } from "react-router-dom";
-// import { sendPasswordResetEmail } from "../services/api"; 
 import "../styles/ForgotPassword.css";
 
 const ForgotPassword = () => {
   const [email, setEmail] = useState("");
   const [error, setError] = useState("");
-  const navigate = useNavigate(); 
+  const navigate = useNavigate();
 
   const handleSubmit = async (event) => {
     event.preventDefault();
-    setError(""); 
+    setError("");
 
     try {
       // await sendPasswordResetEmail(email);
-      navigate("/newpassword");  
+      navigate("/newpassword");
     } catch (err) {
       setError(err.message || "Failed to send password reset email. Please try again.");
     }
@@ -22,13 +22,7 @@ const ForgotPassword = () => {
 
   return (
     <div className="forgot-password-page">
-      {/* Header with Logo */}
-      <header className="header">
-        <Link to="/" className="logo">
-          <h1>QuickPlate</h1>
-        </Link>
-      </header>
-
+      <Header />
       {/* Main Content */}
       <main className="forgot-password-container">
         <h2>Forgot Password?</h2>
@@ -45,13 +39,17 @@ const ForgotPassword = () => {
               required
             />
           </div>
-          <button type="submit" className="forgot-password-button">Reset Password</button>
+          <button type="submit" className="forgot-password-button">
+            Reset Password
+          </button>
         </form>
         {error && <p className="error-message">{error}</p>}
 
         {/* Back to Login Link */}
         <p>
-          <Link to="/login" className="back-to-login">Back to Login</Link>
+          <Link to="/login" className="back-to-login">
+            Back to Login
+          </Link>
         </p>
       </main>
     </div>
