@@ -52,20 +52,36 @@ class User{
      * 
      * @param {*} data  e.g 
      */
-    static create(data){
+    static async create(data){
+        const profilesTable = 'Profiles';
         // const tableName = 'RegisteredUser';
         let userData = this.#mapToDatabaseFields(data);
         userData.password = this.#hashPassword(userData.password) // Hashing a password
+        
 
-        return new Promise( (resolve, reject) => {
+        const userID = await new Promise( (resolve, reject) => {
             db.insertRecord(tableName, userData, (error, result) => {
                 if (error) {
                     console.error('Error creating user:', error);
                     reject("Failed to create a user!");
                 }
+
                 resolve(result); //return a user id
             });
         })
+        const profilesData = {user_id: userID}
+
+        const profilesID = await new Promise( (resolve, reject) => {
+
+            db.insertRecord(profilesTable, profilesData, (err, res) => {
+                if (err) {
+                    console.error('Error creating user:', error);
+                    reject("Failed to create profile!");
+                }
+                resolve(res);//return a profile id
+            });
+        })
+        return {userID:userID, profileID: profilesID};
     }
 
     static edit(data){

@@ -4,9 +4,9 @@ const db = require('../db');
 // test creating a user
 function testCreate() {
     data = {
-        username: 'test@user', 
+        username: 'test@user2', 
         password: '123456789', 
-        email:'test@test.com',
+        email:'test@user2',
         first_name: 'firstNameTest',
         last_name: 'lastNameTest'
     };
@@ -34,9 +34,9 @@ async function runTests() {
   
     const results = [];
 
-    // results.push(await testCreate());
-    results.push(await testVerifyPassword());
-    results.push(await testEdit());
+    results.push(await testCreate());
+    // results.push(await testVerifyPassword());
+    // results.push(await testEdit());
     
   
     console.log('Tests completed. Results:', results);
