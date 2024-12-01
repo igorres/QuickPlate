@@ -1,0 +1,50 @@
+/* General Styling */
+
+.AccessRestricted {
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+    overflow-x: hidden;
+}
+
+.restrictedForm{
+    display: grid;
+    justify-content: center;
+    text-align: center;
+    border-style: solid;
+    border-color: #343a40;
+    width: 30%;
+    height: 50%;
+    align-items: center;
+    margin: auto;
+    position: relative;
+
+}
+
+.Login{
+    height: 30px;
+    width: 100px;
+}
+
+.SignUp{
+    height: 30px;
+    width: 100px;
+}
+
+.Buttons{
+    display: flex;
+    justify-content: center;
+    gap: 50px;
+
+}
+
+.Leave{
+    cursor: pointer;
+    position: absolute;
+    font-size: 20px;
+    width: 30px;
+    height: 30px;
+    top: 0;
+    right: 0;
+    border-radius: 50%;
+}

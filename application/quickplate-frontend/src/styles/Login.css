@@ -1,107 +1,77 @@
-/* SignUp.css */
 
-/* General Container Styles */
+
 .login-container {
-    max-width: 300px;
-    margin: 50px auto;
-    padding: 20px;
-    border-radius: 10px;
-    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-    background-color: #f9f9f9;
+  max-width: 400px;
+  margin: 0 auto;
+  padding: 20px;
+  text-align: center;
 }
 
-.login-lineInRow {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.login-container h1 {
+  font-size: 24px;
+  margin-bottom: 10px;
 }
 
-.login-row-space {
-    display: flex;
-    /* justify-content: space-between; */
-    width: 140px;
+.login-container p {
+  color: #555;
 }
 
-
-/* header section Styles */
-.header-block {
-    width: 100%;
-    height: 100px;
-    background-color: #BFBCBA;
-    display: flex;
-    align-items: center;
-    padding-left: 20px;
-    box-sizing: border-box;
+.login-field {
+  margin-bottom: 15px;
+  text-align: left;
 }
 
-.logo {
-    width: 100px;
-    height: 100px;
-    padding-right: 5px;
+.login-field label {
+  display: block;
+  margin-bottom: 5px;
 }
 
-h1 {
-    text-align: center;
-    margin-bottom: 20px;
-    font-size: 1.5em;
+.login-field input {
+  width: 100%;
+  padding: 10px;
+  font-size: 14px;
 }
 
-h5 {
-    text-align: center;
-    margin-bottom: 20px;
-    padding-bottom: 30px;
+.remember-me {
+  align-items: center;
+  gap: 5px;
 }
 
-/* Form Group Styles */
-.user-data {
-    margin-bottom: 15px;
-    margin-right: 20px;
+.login-options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 15px;
 }
 
-.padding {
-    padding-top: 15px;
+.forgot-password {
+  color: #0066cc;
+  text-decoration: none;
+  font-size: 14px;
 }
 
-label {
-    display: block;
-    margin-bottom: 5px;
-    font-weight: bold;
+.forgot-password:hover {
+  text-decoration: underline;
 }
 
-input[type="username"],
-input[type="password"] {
-    width: 100%;
-    padding: 10px;
-    border: 1px solid #ccc;
-    border-radius: 5px;
-    margin-bottom: 5px;
+.login-button {
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  cursor: pointer;
 }
 
-input[type="checkbox"] {
-    margin-right: 10px;
+.login-button:hover {
+  background-color: #218838;
 }
 
+.footer-company {
+  text-align: center;
+  margin-top: 10px;
+  font-size: 12px;
+  color: #666;
 
-
-/* Error Messages */
-p {
-    color: red;
-    font-size: 0.9em;
-    margin-top: 5px;
-}
-
-/* Button Styles */
-button {
-    width: 100%;
-    padding: 12px;
-    background-color: #28a745;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    font-size: 1em;
-}
-
-button:hover {
-    background-color: #218838;
 }
