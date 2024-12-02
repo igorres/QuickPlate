@@ -1,5 +1,7 @@
 const db = require("../db");
 const tableName = "Shared_Recipes";
+const {connection} = require("../db");
+
 class SharedRecipes {
 
     //insert shared recipe entry
@@ -12,6 +14,20 @@ class SharedRecipes {
 
                 return callback(error, null);
             }
+
+            db.connection.query(query, values, (error, result) => {
+
+                console.log("Insert result:", result); // Log the result
+
+                if (error) {
+
+                    return callback(error, null);
+
+                }
+
+                callback(null, result.insertId);
+
+            });
 
             callback(null, result.insertId);
         });
