@@ -36,11 +36,9 @@ async function runTests() {
 
     results.push(await testShareRecipe());
 
-    result.push(await testShareRecipe());
-
     console.log("Results: ", results);
 
-    db.sonnection.end(() => {
+    db.connection.end(() => {
 
         console.log("DB connection closed");
     });

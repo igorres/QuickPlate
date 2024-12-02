@@ -1,6 +1,5 @@
 const db = require("../db");
 const tableName = "Shared_Recipes";
-const {connection} = require("../db");
 
 class SharedRecipes {
 
@@ -15,21 +14,8 @@ class SharedRecipes {
                 return callback(error, null);
             }
 
-            db.connection.query(query, values, (error, result) => {
-
-                console.log("Insert result:", result); // Log the result
-
-                if (error) {
-
-                    return callback(error, null);
-
-                }
-
-                callback(null, result.insertId);
-
-            });
-
-            callback(null, result.insertId);
+            console.log("Insert result: ", result);
+            callback(null, result);
         });
     }
 
@@ -42,7 +28,7 @@ class SharedRecipes {
             JOIN profile u ON sr.profile_id = u.profile_id 
             JOIN Recipe r ON sr.recipe_id = r.recipe_id`;
 
-        const value = [];
+        const values = [];
 
         if(profile_id) {
     
@@ -64,15 +50,15 @@ class SharedRecipes {
 
     static deleteSharedRecipe(shared_recipe_id, callback) {
 
-        db.deleteRecordByID('Shared_Recipes', 'shared_recipe_id', shared_recipe_id, (error, result) => {
+        db.deleteRecordByID(tableName, 'shared_recipe_id', shared_recipe_id, (error, result)  => {
 
             if(error) {
 
-                console.error("Error deleting shared recipe");
+                console.error("Error deleting shared recipe: ", error);
                 return callback(callback, null);
             }
 
-            callback(nulll, { message: "Shared recipe deleted", affectedRows: result });
+            callback(null, { message: "Shared recipe deleted", affectedRows: result });
         });
     }
 }
