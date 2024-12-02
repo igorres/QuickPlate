@@ -5,39 +5,44 @@ class MealPlan {
 
     static createMealPlan(recipe_id, profile_id, callback) {
 
-        const data = {recipe_id, profile_id};
-
         const validateQuery = `
-                    SELECT COUNT(*) AS valid
-                    FROM Recipes r, Profiles p
-                    WHERE r.recipe_id = ? AND p.profile_id = ?
-                `;
+            SELECT 
+                (SELECT COUNT(*) FROM Recipes WHERE recipe_id = ?) AS recipeExists,
+                (SELECT COUNT(*) FROM Profiles WHERE profile_id = ?) AS profileExists
+        `;
 
-        db.connection.query(validateQuery, [ profile_id], (error,results) => {
+        db.connection.query(validateQuery, [recipe_id, profile_id], (error, results) => {
+            if (error) return callback(error, null);
 
-            if(error) return callback(error, null);
-
-            const recipeCount = results[0].count;
-
-            if(recipeCount >= 7) {
-
-                return callback(new Error("Meal Plan limit reached"));
+            const { recipeExists, profileExists } = results[0];
+            if (!recipeExists || !profileExists) {
+                return callback(new Error("Invalid recipe_id or profile_id"), null);
             }
 
-            db.insertRecord(tableName, data, (error, results) => {
+            // Check if the user has reached the meal plan limit
+            const limitQuery = `
+                SELECT COUNT(*) AS count
+                FROM ${tableName}
+                WHERE profile_id = ?
+            `;
 
-                if(error) {
+            db.connection.query(limitQuery, [profile_id], (error, results) => {
+                if (error) return callback(error, null);
 
-                    return callback(error, null);
-
+                const recipeCount = results[0].count;
+                if (recipeCount >= 7) {
+                    return callback(new Error("Meal Plan limit reached"), null);
                 }
-                
-                callback(null, results);
 
+                // Proceed to insert the meal plan entry
+                const data = { recipe_id, profile_id };
+                db.insertRecord(tableName, data, (error, result) => {
+                    if (error) return callback(error, null);
+                    callback(null, result);
+                });
             });
-
         });
-
+        
     }
 
     static getMealPlan(profile_id, callback) {
@@ -82,7 +87,7 @@ class MealPlan {
 
     static updateMealPlan(shared_recipes_id, data, callback) {
 
-        db.updateRecordByID("MealPlan", data, {shared_recipes_id}, (error, result)) => {
+        db.updateRecordByID("MealPlan", data, {shared_recipes_id}, (error, result) => {
 
             if(error) {
 
