@@ -7,7 +7,7 @@ class MealPlan {
 
         const validateQuery = `
             SELECT 
-                (SELECT COUNT(*) FROM Recipes WHERE recipe_id = ?) AS recipeExists,
+                (SELECT COUNT(*) FROM Recipe WHERE recipe_id = ?) AS recipeExists,
                 (SELECT COUNT(*) FROM Profiles WHERE profile_id = ?) AS profileExists
         `;
 
@@ -50,7 +50,7 @@ class MealPlan {
         const query = `
             SELECT mp.shared_recipes_id, mp.recipe_id, r.recipe_name, mp.profile_id, u.username
             FROM ${tableName} mp
-            JOIN Recipes r ON mp.recipe_id = r.recipe_id
+            JOIN Recipe r ON mp.recipe_id = r.recipe_id
             JOIN Profiles u ON mp.profile_id = u.profile_id
             WHERE mp.profile_id = ?
             ORDER BY mp.shared_recipes_id ASC

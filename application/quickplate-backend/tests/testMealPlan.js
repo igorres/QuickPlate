@@ -15,7 +15,7 @@ const testMealPlan = async () => {
     try {
         console.log("Test 1: Add to Meal Plan...");
         await new Promise((resolve) => {
-            MealPlan.addToMealPlan(recipe_id, profile_id, (error, result) => {
+            MealPlan.createMealPlan(recipe_id, profile_id, (error, result) => {
                 if (error) {
                     console.error("Add to Meal Plan Error:", error.message);
                     results.push({ test: "Add to Meal Plan", success: false, error: error.message });
