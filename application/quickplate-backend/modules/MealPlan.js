@@ -13,7 +13,7 @@ class MealPLan {
                     WHERE r.recipe_id = ? AND p.profile_id = ?
                 `;
 
-        db.connection.query(checkQuery, [ profile_id], (error,results) => {
+        db.connection.query(validateQuery, [ profile_id], (error,results) => {
 
             if(error) return callback(error, null);
 
@@ -23,8 +23,6 @@ class MealPLan {
 
                 return callback(new Error("Meal Plan limit reached"));
             }
-
-            const data = {recipe_id, profile_id};
 
             db.insertRecord(tableName, data, (error, results) => {
 
@@ -67,7 +65,6 @@ class MealPLan {
             
     }
 
-}
     static deleteMealPlan(shared_recipes_id, callback) {
 
         db.deleteRecordByID(tableName, "shared_recipes_id", shared_recipes_id, (error, result) => {
@@ -85,7 +82,7 @@ class MealPLan {
 
     static updateMealPlan(shared_recipes_id, data, callback) {
 
-        db.updateRecordByID(tableName, "shared_recipes_id", => {
+        db.updateRecordByID("MealPlan", data, {shared_recipes_id}, (error, result)) => {
 
             if(error) {
 
