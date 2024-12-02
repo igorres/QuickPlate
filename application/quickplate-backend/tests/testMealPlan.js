@@ -15,7 +15,7 @@ const testMealPlan = async () => {
     try {
         console.log("Test 1: Add to Meal Plan...");
         await new Promise((resolve) => {
-            MealPlan.createMealPlan(recipe_id, profile_id, (error, result) => {
+            MealPlan.addRecipeToMealPlan(recipe_id, profile_id, (error, result) => {
                 if (error) {
                     console.error("Add to Meal Plan Error:", error.message);
                     results.push({ test: "Add to Meal Plan", success: false, error: error.message });
@@ -35,7 +35,7 @@ const testMealPlan = async () => {
     try {
         console.log("Test 2: Fetch Meal Plan...");
         await new Promise((resolve) => {
-            MealPlan.getMealPlan(profile_id, (error, mealPlans) => {
+            MealPlan.getMealPlan((error, results) => {
                 if (error) {
                     console.error("Fetch Meal Plan Error:", error.message);
                     results.push({ test: "Fetch Meal Plan", success: false, error: error.message });
