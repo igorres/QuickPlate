@@ -1,7 +1,7 @@
 const db = require("../db");
 const tableName = "MealPlan";
 
-class MealPLan {
+class MealPlan {
 
     static createMealPlan(recipe_id, profile_id, callback) {
 
