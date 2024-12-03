@@ -4,7 +4,7 @@ import Header from "../components/Header"; // Importing Header
 import Footer from "../components/Footer"; // Importing Footer
 import Filters from "../components/Filters"; // Importing Filters component
 import '../styles/ListOfRecipes.css';
-import Header from "../components/Header";
+
 
 const RecipeItem = ({ onViewClick }) => {
     return (

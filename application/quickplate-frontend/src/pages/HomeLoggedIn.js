@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useNavigate } from "react-router-dom";
-import "../styles/HomeLoggedIn.css"; // This is the updated CSS for the HomeLoggedIn page
+import "../styles/HomeLoggedIn.css";
 
 const HomeLoggedIn = () => {
   const navigate = useNavigate();

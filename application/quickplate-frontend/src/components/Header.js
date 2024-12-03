@@ -1,31 +1,30 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import "../styles/Header.css"; // Include the header CSS
+import "../styles/Header.css";
+import Logo from "../Images/Logo.jpg";
 
 const Header = ({ onSearch }) => {
-  const [query, setQuery] = useState(""); // State for the search bar
+  const [query, setQuery] = useState("");
   const navigate = useNavigate();
 
   const handleSearch = (event) => {
     event.preventDefault();
     if (onSearch) {
-      onSearch(query); // Pass the search query back to HomePage
+      onSearch(query);
     }
-    navigate("/ListOfRecipes"); // Navigate to the recipe list
+    navigate("/ListOfRecipes");
   };
 
   const handleLogoClick = () => {
-    navigate("/"); // Redirect to the homepage when logo is clicked
+    navigate("/");
   };
 
   return (
     <header className="header">
-      {/* Logo Section */}
-      <div className="logo" onClick={handleLogoClick} style={{ cursor: "pointer" }}>
-        <h1>QuickPlate</h1>
+      <div className="logo-container" onClick={handleLogoClick} style={{ cursor: "pointer" }}>
+        <img src={Logo} alt="QuickPlate Logo" className="logo-image" />
       </div>
 
-      {/* Search Bar */}
       <div className="search-bar">
         <form onSubmit={handleSearch} style={{ display: "flex", width: "100%" }}>
           <input
@@ -41,7 +40,6 @@ const Header = ({ onSearch }) => {
         </form>
       </div>
 
-      {/* Login and Signup Buttons */}
       <div className="login-signup">
         <Link to="/login">
           <button className="login-btn">Login</button>
