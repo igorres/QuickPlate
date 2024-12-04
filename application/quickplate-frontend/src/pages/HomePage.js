@@ -4,7 +4,9 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Filters from "../components/Filters";  // Import the Filters component
 import "../styles/HomePage.css";
+
 import HomeFace from "../Images/HomeFace.png";
+
 
 const HomePage = () => {
   const navigate = useNavigate();
@@ -37,6 +39,7 @@ const HomePage = () => {
     { name: "Smashed Potato" },
     { name: "Smashed Potato" },
   ]);
+
   const [results, setResults] = useState([]);
   const [searchInfo, setSearchInfo] = useState(
     "Please search a recipe or choose an easy-to-cook meal below..."
@@ -44,10 +47,12 @@ const HomePage = () => {
 
   const navigateRecipeDetails = () => {
     navigate('/RecipeDetail');
+
   };
 
   return (
     <div className="homepage">
+
       <Header user={user} onLogout={handleLogout} /> {/* Pass user info and logout handler */}
       
       {/* Filters Section - Overlay on top of the background image */}
@@ -58,6 +63,7 @@ const HomePage = () => {
           setSearchInfo={setSearchInfo}
         />
       </div>
+
 
       {/* Full-Page Background Image */}
       <div className="full-page-background">
@@ -111,7 +117,7 @@ const HomePage = () => {
       </section>
       <Footer />
     </div>
-  );
+    );
 };
 
 export default HomePage;
