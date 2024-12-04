@@ -3,7 +3,7 @@ const cors = require("cors")
 const path = require("path")
 const mysql = require("mysql2")
 const {Recipe} = require("./modules/Recipe")
-const {SharedRecipes} = require('./modules/SharedRecipes');
+const {SharedRecipes} = require{'./modules/SharedRecipes'};
 // require('dotenv').config()
 
 const app = express(); //server declaration
