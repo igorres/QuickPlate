@@ -14,11 +14,11 @@ const Login = () => {
   const handleLogin = async (event) => {
     event.preventDefault();
 
-    const loginData = { email, password };
+    //const loginData = { email, password };
     try {
-      const { token } = await login(loginData);
-      const userProfile = await fetchUserProfile(token);
-
+      //const { token } = await login(loginData);
+      //const userProfile = await fetchUserProfile(token);
+/*
       if (rememberMe) {
         localStorage.setItem("token", token);
         localStorage.setItem("user", JSON.stringify(userProfile));
@@ -26,14 +26,23 @@ const Login = () => {
         sessionStorage.setItem("token", token);
         sessionStorage.setItem("user", JSON.stringify(userProfile));
       }
+*/
+const userProfile = { name: "John Doe" };
 
-      window.alert("Welcome ${userProfile.name}");
-      navigate("/home-logged-in"); // Redirect to HomeLoggedIn page
-    } catch (error) {
-      console.error("Login failed:", error.message);
-      window.alert("Login failed. Please check your credentials and try again.");
-    }
-  };
+if (rememberMe) {
+  localStorage.setItem("user", JSON.stringify(userProfile));
+} else {
+  sessionStorage.setItem("user", JSON.stringify(userProfile));
+}
+
+window.alert(`Welcome ${userProfile.name}`);
+navigate("/"); // Redirect to HomePage.js
+} catch (error) {
+console.error("Login failed:", error.message);
+window.alert("Login failed. Please check your credentials and try again.");
+}
+};
+
 
   return (
     <div className="login-page">

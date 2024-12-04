@@ -1,5 +1,4 @@
-/* General Styling */
-body,
+/* body,
 html {
   margin: 0;
   padding: 0;
@@ -45,7 +44,6 @@ html {
 
 .profile-btn {
   padding: 10px 20px;
-  /* background-color: #28a745; */
   color: white;
   border: none;
   border-radius: 5px;
@@ -81,67 +79,12 @@ html {
   background-color: #f5f5f5;
 }
 
-
-/* Content Section */
 .content {
   display: flex;
   flex-grow: 1;
   padding: 20px;
 }
 
-/* Filters Section */
-.filters {
-  width: 250px;
-  background-color: #f1f1f1;
-  padding: 20px;
-  margin-right: 20px;
-  border-radius: 5px;
-}
-
-.filter-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
-}
-
-.clear-btn {
-  background-color: transparent;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  padding: 5px 10px;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.clear-btn:hover {
-  background-color: #ddd;
-}
-
-.filter-group {
-  margin-bottom: 20px;
-}
-
-.filter-group h4 {
-  margin: 0;
-  font-size: 18px;
-  font-weight: bold;
-  color: #333;
-  margin-bottom: 10px;
-}
-
-.filter-group label {
-  display: flex;
-  align-items: center;
-  font-size: 16px;
-  margin-bottom: 8px;
-}
-
-.filter-group input[type="checkbox"] {
-  margin-right: 8px;
-}
-
-/* Recipes Section */
 .recipes {
   flex-grow: 1;
 }
@@ -173,21 +116,4 @@ html {
   font-size: 16px;
   color: #333;
   text-align: center;
-}
-
-/* Footer Section */
-.footer {
-  background-color: #343a40;
-  color: white;
-  padding: 20px;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  border-top: 1px solid #ccc;
-}
-
-.footer a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold;
-}
+} */

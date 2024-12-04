@@ -1,31 +1,40 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-import "../styles/Header.css"; // Include the header CSS
+import "../styles/Header.css";
+import Logo from "../Images/Logo.jpg";
 
-const Header = ({ onSearch }) => {
-  const [query, setQuery] = useState(""); // State for the search bar
+const Header = ({ user, onLogout, onSearch }) => {
+  const [query, setQuery] = useState("");
+  const [dropdownVisible, setDropdownVisible] = useState(false);
   const navigate = useNavigate();
 
   const handleSearch = (event) => {
     event.preventDefault();
     if (onSearch) {
-      onSearch(query); // Pass the search query back to HomePage
+      onSearch(query);
     }
-    navigate("/ListOfRecipes"); // Navigate to the recipe list
+    navigate("/ListOfRecipes");
   };
 
   const handleLogoClick = () => {
-    navigate("/"); // Redirect to the homepage when logo is clicked
+    navigate("/");
+  };
+
+  const toggleDropdown = () => {
+    setDropdownVisible(!dropdownVisible);
+  };
+
+  const handleNavigate = (path) => {
+    setDropdownVisible(false);
+    navigate(path);
   };
 
   return (
     <header className="header">
-      {/* Logo Section */}
-      <div className="logo" onClick={handleLogoClick} style={{ cursor: "pointer" }}>
-        <h1>QuickPlate</h1>
+      <div className="logo-container" onClick={handleLogoClick} style={{ cursor: "pointer" }}>
+        <img src={Logo} alt="QuickPlate Logo" className="logo-image" />
       </div>
 
-      {/* Search Bar */}
       <div className="search-bar">
         <form onSubmit={handleSearch} style={{ display: "flex", width: "100%" }}>
           <input
@@ -41,14 +50,36 @@ const Header = ({ onSearch }) => {
         </form>
       </div>
 
-      {/* Login and Signup Buttons */}
       <div className="login-signup">
-        <Link to="/login">
-          <button className="login-btn">Login</button>
-        </Link>
-        <Link to="/signup">
-          <button className="signup-btn">Sign Up</button>
-        </Link>
+        {user ? (
+          <div className="user-menu">
+            <button onClick={toggleDropdown} className="user-name-btn">
+              {user.name}
+            </button>
+            {dropdownVisible && (
+              <div className="dropdown-menu">
+                <button onClick={() => handleNavigate("/profile")} className="dropdown-item">
+                  Profile
+                </button>
+                <button onClick={() => handleNavigate("/shopping-list")} className="dropdown-item">
+                  Shopping List
+                </button>
+                <button onClick={onLogout} className="dropdown-item">
+                  Logout
+                </button>
+              </div>
+            )}
+          </div>
+        ) : (
+          <>
+            <Link to="/login">
+              <button className="login-btn">Login</button>
+            </Link>
+            <Link to="/signup">
+              <button className="signup-btn">Sign Up</button>
+            </Link>
+          </>
+        )}
       </div>
     </header>
   );

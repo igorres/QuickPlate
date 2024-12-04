@@ -1,140 +1,74 @@
-/* General Styling */
-body,
-html {
-  margin: 0;
-  padding: 0;
-  font-family: Arial, sans-serif;
-  box-sizing: border-box;
-}
-
-.homepage {
+/* Full-Page Background Image */
+#overlay, .full-page-background {
+  position: relative;
+  height: 800px;
+  width: 100%;
   display: flex;
-  flex-direction: column;
-  height: 100vh;
-  overflow-x: hidden;
-}
-
-.search-bar {
-  display: flex;
-  flex-grow: 1;
-  margin-left: 80px;
-  margin-right: 50px;
+  justify-content: center;
   align-items: center;
+  object-fit: cover;
+  z-index: -1; 
+  margin-top: -800px;
 }
-
-.search-input {
-  flex-grow: 1;
-  padding: 10px;
-  margin-left: 100px;
-  border-radius: 5px;
-  border: 1px solid #ccc;
+.filters-overlay {
+  /* position: absolute; */
+  margin-top: 20px;
+  margin-left: 20px;
+  /* z-index: 2;  */
 }
-
-.search-button {
-  background-color: #b3e0ff;
-  border: none;
-  border-radius: 5px;
-  cursor: pointer;
-  width: 40px;
-  height: 35px;
-}
-
-.search-button:hover {
-  background-color: #b3e0ff;
-}
-
-
-.recipedetail,
-.login-btn,
-.signup-btn
-{
-  padding: 10px 20px;
-  background-color: #28a745;
-  color: white;
-  border: none;
-  border-radius: 5px;
-  margin-right: 50px;
-  height: 35px;
-  cursor: pointer;
-}
-
-/* .login-btn:hover,
-.signup-btn:hover {
-  background-color: #218838;
-} */
-/* 
-/* Content Section */
-.content {
-  display: flex;
-  flex-grow: 1;
+/* Text Overlay on Full-Page Background Image */
+.text-overlay {
+  position: absolute;
+  top: 90%; 
+  left: 40%;
+  transform: translate(-15%, -50%); 
+  text-align: center;
   padding: 20px;
-  /* width: 100%; */
+  z-index: 1;
 }
 
-/* Filters Section */
-.filters {
-  width: 250px;
-  background-color: #f1f1f1;
-  padding: 20px;
-  margin-right: 20px;
-  border-radius: 5px;
-}
-
-.filter-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 15px;
-}
-
-.clear-btn {
-  background-color: transparent;
-  border: 1px solid #ccc;
-  border-radius: 5px;
-  padding: 5px 10px;
-  font-size: 12px;
-  cursor: pointer;
-}
-
-.clear-btn:hover {
-  background-color: #ddd;
-}
-
-.filter-group {
-  margin-bottom: 20px;
-}
-
-.filter-group h4 {
+.text-overlay h1 {
+  font-size: 38px;
+  color: rgb(251, 165, 6);
+  text-shadow: 
+  -1px -1px 0 black, /* Top-left */
+  1px -1px 0 black,  /* Top-right */
+  -1px 1px 0 black,  /* Bottom-left */
+  1px 1px 0 black;   /* Bottom-right */
   margin: 0;
-  font-size: 18px;
-  font-weight: bold;
-  color: #333;
-  margin-bottom: 10px;
+  margin-top: -500px;
 }
 
-.filter-group label {
-  display: flex;
-  align-items: center;
-  font-size: 16px;
-  margin-bottom: 8px;
+.text-overlay h2 {
+  font-size: 32px;
+  color: rgb(245, 206, 91);
+  text-shadow: 
+  -1px -1px 0 black, /* Top-left */
+  1px -1px 0 black,  /* Top-right */
+  -1px 1px 0 black,  /* Bottom-left */
+  1px 1px 0 black;   /* Bottom-right */
+  margin: 0;
+  margin-top: 460px;
 }
 
-.filter-group input[type="checkbox"] {
-  margin-right: 8px;
-}
 
 
 /* Recipes Section */
-.recipes {
+#recipes {
   flex-grow: 1;
+  margin-top: 20px;
+  margin-bottom: 10px;
+  padding: 20px;
+  background-color: #f9f9f9;
 }
 
 .recipes-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 20px;
   justify-items: center;
 }
+
 .recipe-item {
   display: flex;
   flex-direction: column;
@@ -145,44 +79,25 @@ html {
   background-color: #b3e0ff;
   padding: 20px;
   border-radius: 10px;
-  width: 150px; /* Set a fixed width */
+  width: 150px;
   height: 150px;
   border: 1px solid #ccc;
   cursor: pointer;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
+
+.recipe-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 6px 10px rgba(0, 0, 0, 0.2);
+}
+
 .recipe-name {
   font-size: 16px;
   color: #333;
   text-align: center;
-}
-
-/* Footer Section
-.footer {
-  background-color: #343a40;
-  color: white;
-  padding: 20px;
-  text-align: center;
-}
-
-.footer a {
-  color: white;
-  margin: 0 15px;
-  text-decoration: none;
-} */
-
-/* Footer Section */
-.footer {
-  background-color: #343a40;
-  color: white;
-  padding: 20px;
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  border-top: 1px solid #ccc; /* Optional border for separation */
-}
-
-.footer a {
-  color: white;
-  text-decoration: none;
-  font-weight: bold; /* Makes the text more prominent */
+  margin-top: 10px;
 }

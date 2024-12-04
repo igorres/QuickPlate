@@ -1,6 +1,10 @@
-import React, { useState } from "react";
-import Header from "../components/Header"; // Import the Header component
+import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+import Filters from "../components/Filters";  // Import the Filters component
 import "../styles/HomePage.css";
+
 import { search } from "../services/api";
 
 const info={
@@ -9,7 +13,28 @@ const info={
   difficulty: 'med'
 }
 
+
 const HomePage = () => {
+  const navigate = useNavigate();
+
+  // State to track user login status
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    // Check if the user is logged in
+    const loggedInUser = localStorage.getItem("user");
+    if (loggedInUser) {
+      setUser(JSON.parse(loggedInUser)); // Parse and set user info
+    }
+  }, []); // Run only once on component mount
+
+  const handleLogout = () => {
+    // Clear user session and state
+    localStorage.removeItem("user");
+    setUser(null); // Reset user state
+    navigate("/"); // Redirect to the homepage after logout
+  };
+
   const [recommendedRecipes] = useState([
     { name: "Smashed Potato", tags: ["Birthday"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "Most Liked Recipe" },
     { name: "Smashed Potato", tags: ["Holidays"], allergens: ["Ingredients"], difficulty: "Medium", time: "> 15 minutes", rating: "Most Liked Recipe" },
@@ -25,6 +50,7 @@ const HomePage = () => {
   const [searchInfo, setSearchInfo] = useState(
     "Please search a recipe or choose an easy-to-cook meal below..."
   );
+
 
   // Filters state variables
   const [tagsFilter, setTagsFilter] = useState([]);
@@ -78,6 +104,7 @@ const HomePage = () => {
 
   const navigateRecipeDetails = (recipe) => {
     console.log(`Navigating to details for ${recipe.name}`); // Replace with actual navigation logic
+
   };
 
   return (
@@ -178,34 +205,57 @@ const HomePage = () => {
           </div>
         </aside>
 
-        {/* Recipes Section */}
-        <section className="recipes">
-          <p className="recipe-info">{searchInfo}</p>
-          <div className="recipes-grid">
-            {results.length > 0
-              ? results.map((result, index) => (
-                  <div key={index} className="recipe-item" onClick={() => navigateRecipeDetails(result)}>
-                    <div className="recipe-card"></div>
+      {/* Full-Page Background Image */}
+      <div className="full-page-background">
+        <img src={HomeFace} alt="Home Background" className="background-image" />
+        
+        {/* Text Overlay */}
+        <div className="text-overlay">
+          <h1>QuickPlate: Where Creativity Meets Convenience...</h1>
+          <h2>Transforming Everyday Ingredients into Extraordinary Meals with Ease and Joy</h2>
+        </div>
+      </div>
+      
+      {/* Recipes Section */}
+      <section id="recipes">
+        <p className="recipe-info">{searchInfo}</p>
+        <div className="recipes-grid">
+          {results.length > 0
+            ? results.map((result, index) => (
+                <div key={index} className="recipe-item">
+                  <button className="clickable-area" onClick={() => navigateRecipeDetails(result)}>
+                    <div className="recipe-card"> </div>
                     <div className="recipe-name">{result.name}</div>
-                  </div>
-                ))
-              : trendingRecipes.map((recipe, index) => (
-                  <div key={index} className="recipe-item" onClick={() => navigateRecipeDetails(recipe)}>
+                  </button>
+                </div>
+              ))
+            : recommendedRecipes.map((recipe, index) => (
+                <div key={index} className="recipe-item">
+                  <button className="clickable-area" onClick={() => navigateRecipeDetails(recipe)}>
                     <div className="recipe-card"></div>
                     <div className="recipe-name">{recipe.name}</div>
-                  </div>
-                ))}
-          </div>
-        </section>
-      </div>
-
-      {/* Footer Section */}
-      <footer className="footer">
-        <a href="#">About us</a>
-        <a href="#">Terms and Conditions</a>
-        <a href="#">Our Privacy Policy</a>
-        <a href="#">Contact us</a>
-      </footer>
+                  </button>
+                </div>
+              ))}
+        </div>
+        {/* Trending Recipes Section - Show only if no search results */}
+        {results.length === 0 && (
+          <>
+            <h3>Trending Recipes:</h3>
+            <div className="recipes-grid">
+              {trendingRecipes.map((recipe, index) => (
+                <div key={index} className="recipe-item">
+                  <button className="clickable-area" onClick={() => navigateRecipeDetails(recipe)}>
+                    <div className="recipe-card"></div>
+                    <div className="recipe-name">{recipe.name}</div>
+                  </button>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </section>
+      <Footer />
     </div>
   );
 };

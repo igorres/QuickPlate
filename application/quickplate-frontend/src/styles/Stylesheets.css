@@ -94,34 +94,3 @@ a:hover {
 
     background-color: #dc3545;
 }
-
-footer {
-
-    background-color: var(--background-color);
-    color: var(--text-secondary);
-    text-align: center;
-    padding: 10px;
-    border-top: 1px solid var(--accent-dark);
-}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
