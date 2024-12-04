@@ -1,67 +1,84 @@
 .header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    width: 100%; /* Full-width header */
-    padding: 10px 20px; /* Add padding for spacing */
-    box-sizing: border-box;
-    background-color: #fff; /* Match the background color */
-    border-bottom: 1px solid #ccc; /* Subtle bottom border */
-  }
-  
-  .header .logo {
-    font-size: 24px;
-    font-weight: bold;
-    color: #b3a76d; /* Logo color */
-    cursor: pointer; /* Make the logo clickable */
-  }
-  
-  .header .search-bar {
-    display: flex;
-    align-items: center;
-    flex-grow: 1;
-    margin-left: 50px;
-    margin-right: 20px;
-  }
-  
-  .header .search-input {
-    flex-grow: 1;
-    padding: 10px;
-    border-radius: 5px;
-    border: 1px solid #ccc;
-  }
-  
-  .header .search-button {
-    background-color: #b3e0ff;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    width: 40px;
-    height: 35px;
-    margin-left: 10px;
-  }
-  
-  .header .search-button:hover {
-    background-color: #8bc4f2; /* Slightly darker hover effect */
-  }
-  
-  .header .login-signup {
-    display: flex;
-    gap: 10px; /* Space between buttons */
-  }
-  
-  .header .login-btn,
-  .header .signup-btn {
-    padding: 10px 20px;
-    background-color: #28a745;
-    color: white;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-  }
-  
-  .header .login-btn:hover,
-  .header .signup-btn:hover {
-    background-color: #218838; /* Darker hover effect */
-  }
-  
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  padding: 10px 20px;
+  box-sizing: border-box;
+  background-color: #fff; 
+  border-bottom: 1px solid #ccc;
+}
+
+.header .logo-container {
+  display: flex;
+  flex-direction: column; /* Stack logo and text vertically */
+  align-items: center;
+  cursor: pointer;
+}
+
+.header .logo-image {
+  height: 50px; /* Adjust logo height */
+  width: auto; 
+  margin-bottom: 5px; /* Space between logo and text */
+}
+
+.header .logo-text {
+  font-size: 18px; /* Adjust text size */
+  font-weight: bold;
+  color: #b3a76d; /* Match the color of the text */
+  text-align: center;
+}
+
+.header .search-bar {
+  display: flex;
+  align-items: center;
+  flex-grow: 1;
+  margin-left: 20px;
+  margin-right: 20px;
+}
+
+.header .search-input {
+  flex-grow: 1;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.header .search-button {
+  background-color: #ccc;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  margin-top: 5px;
+  margin-left: -40px;
+
+}
+
+.header .search-button:hover {
+  background-color: #8bc4f2;
+}
+
+.header .login-signup {
+  display: flex;
+  gap: 10px;
+}
+
+.header .login-btn,
+.header .signup-btn {
+  padding: 10px 20px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  text-align: center;
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+.header .login-btn:hover,
+.header .signup-btn:hover {
+  background-color: #218838; /* Darker hover effect */
+}

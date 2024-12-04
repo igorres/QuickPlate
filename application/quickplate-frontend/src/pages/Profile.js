@@ -1,11 +1,11 @@
 import React, { useContext, useState } from "react";
 import { Link } from "react-router-dom";
+import Header from "../components/Header";
+import Footer from "../components/Footer";
 import { useNavigate } from 'react-router-dom';
 import "../styles/Profile.css";
 import { AuthContext } from "../context/AuthContext";
 
-
-/* WILL NEED TO CHANGE THIS*/
 const Profile = () => {
   const { user } = useContext(AuthContext);
   const [query, setQuery] = useState("");
@@ -29,12 +29,10 @@ const Profile = () => {
   };
 
   const navigateLoR = () => {
-
     navigate('/ListOfRecipes');
   };
 
   const navigateUpload = () => {
-
     navigate('/UploadRecipe');
   };
 
@@ -44,33 +42,10 @@ const Profile = () => {
 
   return (
     <div className="profile">
-      <header className="header">
-        <Link to="/" className="logo">
-          <h1>QuickPlate</h1>
-        </Link>
-        <div className="search-bar">
-          <input
-            type="text"
-            placeholder="Search Your Next Food Recipe"
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            className="search-input"
-          />
-          <button onClick={navigateLoR} className="search-button">
-            🔍
-          </button>
-        </div>
-        <div className="login-signup">
-          <button onClick={dropDownMenu} className="profile_name">Profile Name</button>
-          <div id="options" className="dropdown">
-            <a href="/Profile">Profile</a>
-            <a href="/">Logout</a>
-          </div>
-        </div>
-      </header>
+      {/* Replacing header with custom Header component */}
+      <Header />
 
       {/* Body */}
-
       <body className="content-box">
         {/* Profile Card */}
         <div class="profile-card">
@@ -122,13 +97,7 @@ const Profile = () => {
         </div>
       </body>
 
-      {/* Footer Section */}
-      <footer className="footer">
-        <a href="#">About Us</a>
-        <a href="#">Privacy</a>
-        <a href="#">Contact Us</a>
-        <a href="#">Security</a>
-      </footer>
+      <Footer />
     </div>
   );
 };
