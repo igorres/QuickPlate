@@ -1,4 +1,5 @@
-//src/services/api.js
+
+// // src/services/api.js
 
 //const apiUrl = process.env.REACT_APP_API_URL || "http://localhost:5000";
 
@@ -37,6 +38,7 @@
 //       const errorData = await response.json();
 //       throw new Error(errorData.message || "Login failed");
 //     }
+
 
 //     return await response.json();
 //   } catch (error) {
@@ -88,4 +90,5 @@ export const fetchUserProfile = async (token) => {
     }
 };
 */
+
 

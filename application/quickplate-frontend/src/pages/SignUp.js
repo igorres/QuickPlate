@@ -1,18 +1,24 @@
 import React, { useState } from "react";
+
 import Header from "../components/Header";
 import { Link, useNavigate } from "react-router-dom"; // Import useNavigate
+
 import "../styles/SignUp.css";
+import quickPlateLogo from "./red.png";// path/to/logo-image
 
 const SignUp = () => {
   const [firstName, setFirstName] = useState("");
+
   const [lastName, setLastName] = useState("");
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
   const [isHuman, setIsHuman] = useState(false);
+
   const [agreeTerms, setAgreeTerms] = useState(false);
 
   const navigate = useNavigate(); // Initialize useNavigate
+
 
   const handleSubmit = async (event) => {
     event.preventDefault();
@@ -27,19 +33,30 @@ const SignUp = () => {
       return;
     }
 
+
     const userData = { firstName, lastName, email, password };
+
     console.log("User Data:", userData);
 
     try {
+
       window.alert("Sign Up Successful!");
       navigate("/login"); // Navigate to login page on successful signup
     } catch (error) {
       console.error("Sign Up failed:", error.message);
       window.alert("Sign Up failed. Please try again.");
+
     }
   };
 
+  let validation = false;
+  const navigate = useNavigate();
+  const handleRedirectToLogin = () => { 
+    navigate("/login");
+  };
+
   return (
+
     <div className="signup-page">
       <Header />
       <div className="container">
@@ -66,6 +83,7 @@ const SignUp = () => {
                 value={lastName}
                 onChange={(e) => setLastName(e.target.value)}
                 required
+
               />
             </div>
           </div>
@@ -74,10 +92,12 @@ const SignUp = () => {
             <input
               type="email"
               id="email"
+
               placeholder="Enter your email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               required
+
             />
           </div>
           <div className="user-data">
@@ -85,10 +105,12 @@ const SignUp = () => {
             <input
               type="password"
               id="password"
+
               placeholder="Enter your password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               required
+
             />
           </div>
           <div className="user-data">
@@ -96,6 +118,7 @@ const SignUp = () => {
             <input
               type="password"
               id="confirm-password"
+
               placeholder="Confirm Password"
               value={confirmPassword}
               onChange={(e) => setConfirmPassword(e.target.value)}
@@ -141,6 +164,7 @@ const SignUp = () => {
           <p className="footer-company">@quickplate.inc</p>
         </form>
       </div>
+
     </div>
   );
 };
