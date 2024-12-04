@@ -3,7 +3,7 @@ const cors = require("cors")
 const path = require("path")
 const mysql = require("mysql2")
 const {Recipe} = require("./modules/Recipe")
-
+const {SharedRecipes} = require('./modules/SharedRecipes');
 // require('dotenv').config()
 
 const app = express(); //server declaration
@@ -118,3 +118,94 @@ function sortRecipes(recipeOne, recipeTwo) {
 app.listen(serverPort, () => {
     console.log('Server at http://localhost:%d', serverPort);
 });
+
+app.post('/shareRecipe', (req, res) => {
+
+    const {user_id, recipe_id} = req.body;
+
+    if(!user_id || !recipe_id) {
+
+        return res.status(400).json({ message: "user_id and recipe_id are required" });
+    }
+
+    const data = {user_id, recipe_id};
+
+    db.insertRecord('Sharedrecipes', data, (error, sharedID) => {
+
+        if(error) {
+
+            console.error("Error sharing recipe", error);
+
+            return res.status(500).json({ message: "Error sharing recipe", error });
+        }
+
+        res.status(200).json({ message: "Recipe shared successfully", shared_id: shareID });
+    });
+});
+
+app.get('/getSharedRecipes', (req, res) => {
+
+    const { user_id } = req.query; 
+
+        let query = `
+            SELECT sr.shared_id, sr.user_id, sr.recipe_id, sr.shared_at, 
+            u.username, r.recipe_name
+            FROM SharedRecipes sr
+            JOIN profile u ON sr.user_id = u.user_id
+            JOIN Recipe r ON sr.recipe_id = r.recipe_id`;
+
+        const values = [];
+
+        if (user_id) {
+            query += " WHERE sr.user_id = ?";
+            values.push(user_id);
+            }
+
+        query += " ORDER BY sr.shared_at DESC";
+
+        db.connection.query(query, values, (error, results) => {
+            if (error) {
+                console.error("Error fetching shared recipes:", error);
+                return res.status(500).json({ message: "Error fetching shared recipes", error });
+                }
+            res.status(200).json({ sharedRecipes: results });
+        });
+});
+
+app.delete('/deleteSharedRecipe', (req, res) => {
+        const { shared_id } = req.body;
+
+        if (!shared_id) {
+
+            return res.status(400).json({ message: "shared_id is required" });
+            }
+
+        db.deleteRecordByID('SharedRecipes', 'shared_id', shared_id, (error, result) => {
+            if (error) {
+
+                console.error("Error deleting shared recipe:", error);
+                return res.status(500).json({ message: "Error deleting shared recipe", error });
+                }
+
+            res.status(200).json({ message: "Shared recipe deleted successfully", affectedRows: result });
+        });
+});
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

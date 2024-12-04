@@ -19,11 +19,20 @@ function testVerifyPassword() {
 }
 
 function testEdit() {
+    const idKey = "user_id";
     data = {
         user_id: 3,
         first_name: 'firstNameTest123',
         last_name: 'lastNameTestEidt'
     }
+    // if (data.hasOwnProperty(idKey) && data.user_id) {
+    //     const value = data[idKey];
+    //     const id = {user_id: data.user_id};
+    //     delete data[idKey];
+    // } else {
+    //     return false;
+    // }
+
     return User.edit(data);
 }
 
