@@ -43,6 +43,7 @@ const SignUp = () => {
     <div className="signup-page">
       <Header />
       <div className="container">
+        <h1 className="title">Create an account</h1>
         <form onSubmit={handleSubmit} className="signup-form">
           <div className="name-fields">
             <div className="user-data">

@@ -51,6 +51,7 @@ html {
 .content {
   display: flex;
   padding: 20px;
+  
 }
 
 .filters {
@@ -134,7 +135,8 @@ html {
 
 .recipe-content {
   display: flex;
-  justify-content: space-between;
+  gap: 5px;
+  min-width: 150px;
 }
 
 .ingredients,

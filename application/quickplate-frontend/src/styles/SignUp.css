@@ -16,14 +16,13 @@
 .signup-form {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 4px;
 }
 
 .name-fields {
   display: flex;
   gap: 40px;
   margin-right: 10px;
-
 }
 
 .name-fields .user-data {
@@ -33,6 +32,11 @@
 .user-data label {
   display: block;
   margin-bottom: 5px;
+}
+
+.title {
+  font-size: 24px;
+  text-align: center;
 }
 
 .user-data input {
