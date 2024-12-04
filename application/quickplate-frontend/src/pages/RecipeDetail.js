@@ -7,6 +7,7 @@ import "../styles/RecipeDetail.css";
 const RecipeDetail = () => {
   const [applianceFilter, setApplianceFilter] = useState([]);
   const [likes, setLikes] = useState(0); // State to manage likes count
+  const [isLiked, setIsLiked] = useState(false); // State to track if the recipe is liked
   const [neededIngredients, setNeededIngredients] = useState([]);
 
   const recipe = {
@@ -35,7 +36,15 @@ const RecipeDetail = () => {
   };
 
   const handleLikeClick = () => {
-    setLikes(likes + 1); // Increment the likes count
+    if (isLiked) {
+      // If already liked, unlike the recipe
+      setLikes(likes - 1);
+      setIsLiked(false);
+    } else {
+      // If not liked, like the recipe
+      setLikes(likes + 1);
+      setIsLiked(true);
+    }
   };
 
   const handleAddIngredient = (ingredient) => {
@@ -48,18 +57,27 @@ const RecipeDetail = () => {
 
       {/* Filters and Recipe Section */}
       <div className="content">
-        {/* Replacing filters section with Filters component */}
         <Filters />
 
         {/* Recipe Section */}
         <section className="recipes">
           <h3>{recipe.title}</h3>
           <div className="recipe-image-info">
-            <img src="/recipe-image.jpg" alt={recipe.title} className="recipe-image" />
+            <img
+              src="/recipe-image.jpg"
+              alt={recipe.title}
+              className="recipe-image"
+            />
             <div className="recipe-info">
-              <p><strong>Prep Time:</strong> 20 minutes</p>
-              <p><strong>Calories:</strong> 300 kcal</p>
-              <p><strong>Servings:</strong> 2</p>
+              <p>
+                <strong>Prep Time:</strong> 20 minutes
+              </p>
+              <p>
+                <strong>Calories:</strong> 300 kcal
+              </p>
+              <p>
+                <strong>Servings:</strong> 2
+              </p>
             </div>
           </div>
 
@@ -68,7 +86,7 @@ const RecipeDetail = () => {
             <button className="vegetarian-btn">Vegetarian</button>
             <button className="beginner-btn">Beginner</button>
             <button className="likes-btn" onClick={handleLikeClick}>
-              👍 Likes {likes}
+              {isLiked ? "Like 👍" : "Like 👍"} {likes}
             </button>
           </div>
 
@@ -99,9 +117,7 @@ const RecipeDetail = () => {
                   ))}
                 </tbody>
               </table>
-              <button className="save-recipe-btn">
-                Save Recipe
-              </button>
+              <button className="save-recipe-btn">Save Recipe</button>
             </div>
             <div className="directions">
               <h4>Directions:</h4>

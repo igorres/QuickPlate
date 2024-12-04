@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
@@ -8,6 +8,24 @@ import HomeFace from "../Images/HomeFace.png";
 
 const HomePage = () => {
   const navigate = useNavigate();
+
+  // State to track user login status
+  const [user, setUser] = useState(null);
+
+  useEffect(() => {
+    // Check if the user is logged in
+    const loggedInUser = localStorage.getItem("user");
+    if (loggedInUser) {
+      setUser(JSON.parse(loggedInUser)); // Parse and set user info
+    }
+  }, []); // Run only once on component mount
+
+  const handleLogout = () => {
+    // Clear user session and state
+    localStorage.removeItem("user");
+    setUser(null); // Reset user state
+    navigate("/"); // Redirect to the homepage after logout
+  };
 
   const [recommendedRecipes] = useState([
     { name: "Smashed Potato", tags: ["Birthday"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "Most Liked Recipe" },
@@ -30,7 +48,7 @@ const HomePage = () => {
 
   return (
     <div className="homepage">
-      <Header />
+      <Header user={user} onLogout={handleLogout} /> {/* Pass user info and logout handler */}
       
       {/* Filters Section - Overlay on top of the background image */}
       <div className="filters-overlay">
@@ -47,8 +65,8 @@ const HomePage = () => {
         
         {/* Text Overlay */}
         <div className="text-overlay">
-          <h1>Transforming Everyday Ingredients into Extraordinary Meals with Ease and Joy</h1>
-          <h2>QuickPlate: Where Creativity Meets Convenience...</h2>
+          <h1>QuickPlate: Where Creativity Meets Convenience...</h1>
+          <h2>Transforming Everyday Ingredients into Extraordinary Meals with Ease and Joy</h2>
         </div>
       </div>
       

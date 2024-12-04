@@ -28,15 +28,25 @@
 }
 
 .text-overlay h1 {
-  font-size: 32px;
-  color: rgb(209, 42, 117);
+  font-size: 38px;
+  color: rgb(251, 165, 6);
+  text-shadow: 
+  -1px -1px 0 black, /* Top-left */
+  1px -1px 0 black,  /* Top-right */
+  -1px 1px 0 black,  /* Bottom-left */
+  1px 1px 0 black;   /* Bottom-right */
   margin: 0;
   margin-top: -500px;
 }
 
 .text-overlay h2 {
-  font-size: 54px;
-  color: rgb(9, 170, 31);
+  font-size: 32px;
+  color: rgb(245, 206, 91);
+  text-shadow: 
+  -1px -1px 0 black, /* Top-left */
+  1px -1px 0 black,  /* Top-right */
+  -1px 1px 0 black,  /* Bottom-left */
+  1px 1px 0 black;   /* Bottom-right */
   margin: 0;
   margin-top: 460px;
 }

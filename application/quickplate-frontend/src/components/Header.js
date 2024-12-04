@@ -3,8 +3,9 @@ import { Link, useNavigate } from "react-router-dom";
 import "../styles/Header.css";
 import Logo from "../Images/Logo.jpg";
 
-const Header = ({ onSearch }) => {
+const Header = ({ user, onLogout, onSearch }) => {
   const [query, setQuery] = useState("");
+  const [dropdownVisible, setDropdownVisible] = useState(false);
   const navigate = useNavigate();
 
   const handleSearch = (event) => {
@@ -17,6 +18,15 @@ const Header = ({ onSearch }) => {
 
   const handleLogoClick = () => {
     navigate("/");
+  };
+
+  const toggleDropdown = () => {
+    setDropdownVisible(!dropdownVisible);
+  };
+
+  const handleNavigate = (path) => {
+    setDropdownVisible(false);
+    navigate(path);
   };
 
   return (
@@ -41,12 +51,35 @@ const Header = ({ onSearch }) => {
       </div>
 
       <div className="login-signup">
-        <Link to="/login">
-          <button className="login-btn">Login</button>
-        </Link>
-        <Link to="/signup">
-          <button className="signup-btn">Sign Up</button>
-        </Link>
+        {user ? (
+          <div className="user-menu">
+            <button onClick={toggleDropdown} className="user-name-btn">
+              {user.name}
+            </button>
+            {dropdownVisible && (
+              <div className="dropdown-menu">
+                <button onClick={() => handleNavigate("/profile")} className="dropdown-item">
+                  Profile
+                </button>
+                <button onClick={() => handleNavigate("/shopping-list")} className="dropdown-item">
+                  Shopping List
+                </button>
+                <button onClick={onLogout} className="dropdown-item">
+                  Logout
+                </button>
+              </div>
+            )}
+          </div>
+        ) : (
+          <>
+            <Link to="/login">
+              <button className="login-btn">Login</button>
+            </Link>
+            <Link to="/signup">
+              <button className="signup-btn">Sign Up</button>
+            </Link>
+          </>
+        )}
       </div>
     </header>
   );

@@ -26,13 +26,22 @@ const Login = () => {
         sessionStorage.setItem("user", JSON.stringify(userProfile));
       }
 */
-      window.alert("Welcome ${user.name}");
-      navigate("/home-logged-in"); // Redirect to HomeLoggedIn page
-    } catch (error) {
-      console.error("Login failed:", error.message);
-      window.alert("Login failed. Please check your credentials and try again.");
-    }
-  };
+const userProfile = { name: "John Doe" };
+
+if (rememberMe) {
+  localStorage.setItem("user", JSON.stringify(userProfile));
+} else {
+  sessionStorage.setItem("user", JSON.stringify(userProfile));
+}
+
+window.alert(`Welcome ${userProfile.name}`);
+navigate("/"); // Redirect to HomePage.js
+} catch (error) {
+console.error("Login failed:", error.message);
+window.alert("Login failed. Please check your credentials and try again.");
+}
+};
+
 
   return (
     <div className="login-page">
