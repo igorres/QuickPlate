@@ -57,12 +57,12 @@
 }
 
 .header .search-button:hover {
-  background-color: #8bc4f2; /* Slightly darker hover effect */
+  background-color: #8bc4f2;
 }
 
 .header .login-signup {
   display: flex;
-  gap: 10px; /* Space between buttons */
+  gap: 10px;
 }
 
 .header .login-btn,
@@ -73,6 +73,9 @@
   border: none;
   border-radius: 5px;
   cursor: pointer;
+  text-align: center;
+  flex-shrink: 0;
+  white-space: nowrap;
 }
 
 .header .login-btn:hover,
