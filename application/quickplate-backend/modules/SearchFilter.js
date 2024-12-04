@@ -5,12 +5,13 @@ const tableName = "SearchFilters";
 class SearchFilter{
 
     static searchTags(filter_name, callback){
-        let query = 'SELECT r.recipe_id, r.recipe_name FROM searchFilter sf JOIN Recipe r ON i.recipe_id = r.recipe_id WHERE i.filter_name LIKE ?';
+        let query = `SELECT r.recipe_id, r.recipe_name FROM ${tableName} i JOIN Recipe r ON i.recipe = r.recipe_id WHERE i.filter_name LIKE ?`;
 
         const filter = `%${filter_name}%`;
 
-        db.query(query, filter, (err, res) => {
+        db.connection.query(query, filter, (err, res) => {
             if (err) {
+                console.error('SQL Error:', err); // Log error
                 return callback(new Error("Can't get the recipe.\n"));
             }
             
@@ -19,8 +20,8 @@ class SearchFilter{
         });
     }
 
-    static insertFilter(filter_name, callback){
-        const data = {filters: filter_name};
+    static insertFilter(filter_name, recipe, callback){
+        const data = {filter_name, recipe};
 
         db.insertRecord(tableName, data, (error, result) => {
             if(error){
