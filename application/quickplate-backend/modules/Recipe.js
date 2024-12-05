@@ -5,20 +5,7 @@ const tableName = 'Recipe';
 const fields = ['author', 'instructions', 'calories', 'difficulty_rating', 'recipe_name'];
 
 class Recipe{
-    // constructor(recipe_id, author, instructions, calories, difficulty_rating, recipe_name){
-    //     this.recipe_id = recipe_id;
-    //     this.author = author;
-    //     this.instructions = instructions;
-    //     this.calories = calories;
-    //     this.difficulty_rating = difficulty_rating;
-    //     this.recipe_name = recipe_name;
-    // }
-
-    // static create(data){
-    //     let sql = "INSERT INTO Recipe (author, instructions, calories, difficulty_rating, recipe_name) VALUES (?, ?, ?, ?, ?)";
     
-        
-    // }
     static #fieldMap = {
         recipeID: 'recipe_id', // input: userID, output: user_id
         author: 'author',
@@ -38,13 +25,32 @@ class Recipe{
         return mapping;
     }
 
+
+    static async getRecipe(recipeID) {
+        const recipeINFO = await new Promise((resolve) => {
+            search.getDataBySpecifyColumn(tableName, 'recipe_id', recipeID, (err, res) => {
+                if(err) {resolve(err);}
+                resolve(res);
+            });
+        });
+
+        const ingredientINFO = await new Promise((resolve) => {
+            search.getAllIngredientInRecipe(recipeID, (err, res) => {
+                if(err) {resolve(err);}
+                resolve(res);
+            });
+        });
+
+        return {recipe: recipeINFO, ingredient: ingredientINFO};
+    }
+
     /**
      * 
      * @param {int} recipeID 101
      * @returns total calories of the recipe
      */
-    static getRecipeCalories(recipeID) {
-        return new Promise((resolve, reject) => {
+    static async getRecipeCalories(recipeID) {
+        return await new Promise((resolve, reject) => {
             search.getTotalCalories(recipeID, (err, res)=> {
 
             })
