@@ -3,7 +3,7 @@ const cors = require("cors")
 const path = require("path")
 const mysql = require("mysql2")
 const {Recipe} = require("./modules/Recipe")
-const {SharedRecipes} = require{'./modules/SharedRecipes'};
+const {SharedRecipes} = require('./modules/SharedRecipes');
 // require('dotenv').config()
 
 const app = express(); //server declaration
@@ -28,7 +28,7 @@ connection.connect(function(error) {
     if (error) throw error;
 })
 
-const whitelist = ["http://localhost:3000"] //will need to be updated when implementing microarchetecture
+const whitelist = ["http://ec2-3-146-213-229.us-east-2.compute.amazonaws.com:3000"] //will need to be updated when implementing microarchetecture
 
 const corsOptions = { //this is to let the other servers communicate with this one
   origin: function (origin, callback) {
@@ -51,8 +51,8 @@ app.post('/signup', function (req, res) {
         console.log("recieved signup info:");
         res.set("Access-Control-Allow-Origin", "*");
         console.log(req.body);
-        // registerUser(req.body);
-        // res.end("thank you");
+        registerUser(req.body);
+        res.end("thank you");
         res.json({ message: "Sign up successful!" });
     } catch (error) {
         res.json({ message: "Sign up Failed" });
@@ -65,7 +65,7 @@ function registerUser(userInfo) {
     let password = userInfo.password;
     let firstName = userInfo.firstName;
     let lastName = userInfo.middleName + userInfo.lastName;
-    let query = "INSERT INTO registereduser (user_id, username, password, email, first_name, last_name) VALUES (10, '" +
+    let query = "INSERT INTO RegisteredUser (user_id, username, password, email, first_name, last_name) VALUES (10, '" +
                 username + "', '" + password + "', '" + username + "', '" + firstName + "', '" + lastName + "')";
     console.log(query);
     connection.query(query, function (error, results, fields) {
