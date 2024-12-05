@@ -8,6 +8,11 @@ const Header = ({ user, onLogout, onSearch }) => {
   const [dropdownVisible, setDropdownVisible] = useState(false);
   const navigate = useNavigate();
 
+  const loggedInUser = sessionStorage.getItem("user");
+  if (loggedInUser) {
+    user = JSON.parse(loggedInUser);
+  };
+
   const handleSearch = (event) => {
     event.preventDefault();
     if (onSearch) {
