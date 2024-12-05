@@ -14,7 +14,7 @@ const HomePage = () => {
 
   useEffect(() => {
     // Check if the user is logged in
-    const loggedInUser = localStorage.getItem("user");
+    const loggedInUser = sessionStorage.getItem("user");
     if (loggedInUser) {
       setUser(JSON.parse(loggedInUser)); // Parse and set user info
     }
@@ -22,7 +22,7 @@ const HomePage = () => {
 
   const handleLogout = () => {
     // Clear user session and state
-    localStorage.removeItem("user");
+    sessionStorage.removeItem("user");
     setUser(null); // Reset user state
     navigate("/"); // Redirect to the homepage after logout
   };
