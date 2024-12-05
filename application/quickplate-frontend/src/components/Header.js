@@ -31,7 +31,11 @@ const Header = ({ user, onLogout, onSearch }) => {
 
   return (
     <header className="header">
-      <div className="logo-container" onClick={handleLogoClick} style={{ cursor: "pointer" }}>
+      <div
+        className="logo-container"
+        onClick={handleLogoClick}
+        style={{ cursor: "pointer" }}
+      >
         <img src={Logo} alt="QuickPlate Logo" className="logo-image" />
       </div>
 
@@ -58,13 +62,19 @@ const Header = ({ user, onLogout, onSearch }) => {
             </button>
             {dropdownVisible && (
               <div className="dropdown-menu">
-                <button onClick={() => handleNavigate("/profile")} className="dropdown-item">
+                <button
+                  onClick={() => handleNavigate("/profile")}
+                  className="dropdown-item"
+                >
                   Profile
                 </button>
-                <button onClick={() => handleNavigate("/shopping-list")} className="dropdown-item">
-                  Shopping List
-                </button>
-                <button onClick={onLogout} className="dropdown-item">
+                <button
+                  onClick={() => {
+                    onLogout();
+                    setDropdownVisible(false);
+                  }}
+                  className="dropdown-item"
+                >
                   Logout
                 </button>
               </div>
