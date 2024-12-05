@@ -36,6 +36,7 @@ const Header = ({ user, onLogout, onSearch }) => {
 
   return (
     <header className="header">
+      
       <div className="logo-container" onClick={handleLogoClick} style={{ cursor: "pointer" }}>
         <img src={Logo} alt="QuickPlate Logo" className="logo-image" />
       </div>
@@ -66,7 +67,7 @@ const Header = ({ user, onLogout, onSearch }) => {
                 <button onClick={() => handleNavigate("/profile")} className="dropdown-item">
                   Profile
                 </button>
-                <button onClick={() => handleNavigate("/shopping-list")} className="dropdown-item">
+                <button onClick={() => handleNavigate("/IngredientList")} className="dropdown-item">
                   Shopping List
                 </button>
                 <button onClick={onLogout} className="dropdown-item">
