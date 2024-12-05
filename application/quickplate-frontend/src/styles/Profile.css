@@ -1,0 +1,234 @@
+/* General Styling */
+
+
+.profile {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  /*overflow-x: hidden;*/
+}
+
+.search-bar {
+  display: flex;
+  flex-grow: 1;
+  margin-left: 80px;
+  margin-right: 50px;
+  align-items: center;
+}
+
+.search-input {
+  flex-grow: 1;
+  padding: 10px;
+  margin-left: 100px;
+  border-radius: 5px;
+  border: 1px solid #ccc;
+}
+
+.search-button {
+  background-color: #b3e0ff;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  width: 40px;
+  height: 35px;
+}
+
+.search-button:hover {
+  background-color: #b3e0ff;
+}
+
+.profile_name{
+  text-align: center;
+  color: rgb(0, 0, 0);
+  border: none;
+  border-radius: 5px;
+  margin-right: 50px;
+  height: 25px;
+}
+
+.dropdown{
+    display: none;
+    /* border-style: solid; */
+    width: 100px;
+    margin-top: 10px;
+    color: white;
+    border: none;
+}
+
+.dropdown a{
+    display: flex;
+    text-align: center;
+    margin-left: 15px;
+    /* color: black; */
+    /* text-decoration: none; */
+    border-radius: 5px;
+}
+
+.show{
+    display: block;
+}
+
+/* Content Section */
+.content-box {
+  flex-grow: 1;
+  display: flex;
+  padding: 20px;
+}
+
+.profile-card {
+  border: 2px solid black;
+  align-items: center;
+}
+
+#profile-picture{
+  display: block;
+  height: 100px;
+  margin-top: 25px;
+}
+
+#username {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+/* DONE */
+label {
+    font-weight: bold;
+    width: 50%;
+    height: 20px;
+    margin-top: 10px;
+}
+
+/* DONE */
+#bio-section{
+    display: grid;
+    flex-direction: row;
+    border: 1px solid #ccc;
+    background-color: white;
+    border-radius: 5px;
+    font-size: 16px;
+    width: 995px;
+    height: 150px;
+    box-sizing: border-box;
+    border: 1px solid rgb(0, 0, 0);
+    grid-column: span 2;
+}
+
+.profile_container{
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 20px;
+}
+
+#upload-section{
+    display: grid;
+    flex-direction: row;
+    grid-column: 1 / -1;
+    border: 1px solid #ccc;
+    border-radius: 5px;
+    font-size: 16px;
+    width: 950px;
+    height: 125px;
+    padding-left: 5px;
+    padding-right: 5px;
+    border: 1px solid rgb(0, 0, 0);
+    margin: 0;
+}
+
+
+/* DONE */
+.user-recipes{
+    display: grid;
+    position: relative;
+    border: 1px solid rgb(0, 0, 0);
+    border-radius: 5px;
+    width: 950px;
+    margin: 20px;
+    background-color: white;
+    padding: 20px;
+    grid-column: 1;
+    flex: 1;
+}
+
+.recipe-list {
+  margin-top: 10px;
+  padding: 10px;
+  overflow-y: auto;
+  border: 1px solid black;
+  max-height: 200px;
+}
+
+.recipe-item {
+  padding: 8px;
+  margin-bottom: 5px;
+  border-bottom: 1px solid black;
+}
+
+.favorites{
+  display: grid;
+  position: relative;
+  border: 1px solid rgb(0, 0, 0);
+  margin: 20px;
+  width: 190px;
+  height: 280px;
+  border-spacing: 10px;
+  background-color: white;
+  grid-column: 2;
+  margin-right: 5px;
+  margin-left: 5px;
+  flex: 1;
+  min-width: 250px;
+}
+
+.user-bio {
+  margin: 20px;
+  flex: 1;
+  
+}
+
+/* DONE */
+.upload-button{
+    text-align: center;
+    margin-top: 10px;
+    position: absolute;
+    top: 20px;
+    right: 10px;
+    height: 20px;
+    margin-left: 325px;
+}
+
+#header{
+    padding-top: 10px;
+    padding-left: 10px;
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 16px;
+    width: 150px;
+}
+
+.personalInfo{
+    display: flex;
+    flex-direction: column;
+    margin-top: 30px;
+    margin-left: 5px;
+    margin-right: 5px;
+    width: 160px;
+    height: 255px;
+    border-spacing: 10px;
+    padding-bottom: 10px;
+    padding-right: 10px;
+    background-color: #ffffff;
+    border-style: solid;
+    border-color: #343a40;
+}
+
+#info{
+    display: inline-block;
+    text-align: left;
+    font-size: 15px;
+    padding-left: 5px;
+    margin-top: 5px;
+    margin-bottom: 5px;
+}

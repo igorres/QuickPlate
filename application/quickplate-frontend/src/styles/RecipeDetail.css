@@ -1,0 +1,170 @@
+/* General Styling */
+body,
+html {
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  box-sizing: border-box;
+}
+
+.homepage {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: #f8f8f8;
+}
+
+.logo h1 {
+  margin: 0;
+}
+
+.search-bar {
+  display: flex;
+}
+
+.search-input {
+  padding: 10px;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+}
+
+.search-button {
+  padding: 10px;
+  border: none;
+  background-color: #007bff;
+  color: white;
+  border-radius: 5px;
+  cursor: pointer;
+}
+
+.login-signup button {
+  margin-left: 10px;
+}
+
+.content {
+  display: flex;
+  padding: 20px;
+}
+
+.filters {
+  width: 25%;
+  padding-right: 20px;
+}
+
+.recipes {
+  width: 75%;
+}
+
+.recipe-image-info {
+  display: flex;
+  align-items: flex-start;
+  gap: 40px;
+  margin-bottom: 20px;
+}
+
+.recipe-image {
+  width: 430px;
+  height: auto;
+  border-radius: 5px;
+  object-fit: cover;
+}
+
+.recipe-info {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+}
+
+.recipe-info p {
+  margin: 10px 0;
+  font-size: 1em;
+  color: #555;
+}
+
+.save-recipe-btn {
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  padding: 12px 24px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+  display: inline-block;
+  text-align: center;
+}
+
+.save-recipe-btn:hover {
+  background-color: #218838;
+  transform: scale(1.05);
+}
+
+.save-recipe-btn:active {
+  background-color: #1e7e34;
+  transform: scale(0.98);
+}
+
+.button-section {
+  display: flex;
+  gap: 15px;
+  margin-top: 15px;
+}
+
+.button-section button {
+  background-color: green;
+  color: white;
+  border: none;
+  border-radius: 25px;
+  padding: 10px 20px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.button-section button:hover {
+  background-color: darkgreen;
+}
+
+.recipe-content {
+  display: flex;
+  justify-content: space-between;
+}
+
+.ingredients,
+.directions {
+  width: 45%;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+th,
+td {
+  border: 1px solid #ddd;
+  padding: 8px;
+  text-align: left;
+}
+
+th {
+  background-color: #f2f2f2;
+}
+
+.directions ol {
+  padding-left: 20px;
+  margin-left: 0;
+}
+
+.directions li {
+  text-align: left;
+  padding-left: 0;
+  margin-bottom: 10px;
+}
