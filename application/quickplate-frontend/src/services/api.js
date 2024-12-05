@@ -1,48 +1,48 @@
-// // src/services/api.js
+// src/services/api.js
 
-// const apiUrl = process.env.REACT_APP_API_URL || "http://localhost:5000";
+const apiURL = process.env.REACT_APP_API_URL || "http://ec2-3-146-213-229.us-east-2.compute.amazonaws.com:5000";
 
-// export const signUp = async (userData) => {
-//   try {
-//     const response = await fetch(`${apiUrl}/signup`, {
-//       method: "POST",
-//       headers: {
-//         "Content-Type": "application/json",
-//       },
-//       body: JSON.stringify(userData),
-//     });
+export const signUp = async (userData) => {
+  try {
+    const response = await fetch(`${apiURL}/signup`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userData),
+    });
 
-//     if (!response.ok) {
-//       const errorData = await response.json();
-//       throw new Error(errorData.message || "Sign up failed");
-//     }
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.message || "Sign up failed");
+    }
 
-//     return await response.json();
-//   } catch (error) {
-//     throw new Error(error.message || "Something went wrong.");
-//   }
-// };
+    return await response.json();
+  } catch (error) {
+    throw new Error(error.message || "Something went wrong.");
+  }
+};
 
-// export const login = async (userData) => {
-//   try {
-//     const response = await fetch(`${apiUrl}/login`, {
-//       method: "POST",
-//       headers: {
-//         "Content-Type": "application/json",
-//       },
-//       body: JSON.stringify(userData),
-//     });
+export const login = async (userData) => {
+  try {
+    const response = await fetch(`${apiURL}/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userData),
+    });
 
-//     if (!response.ok) {
-//       const errorData = await response.json();
-//       throw new Error(errorData.message || "Login failed");
-//     }
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.message || "Login failed");
+    }
 
-//     return await response.json();
-//   } catch (error) {
-//     throw new Error(error.message || "Something went wrong.");
-//   }
-// };
+    return await response.json();
+  } catch (error) {
+    throw new Error(error.message || "Something went wrong.");
+  }
+};
 
 // // Mock function to simulate sending password reset email
 // export const sendPasswordResetEmail = async (email) => {
@@ -65,3 +65,27 @@
 //     throw new Error("Failed to update password.");
 //   }
 // };
+
+
+export const fetchUserProfile = async (token) => {
+    try {
+        const response = await fetch(`${apiURL}/profile`, {
+            method: "GET",
+            headers: {
+                "Content-Type": "application/json",
+                Authorization: `Bearer ${token}`,
+            },
+        });
+
+        if (!response.ok) {
+            const errorData = await response.json();
+            throw new Error(errorData.message || "Could not fetch user profile");
+        }
+
+        return await response.json();
+    }catch (error) {
+        throw new Error(error.message || "Unkown issue when fetching user profile");
+    }
+};
+
+

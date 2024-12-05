@@ -1,6 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
-// import { login } from "../services/api";
+import Header from "../components/Header";
+import { login, fetchUserProfile } from "../services/api";
 import "../styles/Login.css";
 
 const Login = () => {
@@ -14,24 +15,37 @@ const Login = () => {
 
     const loginData = { email, password };
     try {
-      // const result = await login(loginData);
-      // console.log("Login successful", result);
-      window.alert("Login Successful!");
-      navigate("/home-logged-in"); // Redirect to HomeLoggedIn page
-    } catch (error) {
-      console.error("Login failed:", error.message);
-      window.alert("Login failed. Please check your credentials and try again.");
-    }
-  };
+      const { token } = await login(loginData);
+      const userProfile = await fetchUserProfile(token);
+
+      //if (rememberMe) {
+      //  localStorage.setItem("token", token);
+      //  localStorage.setItem("user", JSON.stringify(userProfile));
+      //} else{
+        sessionStorage.setItem("token", token);
+        sessionStorage.setItem("user", JSON.stringify(userProfile));
+      //}
+
+// const userProfile = { name: "John Doe" };
+
+// if (rememberMe) {
+//   localStorage.setItem("user", JSON.stringify(userProfile));
+// } else {
+//   sessionStorage.setItem("user", JSON.stringify(userProfile));
+// }
+
+window.alert(`Welcome ${userProfile.name}`);
+navigate("/"); // Redirect to HomePage.js
+} catch (error) {
+console.error("Login failed:", error.message);
+window.alert("Login failed. Please check your credentials and try again.");
+}
+};
+
 
   return (
     <div className="login-page">
-      {/* Header with Logo */}
-      <header className="header">
-        <Link to="/" className="logo">
-          <h1>QuickPlate</h1>
-        </Link>
-      </header>
+      <Header />
 
       {/* Main Content */}
       <main className="login-container">
@@ -77,8 +91,9 @@ const Login = () => {
           <button type="submit" className="login-button">Sign In</button>
         </form>
         <p>
-          Don’t have an account? <Link to="/signup">Sign Up</Link>
+          Don't have an account? <Link to="/signup">Sign Up</Link>
         </p>
+        <p className="footer-company">@quickplate.inc</p>
       </main>
     </div>
   );
