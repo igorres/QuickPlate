@@ -1,4 +1,4 @@
-const search = require('../modules/Search'); // Adjust to your db module path
+const search = require('../modules/Search'); 
 const db = require('../db');
 
 // Test 1: Simple Search
@@ -55,6 +55,19 @@ function testGetIngredientID() {
     });
 }
 
+function testGetTotalCalories() {
+    return new Promise((resolve) => {
+        search.getTotalCalories(1, (error, results) => {
+            if (error) {
+                resolve({ test: 'Get Calories failed', error });
+            } else {
+                console.log(results)
+                resolve( results );
+            }
+        });
+    });
+}
+
 // Function to display test results
 async function runTests() {
     console.log('Starting tests...');
@@ -63,7 +76,8 @@ async function runTests() {
 
     // results.push(await testSimpleSearch());
     // results.push(await testAdvancedSearch());
-    results.push(await testGetIngredientID());
+    // results.push(await testGetIngredientID());
+    results.push(await testGetTotalCalories());
     
   
     console.log('Tests completed. Results:', results);

@@ -29,7 +29,12 @@ var connection = mysql.createConnection({
 
 //   console.log('Connected to database.');
 // });
-
+/**
+ * 
+ * @param {*} tableName table name e.g ('user')
+ * @param {*} data e.g {col1: info, col2: info, col3: info}
+ * @param {*} callback (error, result)
+ */
 function insertRecord(tableName, data, callback) {
   let fields = [];
   let values = [];
@@ -51,6 +56,11 @@ function insertRecord(tableName, data, callback) {
   });
 }
 
+/**
+ * 
+ * @param {*} ingredient name of the ingredient e.g ('egg')
+ * @returns ingredient id
+ */
 function insertIngredient(ingredient) { // insert tempt ingredient
   return new Promise((resolve, reject) => {
     let query = `INSERT INTO ingredients (name, calories) VALUES (?, -1)`;
@@ -71,7 +81,7 @@ function insertIngredient(ingredient) { // insert tempt ingredient
  * e.g [ [1,1,1,'g'],[1,2,2,'g'] ] 
  * value meaning [ {recipe_id: 1, ingredient_id: 1, amount: 1, units: g}, {recipe_id: 1, ingredient_id: 2, amount: 2, units: g}]
  * 
- * @param {*} callback [error, failedINsert result]
+ * @param {*} callback [error, result]
  */
 function insertContain(listOfData, callback) {
   const placeholders = listOfData.map(() => '(?,?,?,?)').join(', ');
@@ -88,6 +98,13 @@ function insertContain(listOfData, callback) {
   
 }
 
+/**
+ * 
+ * @param {*} tableName table name
+ * @param {*} fieldName table id field name e.g (user_id)
+ * @param {*} id which id to delete e.g(1)
+ * @param {*} callback (error, number of rows affected)
+ */
 function deleteRecordByID(tableName, fieldName, id, callback) {
   let query = `DELETE FROM ${tableName} WHERE ${fieldName} = ?`;
   
@@ -99,7 +116,34 @@ function deleteRecordByID(tableName, fieldName, id, callback) {
   });
 }
 
+/**
+ * 
+ * @param {*} tableName table name
+ * @param {*} IDfield table id field name e.g (user_id)
+ * @param {*} IDsValue [1,2,3,4]
+ * @param {*} callback number of rows affected
+ */
+function deleteRecordByListOfID(tableName, IDfield, IDsValue, callback) {
+  let placeholders = IDsValue.map(() => '?').join(', ');
+  let query = `DELETE FROM ${tableName} WHERE ${IDfield} = (${placeholders})`;
+
+  connection.query(query, IDsValue, (error, result) => {
+    if (error) {
+      return callback(error, null);
+    }
+    callback(null, result.affectedRows); // return number of rows affected
+  });
+}
+
 // only update one row
+/**
+ * 
+ * @param {*} tableName table name
+ * @param {*} data {col1: info, col2: info, col3: info}
+ * @param {*} id {user_id: 1}
+ * @param {*} callback (error, result)
+ * @returns database result output
+ */
 function updateRecordByID(tableName, data, id, callback){
   if (!data || Object.keys(data).length === 0) {
     callback(null, 0); // No fields to update
@@ -138,7 +182,8 @@ function updateRecordByID(tableName, data, id, callback){
 module.exports = {
   connection, 
   insertRecord, 
-  deleteRecordByID, 
+  deleteRecordByID,
+  deleteRecordByListOfID, 
   updateRecordByID, 
   insertContain, 
   insertIngredient};

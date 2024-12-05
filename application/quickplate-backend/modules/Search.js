@@ -113,10 +113,10 @@ function advancedSearch(data, callback) {
 }
 
 /*
- @para: ingredientArray: ['egg', 20, 'kg' ], ['suger', 10, 'g']
+ @para: ingredientArray: [ ['egg', 20, 'kg' ], ['suger', 10, 'g'] ]
  @return:  total calores, ingredientArray contain ID
 */
-function getIngredientID(ingredientArray, callback) {
+function getIngredientIDAndTotalCalories(ingredientArray, callback) {
     let results = [];
     let totalCalories = 0;
     const ingredientNames = ingredientArray.map(item => item[0].toLowerCase());
@@ -132,7 +132,7 @@ function getIngredientID(ingredientArray, callback) {
         // let rows = [];
         db.connection.query(query, [ingredientNames], (err, res) => {
             if (err) {
-                throw new Error("can't get the ingredient id.\n");
+                throw new Error("can't get the ingredient id in create recipe.\n");
             }
             // console.log(res) // result had return
             // console.log(ingredientArray);
@@ -182,7 +182,88 @@ function getIngredientID(ingredientArray, callback) {
         console.error('Error fetching ingredient IDs:', error);
         callback(error ,null);
     }
+}
+
+/**
+ * 
+ * @param {*} ingredientName: 'egg'
+ */
+function getIngredientID(ingredientName, callback) {
+    const name = ingredientName.toLowerCase();
+
+    let query = `SELECT i.ingredients_id, i.name
+                FROM ingredients i 
+                WHERE LOWER(i.name) IN (?)
+                `
+    try {
+        db.connection.query(query, name, async (err, res) => {
+            if (err) {
+                callback(err, null);
+            }
+            
+            if (res.length > 0) {
+                const id = await db.insertIngredient(name);
+                callback(null, id);
+            }
+            callback(null, res.ingredients_id);
+        });
+        
+    } catch (error) {
+        console.error('Error fetching ingredient IDs:', error);
+        callback(error ,null);
+    }
+}
+
+function getDataBySpecifyColumn(tableName, column, value, callback) {
+
+    const query = `
+                SELECT *
+                FROM ${tableName} 
+                WHERE ${column} = ?;
+    `
+    
+    db.connection.query(query, value, (err, res) => {
+        if (err) {
+            callback(err,null);
+        }
+        callback(null,res);
+    })
 
 }
 
-module.exports = {simpleSearch, advancedSearch, getIngredientID};
+function getTotalCalories(recipe_id, callback) {
+    const query = `
+                SELECT c.amount, c.units, i.calories
+                FROM contains c
+                JOIN ingredients i on c.ingredients_id = i.ingredients_id
+                WHERE recipe_id = ? ;
+    `
+
+    db.connection.query(query, recipe_id, (err, res) => {
+        if (err) {
+            callback(err,null);
+        }
+        let totalCalories = 0;
+        // res.push({amount: 2, units:'kg', calories: '10'})
+
+        for (const term of res){
+            if (term.calories >= 0) {
+                let calories = term.calories * conversion.Conversion.convert(term.amount, term.units);
+                // console.log(term)
+                // console.log(term.calories)
+                // console.log(conversion.Conversion.convert(term.amount, term.units))
+                totalCalories += calories;
+            }
+        }
+        callback(null, totalCalories);
+    })
+}
+
+
+module.exports = {
+    simpleSearch, 
+    advancedSearch, 
+    getIngredientID,
+    getTotalCalories,
+    getIngredientIDAndTotalCalories, 
+    getDataBySpecifyColumn};

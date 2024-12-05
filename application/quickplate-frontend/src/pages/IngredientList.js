@@ -45,14 +45,7 @@ const IngredientList = () => {
     };
 
     return (
-
         <div className="ingredient-list">
-            <header className="header">
-                <div className="logo" /* onClick={navigateHome} style={{ cursor: *pointer* }} */>QuickPlate</div>
-                <h2>List of Needed Ingredients</h2>
-                <button  className="exit-button" /*style={{ position: *absolute*, top: *10px*, right: *10px*}}*/> x </button>
-            </header>
-
             <div className="ingredients-table">
                 {ingredients.map((ingredient) => ( 
 
@@ -80,25 +73,8 @@ const IngredientList = () => {
                 ))}
                 
             </div>
-
         </div>
     );
 };
 
 export default IngredientList;
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

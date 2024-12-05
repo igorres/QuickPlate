@@ -1,4 +1,5 @@
 const db = require("../db");
+const search = require('./Search');
 const bcrypt = require('bcrypt');
 const tableName = 'RegisteredUser';
 
@@ -33,38 +34,149 @@ class User{
     static #hashPassword(password){
         return bcrypt.hashSync(password, 10);
     }
-    static verifyPassword(enteredPassword, storedHash) {// Compares the password with the hash
-        return bcrypt.compareSync(enteredPassword, storedHash); 
+
+    /**
+     * 
+     * @param {*} username e.g ('test@mail.com')
+     * @param {*} password e.g ('1234546')
+     * @returns 
+     */
+    static verifyPassword(username, password) {// Compares the password with the hash
+        return new Promise((resolve) => {
+            search.getDataBySpecifyColumn(tableName, 'username', username, (err, res) => {
+                if(err) {resolve(false);}
+
+                if(res.length > 0 && bcrypt.compareSync(password, res[0].password)) {
+                    resolve(true); // match with our record
+                }
+                resolve(false);
+            });
+        });
     }
 
-    static create(data){
-        // const tableName = 'RegisteredUser';
-        const userData = this.#mapToDatabaseFields(data);
-        userData.password = this.#hashPassword(userData.password) // Hashing a password
-        db.insertRecord(tableName, userData, (error, result) => {
-            if (error) {
-                console.error('Error creating user:', error);
-                return false;
-            }
-            return true;
+    /**
+     * 
+     * @param {String} username "test@test.com"
+     * @returns 
+     */
+    static verifyUniqueUsername(username) {
+        return new Promise((resolve) => {
+            search.getDataBySpecifyColumn(tableName, 'username', username, (err, res) => {
+                if(err) {resolve(new Error(err));}
+
+                if(res.length > 0) {
+                    resolve(false); // username exist
+                }
+                resolve(true); // username is unique
+            });
         });
+    }
+
+    /**
+     * 
+     * @param {*} data  e.g {}
+     */
+    static async create(data){
+        const profilesTable = 'Profiles';
+        // const tableName = 'RegisteredUser';
+        let userData = this.#mapToDatabaseFields(data);
+        userData.password = this.#hashPassword(userData.password) // Hashing a password
+        
+
+        const userID = await new Promise( (resolve, reject) => {
+            db.insertRecord(tableName, userData, (error, result) => {
+                if (error) {
+                    console.error('Error creating user:', error);
+                    reject("Failed to create a user!");
+                }
+
+                resolve(result); //return a user id
+            });
+        })
+        const profilesData = {user_id: userID}
+
+        const profilesID = await new Promise( (resolve, reject) => {
+
+            db.insertRecord(profilesTable, profilesData, (err, res) => {
+                if (err) {
+                    console.error('Error creating profile:', error);
+                    reject("Failed to create profile!");
+                }
+                resolve(res);//return a profile id
+            });
+        })
+        return {userID:userID, profileID: profilesID};
     }
 
     static edit(data){
         const userData = this.#mapToDatabaseFields(data);
-
-        id = {user_id: userData.user_id};
-        if (!id.user_id){
+        if (!userData.user_id){
             throw new Error("id is empty");
         }
+
+        let id = {user_id: userData.user_id};
         delete userData.user_id;
 
-        db.updateRecordByID(tableName, userData, id, (error, result) => {
-            if (error) {
-                console.error('Error updating user:', error);
-                return false;
-            }
-            return true;
+        return new Promise( (resolve, reject) => {
+            db.updateRecordByID(tableName, userData, id, (error, result) => {
+                if (error) {
+                    console.error('Error updating user:', error);
+                    reject(error);
+                }
+                resolve(result);
+            });
+        });
+    }
+
+    /**
+     * 
+     * @param {*} data { bio: "edit bio"}
+     * @param {*} id {user_id: 1}
+     * @returns 
+     */
+    static edit(data){
+        const userData = this.#mapToDatabaseFields(data);
+        if (!id){
+            throw new Error("id is empty");
+        }
+
+        let id = {user_id: userData.user_id};
+        delete userData.user_id;
+
+        return new Promise( (resolve, reject) => {
+            db.updateRecordByID(tableName, userData, id, (error, result) => {
+                if (error) {
+                    console.error('Error updating user:', error);
+                    reject(error);
+                }
+                resolve(result);
+            });
+        });
+    }
+
+    /**
+     * 
+     * @param {*} data { user_id: 1, bio: "edit bio"}
+     * @returns database result output
+     */
+    static editProfiles(data){
+        const profilesTable = 'Profiles';
+        // const userData = this.#mapToDatabaseFields(data);
+        if (!userData.user_id){
+            throw new Error("id is empty");
+        }
+
+        let id = {user_id: userData.user_id};
+        delete userData.user_id;
+
+        return new Promise( (resolve, reject) => {
+            db.updateRecordByID(profilesTable, userData, id, (error, result) => {
+                if (error) {
+                    console.error('Error updating profiles:', error);
+                    reject(error);
+                }
+                resolve(result);
+            });
         });
     }
 
