@@ -1,74 +1,71 @@
 
 //src/services/api.js
 
-//const apiUrl = process.env.REACT_APP_API_URL || "http://localhost:5000";
+const apiUrl = process.env.REACT_APP_API_URL || "http://ec2-3-146-213-229.us-east-2.compute.amazonaws.com:5000";
+const apiURL = apiUrl;
 
-// export const signUp = async (userData) => {
-//   try {
-//     const response = await fetch(`${apiUrl}/signup`, {
-//       method: "POST",
-//       headers: {
-//         "Content-Type": "application/json",
-//       },
-//       body: JSON.stringify(userData),
-//     });
+export const signUp = async (userData) => {
+  try {
+    const response = await fetch(`${apiUrl}/signup`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userData),
+    });
+     if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.message || "Sign up failed");
+    }
+    return await response.json();
+ } catch (error) {
+     throw new Error(error.message || "Something went wrong.");
+ }
+};
 
-//     if (!response.ok) {
-//       const errorData = await response.json();
-//       throw new Error(errorData.message || "Sign up failed");
-//     }
+export const login = async (userData) => {
+  try {
+    const response = await fetch(`${apiUrl}/login`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(userData),
+    });
+     if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.message || "Login failed");
+    }
 
-//     return await response.json();
-//   } catch (error) {
-//     throw new Error(error.message || "Something went wrong.");
-//   }
-// };
+    return await response.json();
+  } catch (error) {
+    throw new Error(error.message || "Something went wrong.");
+  }
+};
 
-// export const login = async (userData) => {
-//   try {
-//     const response = await fetch(`${apiUrl}/login`, {
-//       method: "POST",
-//       headers: {
-//         "Content-Type": "application/json",
-//       },
-//       body: JSON.stringify(userData),
-//     });
+// Mock function to simulate sending password reset email
+export const sendPasswordResetEmail = async (email) => {
+  try {
+    // Simulating a successful API response with a delay
+    await new Promise((resolve) => setTimeout(resolve, 1000));  // Mock network delay
+    return { success: true, message: "Password reset email sent." }; // Simulated successful response
+  } catch (error) {
+    throw new Error("Failed to send password reset email.");
+  }
+};
 
-//     if (!response.ok) {
-//       const errorData = await response.json();
-//       throw new Error(errorData.message || "Login failed");
-//     }
+// Mock function to simulate updating password
+export const updatePassword = async (newPasswordData) => {
+  try {
+ // Simulating a successful API response with a delay
+    await new Promise((resolve) => setTimeout(resolve, 1000));  // Mock network delay
+    return { success: true, message: "Password updated successfully." };  // Simulated successful response
+  } catch (error) {
+    throw new Error("Failed to update password.");
+  }
+};
 
 
-//     return await response.json();
-//   } catch (error) {
-//     throw new Error(error.message || "Something went wrong.");
-//   }
-// };
-
-// // Mock function to simulate sending password reset email
-// export const sendPasswordResetEmail = async (email) => {
-//   try {
-//     // Simulating a successful API response with a delay
-//     await new Promise((resolve) => setTimeout(resolve, 1000));  // Mock network delay
-//     return { success: true, message: "Password reset email sent." }; // Simulated successful response
-//   } catch (error) {
-//     throw new Error("Failed to send password reset email.");
-//   }
-// };
-
-// // Mock function to simulate updating password
-// export const updatePassword = async (newPasswordData) => {
-//   try {
-//     // Simulating a successful API response with a delay
-//     await new Promise((resolve) => setTimeout(resolve, 1000));  // Mock network delay
-//     return { success: true, message: "Password updated successfully." };  // Simulated successful response
-//   } catch (error) {
-//     throw new Error("Failed to update password.");
-//   }
-// };
-
-/*
 export const fetchUserProfile = async (token) => {
     try {
         const response = await fetch(`${apiURL}/profile`, {
@@ -89,6 +86,6 @@ export const fetchUserProfile = async (token) => {
         throw new Error(error.message || "Unkown issue when fetching user profile");
     }
 };
-*/
+
 
 

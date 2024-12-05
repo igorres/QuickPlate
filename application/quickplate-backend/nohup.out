@@ -1,0 +1,132 @@
+Server at http://localhost:5000
+node:events:495
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: listen EADDRINUSE: address already in use :::5000
+    at Server.setupListenHandle [as _listen2] (node:net:1817:16)
+    at listenInCluster (node:net:1865:12)
+    at Server.listen (node:net:1953:7)
+    at Function.listen (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/application.js:635:24)
+    at Object.<anonymous> (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/server.js:118:5)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:1844:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 5000
+}
+
+Node.js v18.20.2
+node:events:495
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: The client was disconnected by the server because of inactivity. See wait_timeout and interactive_timeout for configuring this behavior.
+    at Connection.protocolError (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/mysql2/lib/connection.js:409:17)
+    at Connection.handlePacket (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/mysql2/lib/connection.js:451:14)
+    at PacketParser.onPacket (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/mysql2/lib/connection.js:97:12)
+    at PacketParser.executeStart (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/mysql2/lib/packet_parser.js:75:16)
+    at Socket.<anonymous> (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/mysql2/lib/connection.js:104:25)
+    at Socket.emit (node:events:517:28)
+    at addChunk (node:internal/streams/readable:368:12)
+    at readableAddChunk (node:internal/streams/readable:341:9)
+    at Readable.push (node:internal/streams/readable:278:10)
+    at TCP.onStreamRead (node:internal/stream_base_commons:190:23)
+Emitted 'error' event on Connection instance at:
+    at Connection.protocolError (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/mysql2/lib/connection.js:412:10)
+    at Connection.handlePacket (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/mysql2/lib/connection.js:451:14)
+    [... lines matching original stack trace ...]
+    at TCP.onStreamRead (node:internal/stream_base_commons:190:23) {
+  fatal: true,
+  code: 4031
+}
+
+Node.js v18.20.2
+node:events:495
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: listen EADDRINUSE: address already in use :::5000
+    at Server.setupListenHandle [as _listen2] (node:net:1817:16)
+    at listenInCluster (node:net:1865:12)
+    at Server.listen (node:net:1953:7)
+    at Function.listen (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/application.js:635:24)
+    at Object.<anonymous> (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/server.js:118:5)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:1844:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 5000
+}
+
+Node.js v18.20.2
+Server at http://localhost:5000
+node:events:495
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: listen EADDRINUSE: address already in use :::5000
+    at Server.setupListenHandle [as _listen2] (node:net:1817:16)
+    at listenInCluster (node:net:1865:12)
+    at Server.listen (node:net:1953:7)
+    at Function.listen (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/application.js:635:24)
+    at Object.<anonymous> (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/server.js:118:5)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:1844:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 5000
+}
+
+Node.js v18.20.2
+Server at http://localhost:5000
+node:events:495
+      throw er; // Unhandled 'error' event
+      ^
+
+Error: listen EADDRINUSE: address already in use :::5000
+    at Server.setupListenHandle [as _listen2] (node:net:1817:16)
+    at listenInCluster (node:net:1865:12)
+    at Server.listen (node:net:1953:7)
+    at Function.listen (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/application.js:635:24)
+    at Object.<anonymous> (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/server.js:118:5)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12)
+Emitted 'error' event on Server instance at:
+    at emitErrorNT (node:net:1844:8)
+    at process.processTicksAndRejections (node:internal/process/task_queues:82:21) {
+  code: 'EADDRINUSE',
+  errno: -98,
+  syscall: 'listen',
+  address: '::',
+  port: 5000
+}
+
+Node.js v18.20.2

@@ -5,6 +5,7 @@ import { Link, useNavigate } from "react-router-dom"; // Import useNavigate
 
 import "../styles/SignUp.css";
 import quickPlateLogo from "./red.png";// path/to/logo-image
+import { signUp } from "../services/api.js";
 
 const SignUp = () => {
   const [firstName, setFirstName] = useState("");
@@ -39,7 +40,7 @@ const SignUp = () => {
     console.log("User Data:", userData);
 
     try {
-
+      await signUp(userData);
       window.alert("Sign Up Successful!");
       navigate("/login"); // Navigate to login page on successful signup
     } catch (error) {
