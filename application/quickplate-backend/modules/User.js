@@ -17,8 +17,8 @@ class User{
         username: 'username',
         password: 'password',
         email: 'email',
-        first_name: 'first_name',
-        last_name: 'last_name'
+        firstName: 'first_name',
+        lastName: 'last_name'
     };
 
     static #mapToDatabaseFields(data) {
@@ -106,26 +106,6 @@ class User{
             });
         })
         return {userID:userID, profileID: profilesID};
-    }
-
-    static edit(data){
-        const userData = this.#mapToDatabaseFields(data);
-        if (!userData.user_id){
-            throw new Error("id is empty");
-        }
-
-        let id = {user_id: userData.user_id};
-        delete userData.user_id;
-
-        return new Promise( (resolve, reject) => {
-            db.updateRecordByID(tableName, userData, id, (error, result) => {
-                if (error) {
-                    console.error('Error updating user:', error);
-                    reject(error);
-                }
-                resolve(result);
-            });
-        });
     }
 
     /**

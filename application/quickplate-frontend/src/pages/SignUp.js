@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import Header from "../components/Header";
 import { Link, useNavigate } from "react-router-dom"; // Import useNavigate
 import "../styles/SignUp.css";
+import { signUp } from "../services/api";
 
 const SignUp = () => {
   const [firstName, setFirstName] = useState("");
@@ -32,6 +33,8 @@ const SignUp = () => {
 
     try {
       window.alert("Sign Up Successful!");
+      const result = await signUp(userData);
+      console.log("Sign up successful:", result);
       navigate("/login"); // Navigate to login page on successful signup
     } catch (error) {
       console.error("Sign Up failed:", error.message);

@@ -13,11 +13,11 @@ const Login = () => {
   const handleLogin = async (event) => {
     event.preventDefault();
 
-    //const loginData = { email, password };
+    const loginData = { email, password };
     try {
-      //const { token } = await login(loginData);
-      //const userProfile = await fetchUserProfile(token);
-/*
+      const { token } = await login(loginData);
+      const userProfile = await fetchUserProfile(token);
+
       if (rememberMe) {
         localStorage.setItem("token", token);
         localStorage.setItem("user", JSON.stringify(userProfile));
@@ -25,14 +25,14 @@ const Login = () => {
         sessionStorage.setItem("token", token);
         sessionStorage.setItem("user", JSON.stringify(userProfile));
       }
-*/
-const userProfile = { name: "John Doe" };
 
-if (rememberMe) {
-  localStorage.setItem("user", JSON.stringify(userProfile));
-} else {
-  sessionStorage.setItem("user", JSON.stringify(userProfile));
-}
+// const userProfile = { name: "John Doe" };
+
+// if (rememberMe) {
+//   localStorage.setItem("user", JSON.stringify(userProfile));
+// } else {
+//   sessionStorage.setItem("user", JSON.stringify(userProfile));
+// }
 
 window.alert(`Welcome ${userProfile.name}`);
 navigate("/"); // Redirect to HomePage.js

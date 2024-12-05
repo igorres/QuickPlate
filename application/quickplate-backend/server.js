@@ -2,7 +2,13 @@ const express = require("express")
 const cors = require("cors")
 const path = require("path")
 const mysql = require("mysql2")
+
+// const routing = require('./routing')
+// const middleware = require('./routing/middleware')
+
+
 const {Recipe} = require("./modules/Recipe")
+const {User} = require("./modules/User")
 const {SharedRecipes} = require('./modules/SharedRecipes');
 // require('dotenv').config()
 
@@ -27,9 +33,12 @@ const connection = mysql.createConnection({
 connection.connect(function(error) {
     if (error) throw error;
 })
+http://3.146.213.229:3000/
+const whitelist = ["http://localhost:5000","http://localhost:3000",
+                    'http://3.146.213.229:3000/', 'http://3.146.213.229:5000/'
+] //will need to be updated when implementing microarchetecture
 
-const whitelist = ["http://localhost:3000"] //will need to be updated when implementing microarchetecture
-
+const whitelist2 = ["http://localhost:5000","http://localhost:3000"]
 const corsOptions = { //this is to let the other servers communicate with this one
   origin: function (origin, callback) {
     if (!origin || whitelist.indexOf(origin) !== -1) {
@@ -46,74 +55,133 @@ app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+
+// this is the routing path
+// app.use(middleware);
+// app.use("/api", middleware, routing);
+
+
+
+
 app.post('/signup', function (req, res) {
     try {
         console.log("recieved signup info:");
         res.set("Access-Control-Allow-Origin", "*");
+        const userData = req.body;
+        if (!userData) {
+            return res.status(400).json({ message: "Missing user data" });
+        }
         console.log(req.body);
+
+        userData.username = userData.email;
+        
+        try {
+            User.create(req.body);
+        } catch (error) {
+            return res.status(500).json({ message: "Error creating user to the database."});
+        }
         // registerUser(req.body);
         // res.end("thank you");
-        res.json({ message: "Sign up successful!" });
+        res.status(201).json({ message: "Sign up successful!" });
     } catch (error) {
-        res.json({ message: "Sign up Failed" });
+        return res.status(500).json({ message: "Unknow error" });
     }
-    
 })
 
-function registerUser(userInfo) {
-    let username = userInfo.email;
-    let password = userInfo.password;
-    let firstName = userInfo.firstName;
-    let lastName = userInfo.middleName + userInfo.lastName;
-    let query = "INSERT INTO registereduser (user_id, username, password, email, first_name, last_name) VALUES (10, '" +
-                username + "', '" + password + "', '" + username + "', '" + firstName + "', '" + lastName + "')";
-    console.log(query);
-    connection.query(query, function (error, results, fields) {
-        if (error) throw error;
-        console.log("registered");
-    })
-}
-
-
-app.post('/search', (req, res) => {
-    // let searchTerm = req.body.searchTerm
-    // Recipe.search(req.body)
-    // if (searchTerm === "") {
-    //     res.send("you didnt search anything! we need at least a term")
-    // }
-    // let query = "SELECT * FROM recipe WHERE name LIKE \'%" + searchTerm + "%\'";
-    // console.log(query);
-    // connection.query(query, function (error, results, fields) {
-    //     if (error) throw error;
-    //     console.log("searched");
-    // })
+app.post('/login', async function (req, res) {
     try {
-        Recipe.search(req.body,
-            (err, result) => {
-                if (err) {
-                    console.error('failed:', err);
-                    return;
-                }
-                if(result) res.status(200).json({ message: result });
+        console.log("recieved login info:");
+        res.set("Access-Control-Allow-Origin", "*");
+        const {email, password} = req.body;
+        console.log(req.body);
+        if (!email || !password) {
+            return res.status(400).json({ message: "Missing username or password!" });
+        }
+        // console.log(req.body);
+        
+        try {
+            const verify = await User.verifyPassword(email, password)
+            console.log(verify)
+            if(!verify) {
+                console.log("failed to login")
+                return res.status(500).json({ message: "incorrect username or password!" });
+            };
+        } catch (error) {
+            return res.status(500).json({ message: "Error login process."});
+        }
 
-                res.status(404).json({ message: "No result found." });
-            }
-        )
+        res.status(201).json({ message: "Login successful!" });
     } catch (error) {
-        res.json({ message: error });
-        res.json({ message: "Error!" });
+        return res.status(500).json({ message: "Unknow error" });
     }
 })
 
-function sortRecipes(recipeOne, recipeTwo) {
-    if (recipeOne.rating < recipeTwo.rating) {
-        return -1
-    } else if (recipeOne.rating === recipeTwo.rating) {
-        return 0
-    } else {
-        return 1
+// incomplete, this is just the hard coding
+app.get('/profile', function (req,res) {
+    try {
+        console.log("recieved signup info:");
+        res.set("Access-Control-Allow-Origin", "*");
+        
+        res.status(201).json({ name: "John Doe" });
+    } catch (error) {
+        return res.status(500).json({ message: "Unknow error" });
     }
-}
+})
+
+// function registerUser(userInfo) {
+//     let username = userInfo.email;
+//     let password = userInfo.password;
+//     let firstName = userInfo.firstName;
+//     let lastName = userInfo.middleName + userInfo.lastName;
+//     let query = "INSERT INTO registereduser (user_id, username, password, email, first_name, last_name) VALUES (10, '" +
+//                 username + "', '" + password + "', '" + username + "', '" + firstName + "', '" + lastName + "')";
+//     console.log(query);
+//     connection.query(query, function (error, results, fields) {
+//         if (error) throw error;
+//         console.log("registered");
+//     })
+// }
+
+
+// app.post('/search', (req, res) => {
+//     // let searchTerm = req.body.searchTerm
+//     // Recipe.search(req.body)
+//     // if (searchTerm === "") {
+//     //     res.send("you didnt search anything! we need at least a term")
+//     // }
+//     // let query = "SELECT * FROM recipe WHERE name LIKE \'%" + searchTerm + "%\'";
+//     // console.log(query);
+//     // connection.query(query, function (error, results, fields) {
+//     //     if (error) throw error;
+//     //     console.log("searched");
+//     // })
+//     try {
+//         Recipe.search(req.body,
+//             (err, result) => {
+//                 if (err) {
+//                     console.error('failed:', err);
+//                     return;
+//                 }
+//                 if(result) res.status(200).json({ message: result });
+
+//                 res.status(404).json({ message: "No result found." });
+//             }
+//         )
+//     } catch (error) {
+//         res.json({ message: error });
+//         res.json({ message: "Error!" });
+//     }
+// })
+
+// function sortRecipes(recipeOne, recipeTwo) {
+//     if (recipeOne.rating < recipeTwo.rating) {
+//         return -1
+//     } else if (recipeOne.rating === recipeTwo.rating) {
+//         return 0
+//     } else {
+//         return 1
+//     }
+// }
 
 app.listen(serverPort, () => {
     console.log('Server at http://localhost:%d', serverPort);
