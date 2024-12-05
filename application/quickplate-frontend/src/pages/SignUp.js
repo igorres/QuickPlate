@@ -50,7 +50,7 @@ const SignUp = () => {
   };
 
   let validation = false;
-  const navigate = useNavigate();
+//  const navigate = useNavigate();
   const handleRedirectToLogin = () => { 
     navigate("/login");
   };

@@ -1,5 +1,9 @@
 
+<<<<<<< HEAD
 // // src/services/api.js
+=======
+//src/services/api.js
+>>>>>>> f91004d44a60fcc810f9bec7e0bac3b44f86bff7
 
 //const apiUrl = process.env.REACT_APP_API_URL || "http://localhost:5000";
 
