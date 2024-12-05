@@ -32,7 +32,7 @@ const SignUp = () => {
     console.log("User Data:", userData);
 
     try {
-      window.alert("Sign Up Successful!");
+      //window.alert("Sign Up Successful!");
       const result = await signUp(userData);
       console.log("Sign up successful:", result);
       navigate("/login"); // Navigate to login page on successful signup

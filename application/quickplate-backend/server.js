@@ -33,9 +33,9 @@ const connection = mysql.createConnection({
 connection.connect(function(error) {
     if (error) throw error;
 })
-http://3.146.213.229:3000/
+//http://3.146.213.229:3000/
 const whitelist = ["http://localhost:5000","http://localhost:3000",
-                    'http://3.146.213.229:3000/', 'http://3.146.213.229:5000/'
+                    'http://3.146.213.229:3000/', 'http://3.146.213.229:5000/', 'http://ec2-3-146-213-229.us-east-2.compute.amazonaws.com:3000'
 ] //will need to be updated when implementing microarchetecture
 
 const whitelist2 = ["http://localhost:5000","http://localhost:3000"]
