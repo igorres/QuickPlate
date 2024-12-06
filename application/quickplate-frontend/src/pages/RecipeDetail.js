@@ -1,4 +1,4 @@
-import React, { useState } from "react";
+import React, {useEffect, useState} from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Filters from "../components/Filters"; // Import the new Filters component
@@ -8,7 +8,7 @@ const RecipeDetail = () => {
   const [applianceFilter, setApplianceFilter] = useState([]);
   const [likes, setLikes] = useState(0); // State to manage likes count
   const [isLiked, setIsLiked] = useState(false); // State to track if the recipe is liked
-  const [neededIngredients, setNeededIngredients] = useState([]);
+  const [shoppingList, setShoppingList] = useState([]);
 
   const recipe = {
     title: "Delicious Pasta",
@@ -47,8 +47,25 @@ const RecipeDetail = () => {
     }
   };
 
+  useEffect(() => {
+    const savedList = sessionStorage.getItem("shoppingList");
+    if(savedList){
+      setShoppingList(JSON.parse(savedList));
+    }
+  }, []);
+
   const handleAddIngredient = (ingredient) => {
-    setNeededIngredients((prevList) => [...prevList, ingredient]);
+    if(!shoppingList.includes(ingredient)){
+      const updatedList = [...shoppingList,ingredient];
+      setShoppingList(updatedList);
+      sessionStorage.setItem("shoppingList", JSON.stringify(updatedList));
+    }
+  };
+
+  const handleRemoveIngredient = (ingredient) => {
+    const updatedList = shoppingList.filter((item) => item !== ingredient);
+    setShoppingList(updatedList);
+    sessionStorage.setItem("shoppingList", JSON.stringify(updatedList));
   };
 
   return (
@@ -126,6 +143,23 @@ const RecipeDetail = () => {
                   <li key={index}>{direction}</li>
                 ))}
               </ol>
+            </div>
+            <div className="shopping-list">
+              <h4>Shopping List:</h4>
+              {shoppingList.length > 0 ? (
+                  <ul>
+                    {shoppingList.map((item, index) =>(
+                        <li key={index}>
+                          {item}{" "}
+                          <button
+                            onClick={() => handleRemoveIngredient(item)}
+                            className="remove-ingredient-btn">Remove</button>
+                        </li>
+                    ))}
+                  </ul>
+              ) : (
+                  <p>No items in shopping list.</p>
+              )}
             </div>
           </div>
         </section>
