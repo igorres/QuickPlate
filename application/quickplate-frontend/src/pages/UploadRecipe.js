@@ -1,228 +1,134 @@
-import React, { useState } from "react";
-import Header from "../components/Header";
-import Footer from "../components/Footer";
-import { Link } from "react-router-dom";
+import React from "react";
+import Header from "../components/Header"; // Assuming Header is in the components folder
+import Footer from "../components/Footer"; // Assuming Footer is in the components folder
 import "../styles/UploadRecipe.css";
 
 const UploadRecipe = () => {
-    const [recipeName, setRecipeName] = useState("");
-    const [preparationTime, setPreparationTime] = useState("");
-    const [cookTime, setCookTime] = useState("");
-    const [ingredientRows, setIngredientRows] = useState([
-        { name: '', amount: '', unit: '' },
-    ]);
-    const [instructions, setInstructions] = useState(['']);
-    const [recipeImage, setRecipeImage] = useState(null);
-    const [recipeVideo, setRecipeVideo] = useState(null);
-    const [difficulty, setDifficulty] = useState('Easy');
+  return (
+    <div className="page-container">
+      {/* Header */}
+      <Header />
 
-    const handleIngredientChange = (index, field, value) => {
-        const updatedRows = [...ingredientRows];
-        updatedRows[index][field] = value;
-        setIngredientRows(updatedRows);
-    };
+      {/* Main Content */}
+      <main className="main-content">
+        <div className="flex-container">
+          {/* Left Section */}
+          <div className="left-section">
+            {/* Title */}
+            <h1 className="upload-recipe-title">Upload New Recipe</h1>
 
-    const handleInstructionChange = (index, instruction) => {
-        const updatedInstruction = [...instructions];
-        updatedInstruction[index] = instruction;
-        setInstructions(updatedInstruction);
-    };
-
-    const handleAddRow = () => {
-        setIngredientRows([...ingredientRows, { name: '', amount: '', unit: '' }]);
-    };
-
-    const handleAddStep = () => {
-        setInstructions([...instructions, '']);
-    };
-
-    const handleDeleteRow = (index) => {
-        const updatedRows = ingredientRows.filter((_, i) => i !== index);
-        setIngredientRows(updatedRows);
-    };
-
-    const handleDeleteStep = (index) => {
-        const updatedSteps = instructions.filter((_, i) => i !== index);
-        setInstructions(updatedSteps);
-    };
-
-    const handleSubmit = (event) => {
-        event.preventDefault();
-    };
-
-    return (
-        <div className="homepage">
-            {/* Using custom Header component */}
-            <Header />
-
-            {/* Body */}
-            <div className="uploadRecipe-container">
-                <section id="uploadRecipe-info-section" className="uploadRecipe-section">
-                    <h2>Upload New Recipe</h2>
-                    <div className="uploadRecipe-info-row">
-                        <input 
-                            type="text"
-                            id="recipeName"
-                            placeholder="Recipe name"
-                            value={recipeName}
-                            onChange={(e) => setRecipeName(e.target.value)}
-                            required
-                        />
-                        <input
-                            type="number"
-                            id="preparationTime"
-                            placeholder="Preparation time"
-                            value={preparationTime}
-                            onChange={(e) => setPreparationTime(e.target.value)}
-                            required
-                        />
-                        <input
-                            type="number"
-                            id="cookTime"
-                            placeholder="Enter cook time"
-                            value={cookTime}
-                            onChange={(e) => setCookTime(e.target.value)}
-                            required
-                        />
-                    </div>
-                </section>
-
-                <section id="uploadRecipe-ingredient-section" className="uploadRecipe-section">
-                    <div className="uploadRecipe-ingredient-row">
-                        <h2 className="name">Ingredient</h2>
-                        <h2 className="amount">Amount</h2>
-                        <h2 className="unit">Unit</h2>
-                    </div>
-                    {ingredientRows.map((row, index) => (
-                        <div key={index} className="uploadRecipe-ingredient-row">
-                            <input 
-                                className="name"
-                                type="text"
-                                placeholder="Ingredient Name"
-                                value={row.name}
-                                onChange={(e) => handleIngredientChange(index, 'name', e.target.value)}
-                                required
-                            />
-                            <input
-                                className="amount"
-                                type="number"
-                                placeholder="Amount"
-                                value={row.amount}
-                                onChange={(e) => handleIngredientChange(index, 'amount', e.target.value)}
-                                required
-                            />
-                            <input
-                                className="unit"
-                                type="text"
-                                placeholder="Unit"
-                                value={row.unit}
-                                onChange={(e) => handleIngredientChange(index, 'unit', e.target.value)}
-                                required
-                            />
-                            <button
-                                type="button"
-                                className="delete-ingredient"
-                                onClick={() => handleDeleteRow(index)}
-                            >
-                                Delete
-                            </button>
-                        </div>
-                    ))}
-                    <button type="button" onClick={handleAddRow}>Add Row</button>
-                </section>
-
-                <section id="uploadRecipe-instruction-section" className="uploadRecipe-section">
-                    <h2>Instructions</h2>
-                    <div className="uploadRecipe-instruction-step">
-                        {instructions.map((step, index) => (
-                            <div key={index} className="uploadRecipe-instruction-column">
-                                <label>Step {index + 1}:</label>
-                                <textarea
-                                    placeholder="Your description"
-                                    value={step}
-                                    onChange={(e) => handleInstructionChange(index, e.target.value)}
-                                    rows="3"
-                                    required
-                                />
-                                <button
-                                    type="button"
-                                    className="delete-button"
-                                    onClick={() => handleDeleteStep(index)}
-                                >
-                                    Delete
-                                </button>
-                            </div>
-                        ))}
-                        <button type="button" onClick={handleAddStep}>Add Step</button>
-                    </div>
-                </section>
-
-                <section id="uploadRecipe-upload-section" className="uploadRecipe-section">
-                    <h2>Upload Your Image</h2>
-                    <label htmlFor="recipeImage">Image:</label>
-                    <input 
-                        type="file" 
-                        id="recipeImage" 
-                        value={recipeImage}
-                        accept="image/*"
-                        onChange={(e) => setRecipeImage(e.target.files[0])}
-                    />
-                    <h2>Upload Your Video</h2>
-                    <label htmlFor="recipeVideo">Video:</label>
-                    <input 
-                        type="file" 
-                        id="recipeVideo"
-                        value={recipeVideo} 
-                        accept="video/*"
-                        onChange={(e) => setRecipeVideo(e.target.files[0])}
-                    />
-                    
-                    <div className="difficulty-section">
-                        <h3>Choose Difficulty</h3>
-                        <label>
-                            <input 
-                                type="radio" 
-                                name="difficulty" 
-                                value="Easy" 
-                                checked={difficulty === 'Easy'}
-                                onChange={(e) => setDifficulty(e.target.value)}
-                            /> Easy
-                        </label>
-                        <label>
-                            <input 
-                                type="radio" 
-                                name="difficulty" 
-                                value="Medium" 
-                                checked={difficulty === 'Medium'}
-                                onChange={(e) => setDifficulty(e.target.value)}
-                            /> Medium
-                        </label>
-                        <label>
-                            <input 
-                                type="radio" 
-                                name="difficulty" 
-                                value="Hard" 
-                                checked={difficulty === 'Hard'}
-                                onChange={(e) => setDifficulty(e.target.value)}
-                            /> Hard
-                        </label>
-                    </div>
-                </section>
-
-                <section id="uploadRecipe-submit-section" className="uploadRecipe-section">
-                    <div className="uploadRecipe-submit-row">
-                        <Link to="/Profile">
-                            <button type="button">Cancel</button>
-                        </Link>
-                        <Link to="/Profile">
-                            <button type="submit">Save Recipe</button>
-                        </Link>
-                    </div>
-                </section>
+            {/* Input Fields */}
+            <div className="input-container">
+              <div className="input-group">
+                <input
+                  type="text"
+                  placeholder="Enter recipe name"
+                  className="styled-input"
+                />
+              </div>
+              <div className="input-group">
+                <input
+                  type="text"
+                  placeholder="Enter prep time"
+                  className="styled-input"
+                />
+              </div>
+              <div className="input-group">
+                <input
+                  type="text"
+                  placeholder="Enter cook time"
+                  className="styled-input"
+                />
+              </div>
             </div>
-            <Footer />
+
+            <div className="recipe-grid">
+              {/* Ingredient Section */}
+              <div className="ingredients-section">
+                <h3>Ingredient</h3>
+                <input type="text" className="ingredient-input" value="Tomato" />
+                <input type="text" className="ingredient-input" value="Salt" />
+                <input type="text" className="ingredient-input" value="Pepper" />
+                <input type="text" className="ingredient-input" value="Water" />
+                <input type="text" className="ingredient-input" value="Bucatini" />
+                <input type="text" className="ingredient-input" value="Basil" />
+                <button className="add-more">Add more</button>
+              </div>
+
+              {/* Quantity Section */}
+              <div className="quantity-section">
+                <h3>Quantity</h3>
+                <input type="text" className="quantity-input" value="1" />
+                <input type="text" className="quantity-input" value="1/2" />
+                <input type="text" className="quantity-input" value="1" />
+                <input type="text" className="quantity-input" value="1" />
+                <input type="text" className="quantity-input" value="1" />
+                <input type="text" className="quantity-input" value="1" />
+              </div>
+
+              {/* Unit Section */}
+              <div className="unit-section">
+                <h3>Unit</h3>
+                <input type="text" className="unit-input" value="tsp" />
+                <input type="text" className="unit-input" value="tsp" />
+                <input type="text" className="unit-input" value="tsp" />
+                <input type="text" className="unit-input" value="C" />
+                <input type="text" className="unit-input" value="lb" />
+                <input type="text" className="unit-input" value="-" />
+              </div>
+
+              {/* Recipe Instructions Section */}
+              <div className="instructions-section">
+                <h3>Recipe Instructions</h3>
+                <div className="instructions-box">
+                  <textarea className="instruction-input">Step 1 instruction</textarea>
+                  <textarea className="instruction-input">Step 2 instruction</textarea>
+                  <textarea className="instruction-input">Step 3 instruction</textarea>
+                  <textarea className="instruction-input">Step 4 instruction</textarea>
+                  <textarea className="instruction-input">Step 5 instruction</textarea>
+                </div>
+                <button className="add-more">Add more</button>
+              </div>
+            </div>
+
+            {/* Cancel and Save Buttons */}
+            <div className="action-buttons">
+              <button className="cancel-button">Cancel</button>
+              <button className="save-button">Save Recipe</button>
+            </div>
+          </div>
+
+         {/* Right Section */}
+         <div className="right-section">
+            <h3 className="section-title">Upload Recipe Image</h3>
+            <div className="upload-box">
+              <div className="image-placeholder"></div>
+            </div>
+
+            <h3 className="difficulty-title">Select Recipe Difficulty</h3>
+  <div className="difficulty-options">
+    <div className="difficulty-item">
+      <div className="difficulty-icon green"></div>
+      <input type="radio" name="difficulty" />
+    </div>
+    <div className="difficulty-item">
+      <div className="difficulty-icon yellow"></div>
+      <input type="radio" name="difficulty" />
+    </div>
+    <div className="difficulty-item">
+      <div className="difficulty-icon red"></div>
+      <input type="radio" name="difficulty" />
+    </div>
+  </div>
+          </div>
         </div>
-    );
+      </main>
+
+      
+      {/* Footer */}
+      <Footer />
+    </div>
+  );
 };
 
 export default UploadRecipe;
