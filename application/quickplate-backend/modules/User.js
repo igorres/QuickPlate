@@ -17,8 +17,8 @@ class User{
         username: 'username',
         password: 'password',
         email: 'email',
-        first_name: 'first_name',
-        last_name: 'last_name'
+        firstName: 'first_name',
+        lastName: 'last_name'
     };
 
     static #mapToDatabaseFields(data) {
@@ -35,14 +35,23 @@ class User{
         return bcrypt.hashSync(password, 10);
     }
 
+    static async getProfile(userID){
+        return await new Promise((resolve) => {
+            search.getDataBySpecifyColumn(profilesTable, 'user_id', userID, (err, res) => {
+                if(err) {resolve(err);}
+                resolve(res);
+            });
+        });
+    }
+
     /**
      * 
      * @param {*} username e.g ('test@mail.com')
      * @param {*} password e.g ('1234546')
      * @returns 
      */
-    static verifyPassword(username, password) {// Compares the password with the hash
-        return new Promise((resolve) => {
+    static async verifyPassword(username, password) {// Compares the password with the hash
+        return await new Promise((resolve) => {
             search.getDataBySpecifyColumn(tableName, 'username', username, (err, res) => {
                 if(err) {resolve(false);}
 
@@ -59,8 +68,8 @@ class User{
      * @param {String} username "test@test.com"
      * @returns 
      */
-    static verifyUniqueUsername(username) {
-        return new Promise((resolve) => {
+    static async verifyUniqueUsername(username) {
+        return await new Promise((resolve) => {
             search.getDataBySpecifyColumn(tableName, 'username', username, (err, res) => {
                 if(err) {resolve(new Error(err));}
 
@@ -108,33 +117,13 @@ class User{
         return {userID:userID, profileID: profilesID};
     }
 
-    static edit(data){
-        const userData = this.#mapToDatabaseFields(data);
-        if (!userData.user_id){
-            throw new Error("id is empty");
-        }
-
-        let id = {user_id: userData.user_id};
-        delete userData.user_id;
-
-        return new Promise( (resolve, reject) => {
-            db.updateRecordByID(tableName, userData, id, (error, result) => {
-                if (error) {
-                    console.error('Error updating user:', error);
-                    reject(error);
-                }
-                resolve(result);
-            });
-        });
-    }
-
     /**
      * 
      * @param {*} data { bio: "edit bio"}
      * @param {*} id {user_id: 1}
      * @returns 
      */
-    static edit(data){
+    static async edit(data){
         const userData = this.#mapToDatabaseFields(data);
         if (!id){
             throw new Error("id is empty");
@@ -143,7 +132,7 @@ class User{
         let id = {user_id: userData.user_id};
         delete userData.user_id;
 
-        return new Promise( (resolve, reject) => {
+        return await new Promise( (resolve, reject) => {
             db.updateRecordByID(tableName, userData, id, (error, result) => {
                 if (error) {
                     console.error('Error updating user:', error);
@@ -159,7 +148,7 @@ class User{
      * @param {*} data { user_id: 1, bio: "edit bio"}
      * @returns database result output
      */
-    static editProfiles(data){
+    static async editProfiles(data){
         const profilesTable = 'Profiles';
         // const userData = this.#mapToDatabaseFields(data);
         if (!userData.user_id){
@@ -169,7 +158,7 @@ class User{
         let id = {user_id: userData.user_id};
         delete userData.user_id;
 
-        return new Promise( (resolve, reject) => {
+        return await new Promise( (resolve, reject) => {
             db.updateRecordByID(profilesTable, userData, id, (error, result) => {
                 if (error) {
                     console.error('Error updating profiles:', error);

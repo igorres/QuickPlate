@@ -9,7 +9,6 @@
 
 /* Container for the form */
 .container {
-
   padding: 20px;
   max-width: 420px;
 }
@@ -51,7 +50,6 @@
 .user-data input:focus {
   border-color: #007bff;
   outline: none;
-
 }
 
 .checkbox-group {
@@ -72,13 +70,14 @@
   margin-right: 8px;
 }
 
-
 .signup-button {
-
-  width: 84%;
-  font-size: 18px;
-  font-weight: bold;
-
+  width: 100%;
+  padding: 10px;
+  font-size: 16px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  cursor: pointer;
 }
 
 .signup-button:hover {

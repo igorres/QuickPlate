@@ -231,6 +231,22 @@ function getDataBySpecifyColumn(tableName, column, value, callback) {
 
 }
 
+function getAllIngredientInRecipe(recipe_id,callback) {
+    const query = `
+                SELECT c.contains_id, i.name, c.amount, c.units, i.calories
+                FROM contains c
+                JOIN ingredients i on c.ingredients_id = i.ingredients_id
+                WHERE recipe_id = ? ;
+    `
+    db.connection.query(query, recipe_id, (err, res) => {
+        if (err) {
+            callback(err,null);
+        }
+ 
+        callback(null, res);
+    })
+}
+
 function getTotalCalories(recipe_id, callback) {
     const query = `
                 SELECT c.amount, c.units, i.calories
@@ -264,6 +280,8 @@ module.exports = {
     simpleSearch, 
     advancedSearch, 
     getIngredientID,
+    getAllIngredientInRecipe,
     getTotalCalories,
     getIngredientIDAndTotalCalories, 
-    getDataBySpecifyColumn};
+    getDataBySpecifyColumn
+};

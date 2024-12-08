@@ -1,5 +1,4 @@
 import React, { useState } from "react";
-
 import { Link, useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import { login, fetchUserProfile } from "../services/api";
@@ -16,24 +15,24 @@ const Login = () => {
 
     //const loginData = { email, password };
     try {
-      //const { token } = await login(loginData);
-      //const userProfile = await fetchUserProfile(token);
-/*
-      if (rememberMe) {
-        localStorage.setItem("token", token);
-        localStorage.setItem("user", JSON.stringify(userProfile));
-      } else{
+      const { token } = await login(loginData);
+      const userProfile = await fetchUserProfile(token);
+
+      //if (rememberMe) {
+      //  localStorage.setItem("token", token);
+      //  localStorage.setItem("user", JSON.stringify(userProfile));
+      //} else{
         sessionStorage.setItem("token", token);
         sessionStorage.setItem("user", JSON.stringify(userProfile));
-      }
-*/
-const userProfile = { name: "John Doe" };
+      //}
 
-if (rememberMe) {
-  localStorage.setItem("user", JSON.stringify(userProfile));
-} else {
-  sessionStorage.setItem("user", JSON.stringify(userProfile));
-}
+// const userProfile = { name: "John Doe" };
+
+// if (rememberMe) {
+//   localStorage.setItem("user", JSON.stringify(userProfile));
+// } else {
+//   sessionStorage.setItem("user", JSON.stringify(userProfile));
+// }
 
 window.alert(`Welcome ${userProfile.name}`);
 navigate("/"); // Redirect to HomePage.js

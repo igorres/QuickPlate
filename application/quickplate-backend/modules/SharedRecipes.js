@@ -10,7 +10,6 @@ class SharedRecipes {
         db.insertRecord(tableName, data, (error, result) => {
 
             if(error) {
-
                 return callback(error, null);
             }
 
@@ -64,4 +63,3 @@ class SharedRecipes {
 }
 
 module.exports = { SharedRecipes };
-

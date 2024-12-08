@@ -1,4 +1,3 @@
-
 import React from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
@@ -38,7 +37,6 @@ function App() {
       </Router>
     </AuthProvider>
   );
-
 }
 
 export default App;

@@ -2,16 +2,25 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../styles/Header.css";
 import Logo from "../Images/Logo.jpg";
+import {searchOn} from "../services/api"
 
 const Header = ({ user, onLogout, onSearch }) => {
   const [query, setQuery] = useState("");
   const [dropdownVisible, setDropdownVisible] = useState(false);
   const navigate = useNavigate();
 
-  const handleSearch = (event) => {
+  const loggedInUser = sessionStorage.getItem("user");
+  if (loggedInUser) {
+    user = JSON.parse(loggedInUser);
+  };
+
+  const handleSearch = async (event) => {
     event.preventDefault();
     if (onSearch) {
-      onSearch(query);
+      // onSearch(query); // not sure what is this doing.
+      const options = sessionStorage.getItem("fliterOptions");
+
+      await searchOn({query: query, filterOptions: options});
     }
     navigate("/ListOfRecipes");
   };
@@ -31,6 +40,7 @@ const Header = ({ user, onLogout, onSearch }) => {
 
   return (
     <header className="header">
+      
       <div className="logo-container" onClick={handleLogoClick} style={{ cursor: "pointer" }}>
         <img src={Logo} alt="QuickPlate Logo" className="logo-image" />
       </div>
@@ -61,7 +71,7 @@ const Header = ({ user, onLogout, onSearch }) => {
                 <button onClick={() => handleNavigate("/profile")} className="dropdown-item">
                   Profile
                 </button>
-                <button onClick={() => handleNavigate("/shopping-list")} className="dropdown-item">
+                <button onClick={() => handleNavigate("/IngredientList")} className="dropdown-item">
                   Shopping List
                 </button>
                 <button onClick={onLogout} className="dropdown-item">

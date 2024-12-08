@@ -4,9 +4,8 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Filters from "../components/Filters";  // Import the Filters component
 import "../styles/HomePage.css";
-
 import HomeFace from "../Images/HomeFace.png";
-
+import { getRecommendedRecipes, getTrendingRecipes } from "../services/api";
 
 const HomePage = () => {
   const navigate = useNavigate();
@@ -16,7 +15,7 @@ const HomePage = () => {
 
   useEffect(() => {
     // Check if the user is logged in
-    const loggedInUser = localStorage.getItem("user");
+    const loggedInUser = sessionStorage.getItem("user");
     if (loggedInUser) {
       setUser(JSON.parse(loggedInUser)); // Parse and set user info
     }
@@ -24,22 +23,27 @@ const HomePage = () => {
 
   const handleLogout = () => {
     // Clear user session and state
-    localStorage.removeItem("user");
+    sessionStorage.removeItem("user");
     setUser(null); // Reset user state
     navigate("/"); // Redirect to the homepage after logout
   };
+ 
+  // const [recommendedRecipes] = useState(getRecommendedRecipes());
 
-  const [recommendedRecipes] = useState([
-    { name: "Smashed Potato", tags: ["Birthday"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "Most Liked Recipe" },
-    { name: "Smashed Potato", tags: ["Holidays"], allergens: ["Ingredients"], difficulty: "Medium", time: "> 15 minutes", rating: "Most Liked Recipe" },
-    { name: "Smashed Potato", tags: ["Anniversaries"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "" },
+  const [recommendedRecipes, setRecommendedRecipes] = useState([
+    {recipe_id: 9999, name: "Smashed Potato", tags: ["Birthday"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "Most Liked Recipe" },
+    {recipe_id: 9999, name: "Smashed Potato", tags: ["Holidays"], allergens: ["Ingredients"], difficulty: "Medium", time: "> 15 minutes", rating: "Most Liked Recipe" },
+    {recipe_id: 9999, name: "Smashed Potato", tags: ["Anniversaries"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "" },
+    {recipe_id: 9999, name: "Smashed Potato", tags: ["Anniversaries"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "" },
+    {recipe_id: 9999, name: "Smashed Potato", tags: ["Anniversaries"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "" },
+    {recipe_id: 9999, name: "Smashed Potato", tags: ["Anniversaries"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "" },
+    {recipe_id: 9999, name: "Smashed Potato", tags: ["Anniversaries"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "" },
   ]);
-  const [trendingRecipes] = useState([
+  const [trendingRecipes, setTrendingRecipes] = useState([
     { name: "Smashed Potato" },
     { name: "Smashed Potato" },
     { name: "Smashed Potato" },
   ]);
-
   const [results, setResults] = useState([]);
   const [searchInfo, setSearchInfo] = useState(
     "Please search a recipe or choose an easy-to-cook meal below..."
@@ -47,12 +51,26 @@ const HomePage = () => {
 
   const navigateRecipeDetails = () => {
     navigate('/RecipeDetail');
-
   };
+
+  const fetchRecipes = async () => {
+    try {
+      const recommend = await getRecommendedRecipes();
+      // const tending = await getTrendingRecipes();
+      
+      setRecommendedRecipes(recommend);
+      setTrendingRecipes(recommend);
+    } catch (error) {
+      console.log("Failed to load recipes. Please try again.");
+    }
+  }
+  // fetch recipes from the server
+  useEffect( () => {
+    // fetchRecipes();
+  }, []);
 
   return (
     <div className="homepage">
-
       <Header user={user} onLogout={handleLogout} /> {/* Pass user info and logout handler */}
       
       {/* Filters Section - Overlay on top of the background image */}
@@ -63,7 +81,6 @@ const HomePage = () => {
           setSearchInfo={setSearchInfo}
         />
       </div>
-
 
       {/* Full-Page Background Image */}
       <div className="full-page-background">
@@ -93,7 +110,7 @@ const HomePage = () => {
                 <div key={index} className="recipe-item">
                   <button className="clickable-area" onClick={() => navigateRecipeDetails(recipe)}>
                     <div className="recipe-card"></div>
-                    <div className="recipe-name">{recipe.name}</div>
+                    <div className="recipe-name">{recipe.recipe_name}</div>
                   </button>
                 </div>
               ))}
@@ -107,7 +124,7 @@ const HomePage = () => {
                 <div key={index} className="recipe-item">
                   <button className="clickable-area" onClick={() => navigateRecipeDetails(recipe)}>
                     <div className="recipe-card"></div>
-                    <div className="recipe-name">{recipe.name}</div>
+                    <div className="recipe-name">{recipe.recipe_name}</div>
                   </button>
                 </div>
               ))}

@@ -1,5 +1,8 @@
 import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
+import Header from "../components/Header";
+import Footer from "../components/Footer";
+import "../styles/IngredientList.css";
 
 const IngredientList = () => {
     const navigate = useNavigate();
@@ -46,6 +49,8 @@ const IngredientList = () => {
 
     return (
         <div className="ingredient-list">
+                  {/* Replacing header with custom Header component */}
+      <Header />
             <div className="ingredients-table">
                 {ingredients.map((ingredient) => ( 
 
@@ -73,6 +78,7 @@ const IngredientList = () => {
                 ))}
                 
             </div>
+            <Footer />
         </div>
     );
 };

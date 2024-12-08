@@ -2,8 +2,16 @@ const express = require("express")
 const cors = require("cors")
 const path = require("path")
 const mysql = require("mysql2")
+
+// const routing = require('./routing')
+// const middleware = require('./routing/middleware')
+
+
 const {Recipe} = require("./modules/Recipe")
-const {SharedRecipes} = require{'./modules/SharedRecipes'};
+const {User} = require("./modules/User")
+const {simpleSearch, advancedSearch} = require('./modules/Search')
+const {SharedRecipes} = require('./modules/SharedRecipes');
+const { error } = require("console")
 // require('dotenv').config()
 
 const app = express(); //server declaration
@@ -28,7 +36,12 @@ connection.connect(function(error) {
     if (error) throw error;
 })
 
-const whitelist = ["http://localhost:3000"] //will need to be updated when implementing microarchetecture
+const whitelist = [
+    "http://ec2-3-146-213-229.us-east-2.compute.amazonaws.com:3000",
+    "http://localhost:5000",
+    "http://localhost:3000",
+    'http://3.146.213.229:3000/', 
+    'http://3.146.213.229:5000/'] //will need to be updated when implementing microarchetecture
 
 const corsOptions = { //this is to let the other servers communicate with this one
   origin: function (origin, callback) {
@@ -46,16 +59,52 @@ app.use(cors(corsOptions));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+
+// this is the routing path
+// app.use(middleware);
+// app.use("/api", middleware, routing);
+
+app.get('/', async(req, res) => {
+    try {    
+        simpleSearch(null, (error, results) => {
+            console.log(results);
+            if (error) {
+                return res.status(500).json({ message: "Error fetching data from database."});
+            } else if(!results) {
+                return res.status(404).json({ message: "No result found!"});
+            } else {
+                return res.status(200).json(results);
+            }
+        });
+        
+    } catch (error) {
+        return res.status(500).json({ message: "unknow error in backend api handle."});
+    }
+})
+
+
 app.post('/signup', function (req, res) {
     try {
         console.log("recieved signup info:");
         res.set("Access-Control-Allow-Origin", "*");
+        const userData = req.body;
+        if (!userData) {
+            return res.status(400).json({ message: "Missing user data" });
+        }
         console.log(req.body);
+
+        userData.username = userData.email;
+        
+        try {
+            User.create(req.body);
+        } catch (error) {
+            return res.status(500).json({ message: "Error creating user to the database."});
+        }
         // registerUser(req.body);
         // res.end("thank you");
-        res.json({ message: "Sign up successful!" });
+        res.status(201).json({ message: "Sign up successful!" });
     } catch (error) {
-        res.json({ message: "Sign up Failed" });
+        return res.status(500).json({ message: "Unknow error" });
     }
     
 })
@@ -65,7 +114,7 @@ function registerUser(userInfo) {
     let password = userInfo.password;
     let firstName = userInfo.firstName;
     let lastName = userInfo.middleName + userInfo.lastName;
-    let query = "INSERT INTO registereduser (user_id, username, password, email, first_name, last_name) VALUES (10, '" +
+    let query = "INSERT INTO RegisteredUser (user_id, username, password, email, first_name, last_name) VALUES (10, '" +
                 username + "', '" + password + "', '" + username + "', '" + firstName + "', '" + lastName + "')";
     console.log(query);
     connection.query(query, function (error, results, fields) {
@@ -74,6 +123,104 @@ function registerUser(userInfo) {
     })
 }
 
+app.post('/login', async function (req, res) {
+    try {
+        console.log("recieved login info:");
+        res.set("Access-Control-Allow-Origin", "*");
+        const {email, password} = req.body;
+        console.log(req.body);
+        if (!email || !password) {
+            return res.status(400).json({ message: "Missing username or password!" });
+        }
+        // console.log(req.body);
+        
+        try {
+            const verify = await User.verifyPassword(email, password)
+            console.log(verify)
+            if(!verify) {
+                console.log("failed to login")
+                return res.status(500).json({ message: "incorrect username or password!" });
+            };
+            
+
+        } catch (error) {
+            return res.status(500).json({ message: "Error login process."});
+        }
+
+        res.status(201).json({ message: "Login successful!" });
+    } catch (error) {
+        return res.status(500).json({ message: "Unknow error" });
+    }
+})
+
+// incomplete, this is just the hard coding
+app.get('/profile', function (req,res) {
+    try {
+        console.log("fetching profile info:");
+        res.set("Access-Control-Allow-Origin", "*");
+        console.log("data from client: \n" );
+        console.log(req.body)
+        console.log(req.query)
+        
+        res.status(201).json({ name: "John Doe" });
+    } catch (error) {
+        return res.status(500).json({ message: "Unknow error" });
+    }
+})
+
+app.get("/recommendedRecipes", (req, res) => {
+    try {
+        console.log("getting recipe")
+        let extendData = null;
+        
+        // if(req.body) {
+        //     extendData = req.body
+        // }
+
+        // TODO:
+        // implement new algorithm display 8 recommend recipes
+        simpleSearch(extendData, (err, result) => {
+            if (err) {
+                console.error('failed:', err);
+                return;
+            }
+            if(result) return res.status(200).json(result);
+
+            return res.status(404).json({ message: "No result found." });
+        })
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({ message: "Error in finding recommendedRecipes." });
+    }
+})
+
+app.get("/tendingRecipes", (req, res) => {
+    try {
+        console.log("getting recipe")
+        let extendData = null;
+        
+        // if(req.body) {
+        //     extendData = req.body
+        // }
+
+        // TODO:
+        // implement new algorithm display 8 tending recipes
+        simpleSearch(extendData, (err, result) => {
+            if (err) {
+                console.error('failed:', err);
+                return;
+            }
+            if(result) return res.status(200).json(result);
+
+            return res.status(404).json({ message: "No result found." });
+        })
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({ message: "Error in finding recommendedRecipes." });
+    }
+})
 
 app.post('/search', (req, res) => {
     // let searchTerm = req.body.searchTerm
