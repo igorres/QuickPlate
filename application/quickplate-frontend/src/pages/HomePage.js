@@ -5,6 +5,7 @@ import Footer from "../components/Footer";
 import Filters from "../components/Filters";  // Import the Filters component
 import "../styles/HomePage.css";
 import HomeFace from "../Images/HomeFace.png";
+import { getRecommendedRecipes, getTrendingRecipes } from "../services/api";
 
 const HomePage = () => {
   const navigate = useNavigate();
@@ -26,13 +27,19 @@ const HomePage = () => {
     setUser(null); // Reset user state
     navigate("/"); // Redirect to the homepage after logout
   };
+ 
+  // const [recommendedRecipes] = useState(getRecommendedRecipes());
 
-  const [recommendedRecipes] = useState([
-    { name: "Smashed Potato", tags: ["Birthday"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "Most Liked Recipe" },
-    { name: "Smashed Potato", tags: ["Holidays"], allergens: ["Ingredients"], difficulty: "Medium", time: "> 15 minutes", rating: "Most Liked Recipe" },
-    { name: "Smashed Potato", tags: ["Anniversaries"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "" },
+  const [recommendedRecipes, setRecommendedRecipes] = useState([
+    {recipe_id: 9999, name: "Smashed Potato", tags: ["Birthday"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "Most Liked Recipe" },
+    {recipe_id: 9999, name: "Smashed Potato", tags: ["Holidays"], allergens: ["Ingredients"], difficulty: "Medium", time: "> 15 minutes", rating: "Most Liked Recipe" },
+    {recipe_id: 9999, name: "Smashed Potato", tags: ["Anniversaries"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "" },
+    {recipe_id: 9999, name: "Smashed Potato", tags: ["Anniversaries"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "" },
+    {recipe_id: 9999, name: "Smashed Potato", tags: ["Anniversaries"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "" },
+    {recipe_id: 9999, name: "Smashed Potato", tags: ["Anniversaries"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "" },
+    {recipe_id: 9999, name: "Smashed Potato", tags: ["Anniversaries"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "" },
   ]);
-  const [trendingRecipes] = useState([
+  const [trendingRecipes, setTrendingRecipes] = useState([
     { name: "Smashed Potato" },
     { name: "Smashed Potato" },
     { name: "Smashed Potato" },
@@ -45,6 +52,22 @@ const HomePage = () => {
   const navigateRecipeDetails = () => {
     navigate('/RecipeDetail');
   };
+
+  const fetchRecipes = async () => {
+    try {
+      const recommend = await getRecommendedRecipes();
+      // const tending = await getTrendingRecipes();
+      
+      setRecommendedRecipes(recommend);
+      setTrendingRecipes(recommend);
+    } catch (error) {
+      console.log("Failed to load recipes. Please try again.");
+    }
+  }
+  // fetch recipes from the server
+  useEffect( () => {
+    // fetchRecipes();
+  }, []);
 
   return (
     <div className="homepage">
@@ -87,7 +110,7 @@ const HomePage = () => {
                 <div key={index} className="recipe-item">
                   <button className="clickable-area" onClick={() => navigateRecipeDetails(recipe)}>
                     <div className="recipe-card"></div>
-                    <div className="recipe-name">{recipe.name}</div>
+                    <div className="recipe-name">{recipe.recipe_name}</div>
                   </button>
                 </div>
               ))}
@@ -101,7 +124,7 @@ const HomePage = () => {
                 <div key={index} className="recipe-item">
                   <button className="clickable-area" onClick={() => navigateRecipeDetails(recipe)}>
                     <div className="recipe-card"></div>
-                    <div className="recipe-name">{recipe.name}</div>
+                    <div className="recipe-name">{recipe.recipe_name}</div>
                   </button>
                 </div>
               ))}

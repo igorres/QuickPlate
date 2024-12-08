@@ -74,13 +74,13 @@ async function runTests() {
   
     const results = [];
 
-    // results.push(await testSimpleSearch());
+    results.push(await testSimpleSearch());
     // results.push(await testAdvancedSearch());
     // results.push(await testGetIngredientID());
-    results.push(await testGetTotalCalories());
+    // results.push(await testGetTotalCalories());
     
   
-    console.log('Tests completed. Results:', results);
+    console.log('Tests completed. Results:', results[0]);
     
     db.connection.end(() => {
         console.log('Database connection closed.');

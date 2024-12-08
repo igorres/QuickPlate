@@ -9,7 +9,9 @@ const mysql = require("mysql2")
 
 const {Recipe} = require("./modules/Recipe")
 const {User} = require("./modules/User")
+const {simpleSearch, advancedSearch} = require('./modules/Search')
 const {SharedRecipes} = require('./modules/SharedRecipes');
+const { error } = require("console")
 // require('dotenv').config()
 
 const app = express(); //server declaration
@@ -62,7 +64,23 @@ app.use(express.urlencoded({ extended: true }));
 // app.use(middleware);
 // app.use("/api", middleware, routing);
 
-
+app.get('/', async(req, res) => {
+    try {    
+        simpleSearch(null, (error, results) => {
+            console.log(results);
+            if (error) {
+                return res.status(500).json({ message: "Error fetching data from database."});
+            } else if(!results) {
+                return res.status(404).json({ message: "No result found!"});
+            } else {
+                return res.status(200).json(results);
+            }
+        });
+        
+    } catch (error) {
+        return res.status(500).json({ message: "unknow error in backend api handle."});
+    }
+})
 
 
 app.post('/signup', function (req, res) {
@@ -147,6 +165,60 @@ app.get('/profile', function (req,res) {
         res.status(201).json({ name: "John Doe" });
     } catch (error) {
         return res.status(500).json({ message: "Unknow error" });
+    }
+})
+
+app.get("/recommendedRecipes", (req, res) => {
+    try {
+        console.log("getting recipe")
+        let extendData = null;
+        
+        // if(req.body) {
+        //     extendData = req.body
+        // }
+
+        // TODO:
+        // implement new algorithm display 8 recommend recipes
+        simpleSearch(extendData, (err, result) => {
+            if (err) {
+                console.error('failed:', err);
+                return;
+            }
+            if(result) return res.status(200).json(result);
+
+            return res.status(404).json({ message: "No result found." });
+        })
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({ message: "Error in finding recommendedRecipes." });
+    }
+})
+
+app.get("/tendingRecipes", (req, res) => {
+    try {
+        console.log("getting recipe")
+        let extendData = null;
+        
+        // if(req.body) {
+        //     extendData = req.body
+        // }
+
+        // TODO:
+        // implement new algorithm display 8 tending recipes
+        simpleSearch(extendData, (err, result) => {
+            if (err) {
+                console.error('failed:', err);
+                return;
+            }
+            if(result) return res.status(200).json(result);
+
+            return res.status(404).json({ message: "No result found." });
+        })
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({ message: "Error in finding recommendedRecipes." });
     }
 })
 

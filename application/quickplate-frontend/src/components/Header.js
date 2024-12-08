@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import "../styles/Header.css";
 import Logo from "../Images/Logo.jpg";
+import {searchOn} from "../services/api"
 
 const Header = ({ user, onLogout, onSearch }) => {
   const [query, setQuery] = useState("");
@@ -13,10 +14,13 @@ const Header = ({ user, onLogout, onSearch }) => {
     user = JSON.parse(loggedInUser);
   };
 
-  const handleSearch = (event) => {
+  const handleSearch = async (event) => {
     event.preventDefault();
     if (onSearch) {
-      onSearch(query);
+      // onSearch(query); // not sure what is this doing.
+      const options = sessionStorage.getItem("fliterOptions");
+
+      await searchOn({query: query, filterOptions: options});
     }
     navigate("/ListOfRecipes");
   };
