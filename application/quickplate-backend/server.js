@@ -222,7 +222,7 @@ app.get("/tendingRecipes", (req, res) => {
     }
 })
 
-app.post('/search', (req, res) => {
+app.get('/search', (req, res) => {
     // let searchTerm = req.body.searchTerm
     // Recipe.search(req.body)
     // if (searchTerm === "") {
@@ -235,17 +235,21 @@ app.post('/search', (req, res) => {
     //     console.log("searched");
     // })
     try {
-        Recipe.search(req.body,
-            (err, result) => {
-                if (err) {
-                    console.error('failed:', err);
-                    return;
-                }
-                if(result) res.status(200).json({ message: result });
+        const data = req.query;
+        console.log(data);
+        // simpleSearch(req.body,
+        //     (err, result) => {
+        //         if (err) {
+        //             console.error('failed:', err);
+        //             return;
+        //         }
+        //         if(result) res.status(200).json({ message: result });
 
-                res.status(404).json({ message: "No result found." });
-            }
-        )
+        //         res.status(404).json({ message: "No result found." });
+        //     }
+        // )
+        res.status(200).json({ message: "result found." });
+
     } catch (error) {
         res.json({ message: error });
         res.json({ message: "Error!" });

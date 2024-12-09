@@ -89,19 +89,20 @@ export const fetchUserProfile = async (token) => {
 
 export const searchOn = async (queryOptions) => {
   try {
-    const response = await fetch(`${apiURL}/search/${queryOptions}`, {
-      method: "GET",
-      headers: {
-        "Content-Type": "application/json",
-      },
-    });
+    console.log(queryOptions);
+    // const response = await fetch(`${apiURL}/search/${queryOptions}`, {
+    //   method: "GET",
+    //   headers: {
+    //     "Content-Type": "application/json",
+    //   },
+    // });
 
-    if (!response.ok) {
-      const errorData = await response.json();
-      throw new Error(errorData.message || "search failed");
-    }
+    // if (!response.ok) {
+    //   const errorData = await response.json();
+    //   throw new Error(errorData.message || "search failed");
+    // }
 
-    return await response.json();
+    // return await response.json();
   } catch (error) {
     throw new Error(error.message || "Error! Search went into unknow error.");
   }

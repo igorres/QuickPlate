@@ -1,9 +1,11 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Header from "../components/Header"; // Importing Header
 import Footer from "../components/Footer"; // Importing Footer
 import Filters from "../components/Filters"; // Importing Filters component
 import '../styles/ListOfRecipes.css';
+import { searchOn } from "../services/api";
+
 
 
 const RecipeItem = ({ onViewClick }) => {
@@ -23,6 +25,22 @@ const RecipeItem = ({ onViewClick }) => {
 
 const RecipeList = () => {
     const navigate = useNavigate();
+    const [recipes, setRecipes] = useState([]);
+    const [filters, setFilters] = useState({});
+
+    const fetchData = async () => {
+        // setLoading(true);
+        try {
+            const response = await searchOn(filters); // Assuming you pass filters here to search
+            setRecipes(response);
+        } catch (error) {
+            console.error("Error fetching recipes:", error);
+        }
+        // setLoading(false);
+    };
+    useEffect(() => {
+        fetchData(); // Fetch data on initial load or when filters change
+    }, [filters]);
 
     const handleViewClick = () => {
         navigate('/RecipeDetail');
@@ -38,7 +56,7 @@ const RecipeList = () => {
                 <Header />
 
             <div className="content">
-                <Filters /> {/* Using the existing Filters component */}
+                <Filters filters={filters} setFilters={setFilters}/> {/* Using the existing Filters component */}
 
                 <main className="recipe-results">
                     <h1>Recipe List Page</h1>

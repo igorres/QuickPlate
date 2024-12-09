@@ -3,9 +3,11 @@ import { Link, useNavigate } from "react-router-dom";
 import "../styles/Header.css";
 import Logo from "../Images/Logo.jpg";
 import {searchOn} from "../services/api"
+import Filters from "../components/Filters";
 
 const Header = ({ user, onLogout, onSearch }) => {
   const [query, setQuery] = useState("");
+  // const [filters, setFilters] = useState({});
   const [dropdownVisible, setDropdownVisible] = useState(false);
   const navigate = useNavigate();
 
@@ -16,13 +18,17 @@ const Header = ({ user, onLogout, onSearch }) => {
 
   const handleSearch = async (event) => {
     event.preventDefault();
-    if (onSearch) {
-      // onSearch(query); // not sure what is this doing.
-      const options = sessionStorage.getItem("fliterOptions");
-
-      await searchOn({query: query, filterOptions: options});
-    }
-    navigate("/ListOfRecipes");
+    // if (onSearch) {
+    //   onSearch(query); // not sure what is this doing.
+    //   // const options = sessionStorage.getItem("fliterOptions");
+    //   const searchParams = { query, ...filters };
+    //   const results = await searchOn(searchParams);
+     
+    //   console.log("Search Results:", results);
+    //   // const res = await searchOn({query: query, filterOptions: Filters.set});
+    //   // console.log(res)
+    // // }
+    navigate("/ListOfRecipes"/*, {listOfRecipes : {results}}*/);
   };
 
   const handleLogoClick = () => {

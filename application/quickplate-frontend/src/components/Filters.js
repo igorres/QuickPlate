@@ -1,12 +1,27 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "../styles/Filters.css";
 
-const Filters = ({ recommendedRecipes, setResults, setSearchInfo }) => {
+const Filters = ({ recommendedRecipes, setResults, setSearchInfo,  /*filters, setFilters*/  }) => {
   const [tagsFilter, setTagsFilter] = useState([]);
   const [allergensFilter, setAllergensFilter] = useState([]);
   const [difficultyLevel, setDifficultyLevel] = useState("");
   const [timeFilter, setTimeFilter] = useState("");
   const [ratingsFilter, setRatingsFilter] = useState("");
+
+
+  // useEffect(() => {
+  //   // Update parent component filter state when any filter changes
+  //   setFilters({
+  //     tags: tagsFilter,
+  //     allergens: allergensFilter,
+  //     difficultyLevel,
+  //     timeFilter,
+  //     ratingsFilter,
+  //   });
+  // }, [tagsFilter, allergensFilter, difficultyLevel, timeFilter, ratingsFilter, setFilters]);
+
+
+
 
   const handleFilterChange = (event, filterSetter) => {
     const value = event.target.value;
