@@ -88,21 +88,42 @@ export const fetchUserProfile = async (token) => {
 };
 
 export const searchOn = async (queryOptions) => {
+  console.log("enter ferch function Data:");
+  // console.log(queryOptions);
+  console.log(queryOptions.query)
+  console.log(queryOptions.filters)
   try {
-    console.log(queryOptions);
-    // const response = await fetch(`${apiURL}/search/${queryOptions}`, {
-    //   method: "GET",
-    //   headers: {
-    //     "Content-Type": "application/json",
-    //   },
-    // });
+    let parameters = new URLSearchParams();
+    if (queryOptions.query) {
+      parameters.append("query", queryOptions.query)
+    }
+    if(queryOptions.filters) {
+      Object.entries(queryOptions.filters).forEach(([key, value]) => {
+        // console.log(key)
+        if (value.length > 0) {
+          if (Array.isArray(value)) {
+            parameters.append(key, value.join(",")); 
+          } else {
+            parameters.append(key, value); 
+          }
+        }
+      })
+    }
+    console.log(`This param: ${parameters}`)
+    // return "successful";
+    const response = await fetch(`${apiURL}/search?${parameters.toString()}`, {
+      method: "GET",
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
 
-    // if (!response.ok) {
-    //   const errorData = await response.json();
-    //   throw new Error(errorData.message || "search failed");
-    // }
+    if (!response.ok) {
+      const errorData = await response.json();
+      throw new Error(errorData.message || "search failed");
+    }
 
-    // return await response.json();
+    return await response.json();
   } catch (error) {
     throw new Error(error.message || "Error! Search went into unknow error.");
   }

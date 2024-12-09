@@ -236,19 +236,25 @@ app.get('/search', (req, res) => {
     // })
     try {
         const data = req.query;
+        console.log("Enter search method")
         console.log(data);
-        // simpleSearch(req.body,
-        //     (err, result) => {
-        //         if (err) {
-        //             console.error('failed:', err);
-        //             return;
-        //         }
-        //         if(result) res.status(200).json({ message: result });
 
-        //         res.status(404).json({ message: "No result found." });
-        //     }
-        // )
-        res.status(200).json({ message: "result found." });
+        // TODO:
+        // change below function with actual code. 
+        // this is just for the test
+        /////////////////////////////////////////////////////
+        simpleSearch(null, (err, result) => {
+            console.log(result)
+            if (err) {
+                console.error('failed:', err);
+                return;
+            }
+            if(result) return res.status(200).json(result);
+
+            return res.status(404).json({ message: "No result found." });
+        })
+        ///////////////////////////////////////////////////////
+        // res.status(200).json({ message: "result found." });
 
     } catch (error) {
         res.json({ message: error });
