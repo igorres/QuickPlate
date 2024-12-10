@@ -262,6 +262,22 @@ app.get('/search', (req, res) => {
     }
 })
 
+app.get('/image', (req, res) => {
+    
+    try {
+        console.log("Enter find image method")
+        const recipeImageName = req.query.recipe_id;
+        console.log(recipeImageName);
+        // const fileName = `${recipeImageName}.jpg`; //uncomment this one
+        const fileName = 'recipe_id.jpg'; // comment this one
+        const filePath = path.join(__dirname, '../image-library/recipe-image', fileName);
+        return res.sendFile(filePath);
+    } catch (error) {
+        return res.status(500).json({ message: "Error fetch image", error });
+
+    }
+})
+
 function sortRecipes(recipeOne, recipeTwo) {
     if (recipeOne.rating < recipeTwo.rating) {
         return -1
