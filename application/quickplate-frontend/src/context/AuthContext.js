@@ -5,7 +5,7 @@ export const AuthContext = createContext();
 
 export const AuthProvider = ({ children }) => {
     const [user, setUser] = useState(null);
-    const [token, setToken] = useState(localStorage.getItem("authToken")); //might need to change this to sessionStorage, more protection
+    const [token, setToken] = useState(sessionStorage.getItem("authToken")); //might need to change this to sessionStorage, more protection
     //and with sessionStorage, the token lasts only while the tab or browser is active.
 
     useEffect(() => {
@@ -25,13 +25,13 @@ export const AuthProvider = ({ children }) => {
     }, [token]);
 
     const login = (token, userData) => {
-        localStorage.setItem("authToken", token);
+        sessionStorage.setItem("authToken", token);
         setToken(token);
         setUser(userData);
     };
 
     const logout = () => {
-        localStorage.removeItem("authToken");
+        sessionStorage.removeItem("authToken");
         setToken(null);
         setUser(null);
     };

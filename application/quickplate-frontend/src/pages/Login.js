@@ -15,31 +15,22 @@ const Login = () => {
 
     const loginData = { email, password };
     try {
-      const { token } = await login(loginData);
-      const userProfile = await fetchUserProfile(token);
+      const response = await login(loginData);
+      const { token } = response;
+      if(token) {
+        const userProfile = await fetchUserProfile();
 
-      //if (rememberMe) {
-      //  localStorage.setItem("token", token);
-      //  localStorage.setItem("user", JSON.stringify(userProfile));
-      //} else{
         sessionStorage.setItem("token", token);
         sessionStorage.setItem("user", JSON.stringify(userProfile));
-      //}
-
-// const userProfile = { name: "John Doe" };
-
-// if (rememberMe) {
-//   localStorage.setItem("user", JSON.stringify(userProfile));
-// } else {
-//   sessionStorage.setItem("user", JSON.stringify(userProfile));
-// }
-
-window.alert(`Welcome ${userProfile.name}`);
-navigate("/"); // Redirect to HomePage.js
-} catch (error) {
-console.error("Login failed:", error.message);
-window.alert("Login failed. Please check your credentials and try again.");
-}
+        window.alert(`Welcome ${userProfile.name}`);
+        navigate("/"); // Redirect to HomePage.js
+      } else{
+        console.error("Token missing");
+      }
+    } catch (error) {
+      console.error("Login failed:", error.message);
+      window.alert("Login failed. Please check your credentials and try again.");
+    }
 };
 
 
