@@ -8,7 +8,8 @@ import { searchOn, fetchImage } from "../services/api";
 import { useSharedState } from '../context/SharedStateContext';
 // import s from '../../../image-library/recipe-image/';
 
-
+// const var
+const MAX_LOAD_RECIPE = 10;
 
 const RecipeItem = ({recipe, onViewClick }) => {//${recipe_id.jpg}
     // const imagePath = `../../../image-library/recipe-image/recipe_id.jpg`;
@@ -79,12 +80,10 @@ const RecipeList = () => {
             // Uncommit below codes
             const data = {query: searchValue, filters: filterOption}
             const result = await searchOn(data);
-            if (result.length < 10) {
-                setStartIndex(result.length);
+            if (result.length < MAX_LOAD_RECIPE) {
                 setDisplayLoadMore(false);
-            } else {
-                setStartIndex(result.length);
             }
+            setStartIndex(result.length);
             setResultList(result);
             console.log('this is start index: '+ startIndex);
         } catch (error) {
@@ -94,18 +93,17 @@ const RecipeList = () => {
     const fetchMoreData = async () => {
         try {
             const data = {query: searchValue, filters: filterOption, offset: startIndex};
-            // const newRecipes = await searchOn(data); // Fetch more data
-            const newRecipes = [
-                {recipe_id: 1, recipe_name: "Smashed Potato", tags: ["Birthday"], allergens: [], difficulty_rating: "Easy", cookTime: "< 15 minutes", likes: 10 },
-                {recipe_id: 2, recipe_name: "Smashed Potato", tags: ["Holidays"], allergens: ["Ingredients"], difficulty: "Medium", time: "> 15 minutes", rating: "Most Liked Recipe" },
-                {recipe_id: 3, recipe_name: "Smashed Potato", tags: ["Anniversaries"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "" },
-              ]
-            if (newRecipes.length < 10) {
-                setStartIndex(startIndex + newRecipes.length);
-                // setDisplayLoadMore(false);
-            } else {
-                setStartIndex(startIndex + 10);
+            const newRecipes = await searchOn(data); // Fetch more data
+            // const newRecipes = [
+            //     // 
+            //     {recipe_id: 1, recipe_name: "Smashed Potato", tags: ["Birthday"], allergens: [], difficulty_rating: "Easy", cookTime: "< 15 minutes", likes: 10 },
+            //     {recipe_id: 2, recipe_name: "Smashed Potato", tags: ["Holidays"], allergens: ["Ingredients"], difficulty: "Medium", time: "> 15 minutes", rating: "Most Liked Recipe" },
+            //     {recipe_id: 3, recipe_name: "Smashed Potato", tags: ["Anniversaries"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "" },
+            //   ]
+            if (newRecipes.length < MAX_LOAD_RECIPE) {
+                setDisplayLoadMore(false);
             }
+            setStartIndex(startIndex + newRecipes.length);
             setResultList(prevRecipes => [...prevRecipes, ...newRecipes]); // Append to the existing list
             console.log('this is second or more start index: '+ startIndex);
         } catch (error) {

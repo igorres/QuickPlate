@@ -15,8 +15,8 @@ const { error } = require("console")
 // require('dotenv').config()
 
 const app = express(); //server declaration
-// const serverPort = 5000; //this server should strictly be backend!
-const serverPort = 5001; //this server should strictly be backend! (FOR SAMMY)
+const serverPort = 5000; //this server should strictly be backend!
+// const serverPort = 5001; //this server should strictly be backend! (FOR SAMMY)
 
 const connection = mysql.createConnection({
     /*
@@ -39,7 +39,7 @@ connection.connect(function(error) {
 
 const whitelist = [
     "http://ec2-3-146-213-229.us-east-2.compute.amazonaws.com:3000",
-    // "http://localhost:5000",
+    "http://localhost:5000",
     "http://localhost:5001",
     "http://localhost:3000",
     'http://3.146.213.229:3000/', 
@@ -303,8 +303,8 @@ app.get('/image', (req, res) => {
         console.log("Enter find image method")
         const recipeImageName = req.query.recipe_id;
         console.log(recipeImageName);
-        // const fileName = `${recipeImageName}.jpg`; //uncomment this one
-        const fileName = 'recipe_id.jpg'; // comment this one
+        const fileName = `${recipeImageName}.jpg`; //uncomment this one
+        // const fileName = 'recipe_id.jpg'; // comment this one
         const filePath = path.join(__dirname, '../image-library/recipe-image', fileName);
         return res.sendFile(filePath);
     } catch (error) {
