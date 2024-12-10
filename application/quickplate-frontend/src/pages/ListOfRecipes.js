@@ -1,9 +1,12 @@
-import React from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Header from "../components/Header"; // Importing Header
 import Footer from "../components/Footer"; // Importing Footer
 import Filters from "../components/Filters"; // Importing Filters component
 import '../styles/ListOfRecipes.css';
+import { searchOn } from "../services/api";
+import { useSharedState } from '../context/SharedStateContext';
+
 
 
 const RecipeItem = ({ onViewClick }) => {
@@ -23,6 +26,12 @@ const RecipeItem = ({ onViewClick }) => {
 
 const RecipeList = () => {
     const navigate = useNavigate();
+    const [resultList, setResultList] = useState([]);
+    const {searchValue, filterOption} = useSharedState();
+    // console.log(searchValue)
+    // console.log(filterConditions)
+    // const [recipes, setRecipes] = useState([]);
+    // const [filters, setFilters] = useState({});
 
     const handleViewClick = () => {
         navigate('/RecipeDetail');
@@ -31,14 +40,30 @@ const RecipeList = () => {
     const navigateLoR = () => {
         navigate('/ListOfRecipes');
     };
+    const fetchData = useCallback(async () => {
+        try {
+            const data = {query: searchValue, filters: filterOption}
+            const result = await searchOn(data);
+            setResultList(result);
+            console.log('check resultList:' + resultList)
+        } catch (error) {
+            console.log("Error in creating query parameters:" + error)
+        }
+        console.log("pass fetch")
+    })
+
+    useEffect(() => {
+        fetchData();
+    }, []);
 
     return (
         <div className="recipe-list-page">
 
-                <Header />
+                <Header onSearch={fetchData}/>
 
             <div className="content">
-                <Filters /> {/* Using the existing Filters component */}
+                {/*filters={filters} setFilters={setFilters}*/}
+                <Filters  onSearch={fetchData}/> {/* Using the existing Filters component */}
 
                 <main className="recipe-results">
                     <h1>Recipe List Page</h1>

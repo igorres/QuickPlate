@@ -3,9 +3,12 @@ import { Link, useNavigate } from "react-router-dom";
 import "../styles/Header.css";
 import Logo from "../Images/Logo.jpg";
 import {searchOn} from "../services/api"
+import Filters from "../components/Filters";
+import { useSharedState } from '../context/SharedStateContext';
 
-const Header = ({ user, onLogout, onSearch }) => {
+const Header = ({ user, onLogout, onSearch}) => {
   const [query, setQuery] = useState("");
+  const {searchValue, setsearchValue} = useSharedState();
   const [dropdownVisible, setDropdownVisible] = useState(false);
   const navigate = useNavigate();
 
@@ -16,16 +19,22 @@ const Header = ({ user, onLogout, onSearch }) => {
 
   const handleSearch = async (event) => {
     event.preventDefault();
-    if (onSearch) {
-      // onSearch(query); // not sure what is this doing.
-      const options = sessionStorage.getItem("fliterOptions");
+    console.log("this is query: " + query)
 
-      await searchOn({query: query, filterOptions: options});
+    // if (onSearch) {
+      // onSearch("inside the onSearch"+ query); // not sure what is this doing.
+    setQuery(searchValue)
+    // console.log(query)
+    if(onSearch) {
+      onSearch(); // this is a callback function for parent class
     }
-    navigate("/ListOfRecipes");
+    // }
+    navigate("/ListOfRecipes"/*, {listOfRecipes : {results}}*/);
+    // console.log("again");
   };
 
   const handleLogoClick = () => {
+    setsearchValue('');
     navigate("/");
   };
 
@@ -46,12 +55,16 @@ const Header = ({ user, onLogout, onSearch }) => {
       </div>
 
       <div className="search-bar">
-        <form onSubmit={handleSearch} style={{ display: "flex", width: "100%" }}>
+        <form 
+          onSubmit={
+            handleSearch
+          } 
+          style={{ display: "flex", width: "100%" }}>
           <input
             type="text"
             placeholder="Search your next meal here..."
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
+            value={searchValue}
+            onChange={(e) => {setsearchValue(e.target.value)}}
             className="search-input"
           />
           <button type="submit" className="search-button">
