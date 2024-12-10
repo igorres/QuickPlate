@@ -169,7 +169,7 @@ const HomePage = () => {
       </section>
       <Footer />
     </div>
-  );
+    );
 };
 
 export default HomePage;

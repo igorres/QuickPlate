@@ -1,6 +1,10 @@
-// src/services/api.js
 
-const apiURL = process.env.REACT_APP_API_URL || "http://localhost:5000"||"http://ec2-3-146-213-229.us-east-2.compute.amazonaws.com:5000";
+// // src/services/api.js
+//src/services/api.js
+
+
+//const apiUrl = process.env.REACT_APP_API_URL || "http://localhost:5000";
+const apiURL = process.env.REACT_APP_API_URL || "http://localhost:5001"||"http://ec2-3-146-213-229.us-east-2.compute.amazonaws.com:5000" || "http://localhost:5000" || "http://ec2-3-146-213-229.us-east-2.compute.amazonaws.com:5001";
 
 export const signUp = async (userData) => {
   try {
@@ -11,6 +15,7 @@ export const signUp = async (userData) => {
       },
       body: JSON.stringify(userData),
     });
+
 
     if (!response.ok) {
       const errorData = await response.json();
@@ -44,6 +49,33 @@ export const login = async (userData) => {
   }
 };
 
+
+// STILL WORKING ON THIS FOR UPLOAD
+export const uploadRecipe = async (recipeData) => {
+  try{
+
+    // `${apiURL}/UploadRecipe`
+
+    const response = await fetch(`${apiURL}/UploadRecipe`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify(recipeData),
+    });
+
+    if(!response.ok){
+      const errorData = await response.json();
+      throw new Error(errorData.message || "Recipe upload failed");
+    }
+
+    return await response.json();
+  }catch (error){
+    console.error("Error in uploadRecipe:", error);
+    throw error;  // Re-throw the error to handle it elsewhere
+  }
+};
+
 // // Mock function to simulate sending password reset email
 // export const sendPasswordResetEmail = async (email) => {
 //   try {
@@ -66,7 +98,7 @@ export const login = async (userData) => {
 //   }
 // };
 
-export const fetchUserProfile = async (token) => {
+export const fetchUserProfile = async (token, res) => {
     try {
         const response = await fetch(`${apiURL}/profile`, {
             method: "GET",
@@ -86,6 +118,14 @@ export const fetchUserProfile = async (token) => {
         throw new Error(error.message || "Unkown issue when fetching user profile");
     }
 };
+
+// export const fetchUserInfo = async (token) => {
+//   try{
+//     const response = await fetch();
+//   } catch{
+
+//   }
+// };
 
 export const searchOn = async (queryOptions) => {
   // console.log("enter ferch function Data:");

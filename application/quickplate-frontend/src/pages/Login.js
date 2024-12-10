@@ -34,12 +34,12 @@ const Login = () => {
 //   sessionStorage.setItem("user", JSON.stringify(userProfile));
 // }
 
-window.alert(`Welcome ${userProfile.name}`);
-navigate("/"); // Redirect to HomePage.js
-} catch (error) {
-console.error("Login failed:", error.message);
-window.alert("Login failed. Please check your credentials and try again.");
-}
+  window.alert(`Welcome ${userProfile.name}`);
+  navigate("/"); // Redirect to HomePage.js
+  } catch (error) {
+  console.error("Login failed:", error.message);
+  window.alert("Login failed. Please check your credentials and try again.");
+  }
 };
 
 
