@@ -138,8 +138,16 @@ html {
 }
 
 .ingredients,
-.directions {
+.directions, .shopping-list {
   width: 45%;
+}
+
+.shopping-list{
+  margin-left: 15px;
+}
+
+.directions {
+  margin-left: 15px;
 }
 
 table {

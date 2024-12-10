@@ -28,7 +28,7 @@ const SignUp = () => {
       return;
     }
 
-    const userData = { firstName, lastName, email, password };
+    const userData = { email, password, firstName, lastName };
     console.log("User Data:", userData);
 
     try {
