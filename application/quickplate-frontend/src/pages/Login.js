@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Header from "../components/Header";
-import { login, fetchUserProfile } from "../services/api";
+import { login } from "../services/api";
 import "../styles/Login.css";
 
 const Login = () => {
@@ -16,13 +16,16 @@ const Login = () => {
     const loginData = { email, password };
     try {
       const response = await login(loginData);
-      const { token } = response;
+      const { token, userInfo } = response;
       if(token) {
-        const userProfile = await fetchUserProfile();
-
         sessionStorage.setItem("token", token);
-        sessionStorage.setItem("user", JSON.stringify(userProfile));
-        window.alert(`Welcome ${userProfile.name}`);
+        if(userInfo){
+          const { firstName, lastName } = userInfo;
+          window.alert(`Welcome ${firstName} ${lastName}`);
+          sessionStorage.setItem("user", JSON.stringify({ firstName, lastName}));
+        } else{
+          console.warn("User info missing from response");
+        }
         navigate("/"); // Redirect to HomePage.js
       } else{
         console.error("Token missing");
