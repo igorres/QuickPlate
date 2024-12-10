@@ -93,10 +93,10 @@ export const fetchUserProfile = async (token) => {
 };
 
 export const searchOn = async (queryOptions) => {
-  console.log("enter ferch function Data:");
+  // console.log("enter ferch function Data:");
   // console.log(queryOptions);
-  console.log(queryOptions.query)
-  console.log(queryOptions.filters)
+  // console.log(queryOptions.query)
+  // console.log(queryOptions.filters)
   try {
     let parameters = new URLSearchParams();
     if (queryOptions.query) {
@@ -114,7 +114,12 @@ export const searchOn = async (queryOptions) => {
         }
       })
     }
-    console.log(`This param: ${parameters}`)
+    if (queryOptions.offset) {
+      parameters.append("offset", queryOptions.offset)
+    } else {
+      parameters.append("offset", 0)
+    }
+    // console.log(`This param: ${parameters}`)
     // return "successful";
     const response = await fetch(`${apiURL}/search?${parameters.toString()}`, {
       method: "GET",
@@ -183,3 +188,29 @@ export const getRecommendedRecipes = async () => {
 //     throw new Error(error.message || "Unkown issue when fetching recommended recipes");
 //   }
 // };
+
+export const fetchImage = async (recipeID) => {
+  // const recipeID = 999999
+  try {
+    let parameters = new URLSearchParams();
+    parameters.append("recipe_id", recipeID)
+    // console.log(recipeID)
+    const response = await fetch(`${apiURL}/image?${parameters}`, {
+        method: 'GET',
+        headers: {
+          "Content-Type": "application/json",
+      },
+    });
+
+    if (!response.ok) {
+        throw new Error(`Failed to fetch image: ${response.statusText}`);
+    }
+
+    const imageBlob = await response.blob();
+    const imageObjectURL = URL.createObjectURL(imageBlob);
+    return imageObjectURL;
+  } catch (error) {
+      console.error("Error fetching image:", error);
+      return null; 
+  }
+};

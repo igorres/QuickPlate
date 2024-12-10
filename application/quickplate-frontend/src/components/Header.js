@@ -6,7 +6,7 @@ import {searchOn} from "../services/api"
 import Filters from "../components/Filters";
 import { useSharedState } from '../context/SharedStateContext';
 
-const Header = ({ user, onLogout, onSearch}) => {
+const Header = ({ user, onLogout, onSearch, resetRecipeResultPage}) => {
   const [query, setQuery] = useState("");
   const {searchValue, setsearchValue} = useSharedState();
   const [dropdownVisible, setDropdownVisible] = useState(false);
@@ -27,6 +27,9 @@ const Header = ({ user, onLogout, onSearch}) => {
     // console.log(query)
     if(onSearch) {
       onSearch(); // this is a callback function for parent class
+      if (resetRecipeResultPage) {
+        resetRecipeResultPage();
+      }
     }
     // }
     navigate("/ListOfRecipes"/*, {listOfRecipes : {results}}*/);

@@ -5,8 +5,39 @@ import Footer from "../components/Footer";
 import Filters from "../components/Filters";  // Import the Filters component
 import "../styles/HomePage.css";
 import HomeFace from "../Images/HomeFace.png";
-import { getRecommendedRecipes, getTrendingRecipes } from "../services/api";
+import { getRecommendedRecipes, getTrendingRecipes, fetchImage } from "../services/api";
 import { useSharedState } from '../context/SharedStateContext';
+
+
+
+const RecipeCard = ({ recipe }) => {
+  const [imageSrc, setImageSrc] = useState(null);
+
+  useEffect(() => {
+    const fetchRecipeImage = async () => {
+      try {
+        const fetchedImage = await fetchImage(recipe.recipe_id);
+        setImageSrc(fetchedImage);
+      } catch (error) {
+        console.error('Error fetching recipe image:', error);
+      }
+    };
+
+    fetchRecipeImage();
+  }, [recipe]); 
+
+  return (
+    <div className="recipe-card">
+      {imageSrc ? (
+        <img src={imageSrc} alt={recipe.recipe_name} />
+      ) : (
+        <p>Image not available</p>
+      )}
+    </div>
+  );
+};
+
+
 
 const HomePage = () => {
   const navigate = useNavigate();
@@ -57,20 +88,20 @@ const HomePage = () => {
     navigate('/RecipeDetail');
   };
 
-  const fetchRecipes = async () => {
-    try {
-      const recommend = await getRecommendedRecipes();
-      // const tending = await getTrendingRecipes();
-      
-      setRecommendedRecipes(recommend);
-      setTrendingRecipes(recommend);
-    } catch (error) {
-      console.log("Failed to load recipes. Please try again.");
-    }
-  }
   // fetch recipes from the server
   useEffect( () => {
-    // fetchRecipes();
+    const fetchRecipes = async () => {
+      try {
+        const recommend = await getRecommendedRecipes();
+        // const tending = await getTrendingRecipes();
+        
+        setRecommendedRecipes(recommend);
+        setTrendingRecipes(recommend);
+      } catch (error) {
+        console.log("Failed to load recipes. Please try again.");
+      }
+    }
+    fetchRecipes();
   }, []);
 
   return (
@@ -113,7 +144,7 @@ const HomePage = () => {
             : recommendedRecipes.map((recipe, index) => (
                 <div key={index} className="recipe-item">
                   <button className="clickable-area" onClick={() => navigateRecipeDetails(recipe)}>
-                    <div className="recipe-card"></div>
+                    <RecipeCard recipe={recipe} />
                     <div className="recipe-name">{recipe.recipe_name}</div>
                   </button>
                 </div>
@@ -126,8 +157,8 @@ const HomePage = () => {
             <div className="recipes-grid">
               {trendingRecipes.map((recipe, index) => (
                 <div key={index} className="recipe-item">
-                  <button className="clickable-area" onClick={() => navigateRecipeDetails(recipe)}>
-                    <div className="recipe-card"></div>
+                  <button className="clickable-area" onClick={() => navigateRecipeDetails(recipe)}>                   
+                    <RecipeCard recipe={recipe} />                    
                     <div className="recipe-name">{recipe.recipe_name}</div>
                   </button>
                 </div>

@@ -2,7 +2,7 @@ import React, { useState, useEffect } from "react";
 import "../styles/Filters.css";
 import { useSharedState } from '../context/SharedStateContext';
 
-const Filters = ({ recommendedRecipes, setResults, setSearchInfo, onSearch }) => {
+const Filters = ({ recommendedRecipes, setResults, setSearchInfo, onSearch,  resetRecipeResultPage}) => {
   const {filterOption, setFilterOption} = useSharedState();
   const [tagsFilter, setTagsFilter] = useState([]);
   const [allergensFilter, setAllergensFilter] = useState([]);
@@ -56,7 +56,12 @@ const Filters = ({ recommendedRecipes, setResults, setSearchInfo, onSearch }) =>
   };
 
   const handleSearch = () => {
-    onSearch();
+    if (onSearch) {
+      onSearch();
+      if (resetRecipeResultPage) {
+        resetRecipeResultPage();
+      }
+    } 
   }
 
   // const handleSearch = (event) => {
