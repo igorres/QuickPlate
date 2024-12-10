@@ -2,15 +2,16 @@ const express = require("express")
 const cors = require("cors")
 const path = require("path")
 const mysql = require("mysql2")
+const jwt = require("jsonwebtoken");
 
 // const routing = require('./routing')
-// const middleware = require('./routing/middleware')
+ const { authenticateToken } = require('./routing/middleware')
 
 
 const {Recipe} = require("./modules/Recipe")
 const {User} = require("./modules/User")
 const {SharedRecipes} = require('./modules/SharedRecipes');
-// require('dotenv').config()
+require('dotenv').config()
 
 const app = express(); //server declaration
 const serverPort = 5000; //this server should strictly be backend!
@@ -65,7 +66,7 @@ app.use(express.urlencoded({ extended: true }));
 
 app.post('/signup', function (req, res) {
     try {
-        console.log("recieved signup info:");
+        console.log("received signup info:");
         res.set("Access-Control-Allow-Origin", "*");
         const userData = req.body;
         if (!userData) {
@@ -84,47 +85,80 @@ app.post('/signup', function (req, res) {
         // res.end("thank you");
         res.status(201).json({ message: "Sign up successful!" });
     } catch (error) {
-        return res.status(500).json({ message: "Unknow error" });
+        return res.status(500).json({ message: "Unknown error" });
     }
 })
 
 app.post('/login', async function (req, res) {
     try {
-        console.log("recieved login info:");
+        console.log("received login info:");
         res.set("Access-Control-Allow-Origin", "*");
         const {email, password} = req.body;
         console.log(req.body);
         if (!email || !password) {
             return res.status(400).json({ message: "Missing username or password!" });
         }
-        // console.log(req.body);
-        
+        let validPassword, user;
         try {
-            const verify = await User.verifyPassword(email, password)
-            console.log(verify)
-            if(!verify) {
+            validPassword = await User.verifyPassword(email, password)
+            if(!validPassword) {
                 console.log("failed to login")
-                return res.status(500).json({ message: "incorrect username or password!" });
-            };
+                return res.status(401).json({ message: "incorrect username or password!" });
+            }
         } catch (error) {
+            console.error("Error during password verification:", error);
             return res.status(500).json({ message: "Error login process."});
         }
 
-        res.status(201).json({ message: "Login successful!" });
+        try {
+            user = await User.getUserInfo(email);
+            if(!user) {
+                console.error("User info not found");
+                return res.status(500).json({ message: "Error fetching user info"});
+            }
+        } catch (error) {
+            console.error("Error during user info fetch:", error);
+            return res.status(500).json({ message: "Error retrieve user info."});
+        }
+        console.log("User Data: ", user);
+        const payload = {
+            id: user.id,
+            firstName: user.firstName,
+            lastName: user.lastName,
+            email: email,
+        };
+        const secret = process.env.JWT_SECRET;
+        if (!secret) {
+            console.error("JWT_SECRET is not defined .env");
+            return res.status(500).json({ message: "Server configuration error" });
+        }
+        //const options = { expiresIn: "12" };
+        const token = jwt.sign(payload, secret);
+
+        res.status(200).json({
+            message: "Login successful!",
+            token: token,
+            userInfo: { firstName: user.firstName, lastName: user.lastName}
+        });
     } catch (error) {
-        return res.status(500).json({ message: "Unknow error" });
+        console.error("Error in login route:", error);
+        return res.status(500).json({ message: "Unknown error" });
+
     }
 })
 
-// incomplete, this is just the hard coding
-app.get('/profile', function (req,res) {
+// incomplete, currently working on
+app.get('/profile', authenticateToken, async (req,res) => {
     try {
-        console.log("recieved signup info:");
-        res.set("Access-Control-Allow-Origin", "*");
-        
-        res.status(201).json({ name: "John Doe" });
+        const userId = req.user.id;
+        if(!userId){
+            return res.status(400).json({ message: "User id missing in token." })
+        }
+        const profile = await User.verifyPassword(userId)
+        res.status(200).json(profile);
     } catch (error) {
-        return res.status(500).json({ message: "Unknow error" });
+        console.error("Error fetching profile..", error.message);
+        return res.status(500).json({ message: "Unknown error with authenticateToken" });
     }
 })
 
@@ -133,7 +167,7 @@ app.get('/profile', function (req,res) {
 //     let password = userInfo.password;
 //     let firstName = userInfo.firstName;
 //     let lastName = userInfo.middleName + userInfo.lastName;
-//     let query = "INSERT INTO registereduser (user_id, username, password, email, first_name, last_name) VALUES (10, '" +
+//     let query = "INSERT INTO RegisteredUser (user_id, username, password, email, first_name, last_name) VALUES (10, '" +
 //                 username + "', '" + password + "', '" + username + "', '" + firstName + "', '" + lastName + "')";
 //     console.log(query);
 //     connection.query(query, function (error, results, fields) {
@@ -258,22 +292,3 @@ app.delete('/deleteSharedRecipe', (req, res) => {
             res.status(200).json({ message: "Shared recipe deleted successfully", affectedRows: result });
         });
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
