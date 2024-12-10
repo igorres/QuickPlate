@@ -15,7 +15,8 @@ const { error } = require("console")
 // require('dotenv').config()
 
 const app = express(); //server declaration
-const serverPort = 5000; //this server should strictly be backend!
+// const serverPort = 5000; //this server should strictly be backend!
+const serverPort = 5001; //this server should strictly be backend! (FOR SAMMY)
 
 const connection = mysql.createConnection({
     /*
@@ -38,10 +39,12 @@ connection.connect(function(error) {
 
 const whitelist = [
     "http://ec2-3-146-213-229.us-east-2.compute.amazonaws.com:3000",
-    "http://localhost:5000",
+    // "http://localhost:5000",
+    "http://localhost:5001",
     "http://localhost:3000",
     'http://3.146.213.229:3000/', 
-    'http://3.146.213.229:5000/'] //will need to be updated when implementing microarchetecture
+    //'http://3.146.213.229:5000/',
+    'http://3.146.213.229:5001/'] //will need to be updated when implementing microarchetecture
 
 const corsOptions = { //this is to let the other servers communicate with this one
   origin: function (origin, callback) {
@@ -132,7 +135,7 @@ app.post('/login', async function (req, res) {
         if (!email || !password) {
             return res.status(400).json({ message: "Missing username or password!" });
         }
-        // console.log(req.body);
+        console.log(req.body);
         
         try {
             const verify = await User.verifyPassword(email, password)
@@ -152,6 +155,30 @@ app.post('/login', async function (req, res) {
         return res.status(500).json({ message: "Unknow error" });
     }
 })
+ // STILL WORKING ON THIS
+app.post('/UploadRecipe', (req, res) => {
+    try{
+        console.log("Received recipe data:", req.body); // Log request body
+        console.log("recieved login info:");
+        res.set("Access-Control-Allow-Origin", "*");
+        const recipeData = req.body;
+        console.log(recipeData);
+        if(!recipeData){
+            return res.status(400).json({ message: "Missing Recipe Details!" });
+        }
+
+        console.log(req.body);
+        try {
+            Recipe.create(recipeData);
+        } catch (error) {
+            return res.status(500).json({ message: "Error creating recipe to the database."});
+        }
+    
+        res.status(201).json({ message: "Added recipe successful!" });
+    } catch (error){
+        return res.status(500).json({ message: "Unknow error" });
+    }
+})
 
 // incomplete, this is just the hard coding
 app.get('/profile', function (req,res) {
@@ -159,8 +186,16 @@ app.get('/profile', function (req,res) {
         console.log("fetching profile info:");
         res.set("Access-Control-Allow-Origin", "*");
         console.log("data from client: \n" );
-        console.log(req.body)
-        console.log(req.query)
+
+        // const email = req.body;
+        // console.log(email)
+        // try{
+        //     const userData = User.getUserInfo(email);
+        //     console.log(email)
+        // } catch(error){
+        //     return res.status(500).json({ message: "Error info process."});
+        // }
+        // // console.log(req.query);
         
         res.status(201).json({ name: "John Doe" });
     } catch (error) {

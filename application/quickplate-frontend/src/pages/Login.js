@@ -13,7 +13,7 @@ const Login = () => {
   const handleLogin = async (event) => {
     event.preventDefault();
 
-    //const loginData = { email, password };
+    const loginData = { email, password };
     try {
       const { token } = await login(loginData);
       const userProfile = await fetchUserProfile(token);
@@ -34,12 +34,12 @@ const Login = () => {
 //   sessionStorage.setItem("user", JSON.stringify(userProfile));
 // }
 
-window.alert(`Welcome ${userProfile.name}`);
-navigate("/"); // Redirect to HomePage.js
-} catch (error) {
-console.error("Login failed:", error.message);
-window.alert("Login failed. Please check your credentials and try again.");
-}
+  window.alert(`Welcome ${userProfile.name}`);
+  navigate("/"); // Redirect to HomePage.js
+  } catch (error) {
+  console.error("Login failed:", error.message);
+  window.alert("Login failed. Please check your credentials and try again.");
+  }
 };
 
 

@@ -1,7 +1,9 @@
 import React, { useState } from "react";
 import Header from "../components/Header"; // Assuming Header is in the components folder
 import Footer from "../components/Footer"; // Assuming Footer is in the components folder
+import { Link, useNavigate } from "react-router-dom"; // Import useNavigate
 import "../styles/UploadRecipe.css";
+import { uploadRecipe } from "../services/api";
 
 const UploadRecipe = () => {
   const [formData, setFormData] = useState({
@@ -21,6 +23,8 @@ const UploadRecipe = () => {
     difficulty: "",
     image: null,
   });
+
+  const navigate = useNavigate(); // Initialize useNavigate
 
   // Handle form data changes
   const handleInputChange = (field, value) => {
@@ -50,11 +54,29 @@ const UploadRecipe = () => {
     setFormData((prevData) => ({ ...prevData, image: file }));
   };
 
+
+  // NEED TO FIX THIS FOR UPLOAD RECIPE
   // Handle form submission
-  const handleSubmit = async () => {
+  const handleSubmit = async (event) => {
+    event.preventDefault();
+
+    // try {
+    //   //window.alert("Sign Up Successful!");
+    //   const result = await uploadRecipe(formData);
+    //   console.log("Recipe added successfully:", result);
+    //   navigate("/Profile"); // Navigate to Profile page
+    // } catch (error) {
+    //   console.error("Add Recipe failed:", error.message);
+    //   window.alert("Recipe failed. Please try again.");
+    // }
+
+    if(!formData.recipeName){
+      alert("Recipe name is required");
+      return;
+    }
     try {
       // Replace with your backend API endpoint
-      const response = await fetch("http://localhost:5000/api/recipes", {
+      const response = await fetch("http://localhost:5001/api/UploadRecipe", {
         method: "POST",
         body: JSON.stringify(formData),
         headers: {
@@ -76,7 +98,7 @@ const UploadRecipe = () => {
           image: null,
         });
       } else {
-        alert("Failed to save recipe.");
+        alert("Failed to save recipe to DB.");
       }
     } catch (error) {
       console.error("Error saving recipe:", error);
