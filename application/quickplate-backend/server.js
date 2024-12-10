@@ -9,11 +9,14 @@ const mysql = require("mysql2")
 
 const {Recipe} = require("./modules/Recipe")
 const {User} = require("./modules/User")
+const {simpleSearch, advancedSearch} = require('./modules/Search')
 const {SharedRecipes} = require('./modules/SharedRecipes');
+const { error } = require("console")
 // require('dotenv').config()
 
 const app = express(); //server declaration
-const serverPort = 5000; //this server should strictly be backend!
+// const serverPort = 5000; //this server should strictly be backend!
+const serverPort = 5001; //this server should strictly be backend! (FOR SAMMY)
 
 const connection = mysql.createConnection({
     /*
@@ -33,12 +36,16 @@ const connection = mysql.createConnection({
 connection.connect(function(error) {
     if (error) throw error;
 })
-//http://3.146.213.229:3000/
-const whitelist = ["http://localhost:5000","http://localhost:3000",
-                    'http://3.146.213.229:3000/', 'http://3.146.213.229:5000/', 'http://ec2-3-146-213-229.us-east-2.compute.amazonaws.com:3000'
-] //will need to be updated when implementing microarchetecture
 
-const whitelist2 = ["http://localhost:5000","http://localhost:3000"]
+const whitelist = [
+    "http://ec2-3-146-213-229.us-east-2.compute.amazonaws.com:3000",
+    // "http://localhost:5000",
+    "http://localhost:5001",
+    "http://localhost:3000",
+    'http://3.146.213.229:3000/', 
+    //'http://3.146.213.229:5000/',
+    'http://3.146.213.229:5001/'] //will need to be updated when implementing microarchetecture
+
 const corsOptions = { //this is to let the other servers communicate with this one
   origin: function (origin, callback) {
     if (!origin || whitelist.indexOf(origin) !== -1) {
@@ -60,7 +67,23 @@ app.use(express.urlencoded({ extended: true }));
 // app.use(middleware);
 // app.use("/api", middleware, routing);
 
-
+app.get('/', async(req, res) => {
+    try {    
+        simpleSearch(null, (error, results) => {
+            console.log(results);
+            if (error) {
+                return res.status(500).json({ message: "Error fetching data from database."});
+            } else if(!results) {
+                return res.status(404).json({ message: "No result found!"});
+            } else {
+                return res.status(200).json(results);
+            }
+        });
+        
+    } catch (error) {
+        return res.status(500).json({ message: "unknow error in backend api handle."});
+    }
+})
 
 
 app.post('/signup', function (req, res) {
@@ -86,7 +109,22 @@ app.post('/signup', function (req, res) {
     } catch (error) {
         return res.status(500).json({ message: "Unknow error" });
     }
+    
 })
+
+function registerUser(userInfo) {
+    let username = userInfo.email;
+    let password = userInfo.password;
+    let firstName = userInfo.firstName;
+    let lastName = userInfo.middleName + userInfo.lastName;
+    let query = "INSERT INTO RegisteredUser (user_id, username, password, email, first_name, last_name) VALUES (10, '" +
+                username + "', '" + password + "', '" + username + "', '" + firstName + "', '" + lastName + "')";
+    console.log(query);
+    connection.query(query, function (error, results, fields) {
+        if (error) throw error;
+        console.log("registered");
+    })
+}
 
 app.post('/login', async function (req, res) {
     try {
@@ -97,7 +135,7 @@ app.post('/login', async function (req, res) {
         if (!email || !password) {
             return res.status(400).json({ message: "Missing username or password!" });
         }
-        // console.log(req.body);
+        console.log(req.body);
         
         try {
             const verify = await User.verifyPassword(email, password)
@@ -106,6 +144,8 @@ app.post('/login', async function (req, res) {
                 console.log("failed to login")
                 return res.status(500).json({ message: "incorrect username or password!" });
             };
+            
+
         } catch (error) {
             return res.status(500).json({ message: "Error login process."});
         }
@@ -115,12 +155,47 @@ app.post('/login', async function (req, res) {
         return res.status(500).json({ message: "Unknow error" });
     }
 })
+ // STILL WORKING ON THIS
+app.post('/UploadRecipe', (req, res) => {
+    try{
+        console.log("Received recipe data:", req.body); // Log request body
+        console.log("recieved login info:");
+        res.set("Access-Control-Allow-Origin", "*");
+        const recipeData = req.body;
+        console.log(recipeData);
+        if(!recipeData){
+            return res.status(400).json({ message: "Missing Recipe Details!" });
+        }
+
+        console.log(req.body);
+        try {
+            Recipe.create(recipeData);
+        } catch (error) {
+            return res.status(500).json({ message: "Error creating recipe to the database."});
+        }
+    
+        res.status(201).json({ message: "Added recipe successful!" });
+    } catch (error){
+        return res.status(500).json({ message: "Unknow error" });
+    }
+})
 
 // incomplete, this is just the hard coding
 app.get('/profile', function (req,res) {
     try {
-        console.log("recieved signup info:");
+        console.log("fetching profile info:");
         res.set("Access-Control-Allow-Origin", "*");
+        console.log("data from client: \n" );
+
+        // const email = req.body;
+        // console.log(email)
+        // try{
+        //     const userData = User.getUserInfo(email);
+        //     console.log(email)
+        // } catch(error){
+        //     return res.status(500).json({ message: "Error info process."});
+        // }
+        // // console.log(req.query);
         
         res.status(201).json({ name: "John Doe" });
     } catch (error) {
@@ -128,60 +203,125 @@ app.get('/profile', function (req,res) {
     }
 })
 
-// function registerUser(userInfo) {
-//     let username = userInfo.email;
-//     let password = userInfo.password;
-//     let firstName = userInfo.firstName;
-//     let lastName = userInfo.middleName + userInfo.lastName;
-//     let query = "INSERT INTO registereduser (user_id, username, password, email, first_name, last_name) VALUES (10, '" +
-//                 username + "', '" + password + "', '" + username + "', '" + firstName + "', '" + lastName + "')";
-//     console.log(query);
-//     connection.query(query, function (error, results, fields) {
-//         if (error) throw error;
-//         console.log("registered");
-//     })
-// }
+app.get("/recommendedRecipes", (req, res) => {
+    try {
+        console.log("getting recipe")
+        let extendData = null;
+        
+        // if(req.body) {
+        //     extendData = req.body
+        // }
 
+        // TODO:
+        // implement new algorithm display 8 recommend recipes
+        simpleSearch(extendData, (err, result) => {
+            if (err) {
+                console.error('failed:', err);
+                return;
+            }
+            if(result) return res.status(200).json(result);
 
-// app.post('/search', (req, res) => {
-//     // let searchTerm = req.body.searchTerm
-//     // Recipe.search(req.body)
-//     // if (searchTerm === "") {
-//     //     res.send("you didnt search anything! we need at least a term")
-//     // }
-//     // let query = "SELECT * FROM recipe WHERE name LIKE \'%" + searchTerm + "%\'";
-//     // console.log(query);
-//     // connection.query(query, function (error, results, fields) {
-//     //     if (error) throw error;
-//     //     console.log("searched");
-//     // })
-//     try {
-//         Recipe.search(req.body,
-//             (err, result) => {
-//                 if (err) {
-//                     console.error('failed:', err);
-//                     return;
-//                 }
-//                 if(result) res.status(200).json({ message: result });
+            return res.status(404).json({ message: "No result found." });
+        })
 
-//                 res.status(404).json({ message: "No result found." });
-//             }
-//         )
-//     } catch (error) {
-//         res.json({ message: error });
-//         res.json({ message: "Error!" });
-//     }
-// })
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({ message: "Error in finding recommendedRecipes." });
+    }
+})
 
-// function sortRecipes(recipeOne, recipeTwo) {
-//     if (recipeOne.rating < recipeTwo.rating) {
-//         return -1
-//     } else if (recipeOne.rating === recipeTwo.rating) {
-//         return 0
-//     } else {
-//         return 1
-//     }
-// }
+app.get("/tendingRecipes", (req, res) => {
+    try {
+        console.log("getting recipe")
+        let extendData = null;
+        
+        // if(req.body) {
+        //     extendData = req.body
+        // }
+
+        // TODO:
+        // implement new algorithm display 8 tending recipes
+        simpleSearch(extendData, (err, result) => {
+            if (err) {
+                console.error('failed:', err);
+                return;
+            }
+            if(result) return res.status(200).json(result);
+
+            return res.status(404).json({ message: "No result found." });
+        })
+
+    } catch (error) {
+        console.log(error)
+        res.status(500).json({ message: "Error in finding recommendedRecipes." });
+    }
+})
+
+app.get('/search', (req, res) => {
+    // let searchTerm = req.body.searchTerm
+    // Recipe.search(req.body)
+    // if (searchTerm === "") {
+    //     res.send("you didnt search anything! we need at least a term")
+    // }
+    // let query = "SELECT * FROM recipe WHERE name LIKE \'%" + searchTerm + "%\'";
+    // console.log(query);
+    // connection.query(query, function (error, results, fields) {
+    //     if (error) throw error;
+    //     console.log("searched");
+    // })
+    try {
+        const data = req.query;
+        console.log("Enter search method")
+        console.log(data);
+
+        // TODO:
+        // change below function with actual code. 
+        // this is just for the test
+        /////////////////////////////////////////////////////
+        simpleSearch(null, (err, result) => {
+            console.log(result)
+            if (err) {
+                console.error('failed:', err);
+                return;
+            }
+            if(result) return res.status(200).json(result);
+
+            return res.status(404).json({ message: "No result found." });
+        })
+        ///////////////////////////////////////////////////////
+        // res.status(200).json({ message: "result found." });
+
+    } catch (error) {
+        res.json({ message: error });
+        res.json({ message: "Error!" });
+    }
+})
+
+app.get('/image', (req, res) => {
+    
+    try {
+        console.log("Enter find image method")
+        const recipeImageName = req.query.recipe_id;
+        console.log(recipeImageName);
+        // const fileName = `${recipeImageName}.jpg`; //uncomment this one
+        const fileName = 'recipe_id.jpg'; // comment this one
+        const filePath = path.join(__dirname, '../image-library/recipe-image', fileName);
+        return res.sendFile(filePath);
+    } catch (error) {
+        return res.status(500).json({ message: "Error fetch image", error });
+
+    }
+})
+
+function sortRecipes(recipeOne, recipeTwo) {
+    if (recipeOne.rating < recipeTwo.rating) {
+        return -1
+    } else if (recipeOne.rating === recipeTwo.rating) {
+        return 0
+    } else {
+        return 1
+    }
+}
 
 app.listen(serverPort, () => {
     console.log('Server at http://localhost:%d', serverPort);

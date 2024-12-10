@@ -19,6 +19,7 @@ const Login = () => {
       const { token, userInfo } = response;
       if(token) {
         sessionStorage.setItem("token", token);
+
         if(userInfo){
           const { firstName, lastName } = userInfo;
           window.alert(`Welcome ${firstName} ${lastName}`);
