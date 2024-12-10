@@ -1,8 +1,6 @@
 
-# Project Name
+Quickplate
 
-**Important:** The Technical Writer or GitHub Master is responsible for keeping this document updated as the project 
-progresses. Please remove this note before beginning work on the project.
 
 Welcome to the **Project Name** repository! This document will guide you through the setup, usage, and contribution process for this project.
 
