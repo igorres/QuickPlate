@@ -43,6 +43,12 @@ export const login = async (userData) => {
             sessionStorage.setItem("authToken", data.token);
         }
 
+        if(data.userInfo) {
+            sessionStorage.setItem("user", JSON.stringify(data.userInfo));
+        } else{
+            console.warn("userInfo missing from api");
+        }
+
         return data;
     } catch (error) {
         console.error("Error in log in function API", error);
