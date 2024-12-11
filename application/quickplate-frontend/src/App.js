@@ -25,7 +25,7 @@ function App() {
           <Route path="/" element={<HomePage />} />
           <Route path="/signup" element={<SignUp />} />
           <Route path="/Login" element={<Login />} />
-          /*<Route path="/home-logged-in" element={<HomeLoggedIn />} />*/
+{/* <Route path="/home-logged-in" element={<HomeLoggedIn />} /> */}
           <Route path="/forgotpassword" element={<ForgotPassword />} />
           <Route path="/newpassword" element={<NewPassword />} />
           <Route path="/Profile" element={<Profile />} />
