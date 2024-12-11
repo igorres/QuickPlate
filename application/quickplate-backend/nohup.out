@@ -1,0 +1,156 @@
+Server at http://localhost:5000
+Error: Not allowed by CORS
+    at origin (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/server.js:47:16)
+    at /home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:219:13
+    at optionsCallback (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:199:9)
+    at corsMiddleware (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:204:7)
+    at Layer.handle [as handle_request] (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/layer.js:95:5)
+    at trim_prefix (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:328:13)
+    at /home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:286:9
+    at Function.process_params (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:346:12)
+    at next (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:280:10)
+    at expressInit (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/middleware/init.js:40:5)
+Error: Not allowed by CORS
+    at origin (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/server.js:47:16)
+    at /home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:219:13
+    at optionsCallback (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:199:9)
+    at corsMiddleware (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:204:7)
+    at Layer.handle [as handle_request] (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/layer.js:95:5)
+    at trim_prefix (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:328:13)
+    at /home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:286:9
+    at Function.process_params (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:346:12)
+    at next (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:280:10)
+    at expressInit (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/middleware/init.js:40:5)
+Error: Not allowed by CORS
+    at origin (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/server.js:47:16)
+    at /home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:219:13
+    at optionsCallback (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:199:9)
+    at corsMiddleware (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:204:7)
+    at Layer.handle [as handle_request] (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/layer.js:95:5)
+    at trim_prefix (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:328:13)
+    at /home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:286:9
+    at Function.process_params (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:346:12)
+    at next (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:280:10)
+    at expressInit (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/middleware/init.js:40:5)
+recieved login info:
+{ email: 'def@def.com', password: 'def' }
+true
+recieved signup info:
+Error: Not allowed by CORS
+    at origin (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/server.js:47:16)
+    at /home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:219:13
+    at optionsCallback (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:199:9)
+    at corsMiddleware (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:204:7)
+    at Layer.handle [as handle_request] (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/layer.js:95:5)
+    at trim_prefix (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:328:13)
+    at /home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:286:9
+    at Function.process_params (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:346:12)
+    at next (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:280:10)
+    at expressInit (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/middleware/init.js:40:5)
+Error: Not allowed by CORS
+    at origin (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/server.js:47:16)
+    at /home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:219:13
+    at optionsCallback (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:199:9)
+    at corsMiddleware (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:204:7)
+    at Layer.handle [as handle_request] (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/layer.js:95:5)
+    at trim_prefix (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:328:13)
+    at /home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:286:9
+    at Function.process_params (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:346:12)
+    at next (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:280:10)
+    at expressInit (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/middleware/init.js:40:5)
+Error: Not allowed by CORS
+    at origin (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/server.js:47:16)
+    at /home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:219:13
+    at optionsCallback (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:199:9)
+    at corsMiddleware (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:204:7)
+    at Layer.handle [as handle_request] (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/layer.js:95:5)
+    at trim_prefix (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:328:13)
+    at /home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:286:9
+    at Function.process_params (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:346:12)
+    at next (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:280:10)
+    at expressInit (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/middleware/init.js:40:5)
+Error: Not allowed by CORS
+    at origin (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/server.js:47:16)
+    at /home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:219:13
+    at optionsCallback (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:199:9)
+    at corsMiddleware (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:204:7)
+    at Layer.handle [as handle_request] (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/layer.js:95:5)
+    at trim_prefix (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:328:13)
+    at /home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:286:9
+    at Function.process_params (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:346:12)
+    at next (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:280:10)
+    at expressInit (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/middleware/init.js:40:5)
+Error: Not allowed by CORS
+    at origin (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/server.js:47:16)
+    at /home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:219:13
+    at optionsCallback (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:199:9)
+    at corsMiddleware (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/cors/lib/index.js:204:7)
+    at Layer.handle [as handle_request] (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/layer.js:95:5)
+    at trim_prefix (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:328:13)
+    at /home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:286:9
+    at Function.process_params (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:346:12)
+    at next (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/router/index.js:280:10)
+    at expressInit (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/node_modules/express/lib/middleware/init.js:40:5)
+recieved signup info:
+{
+  firstName: 'hello',
+  lastName: 'hello',
+  email: 'hello@hello.com',
+  password: 'hello'
+}
+recieved login info:
+{ email: 'hello@hello.com', password: 'ioawhoawg' }
+false
+failed to login
+recieved login info:
+{ email: 'hello@hello.com', password: 'hello' }
+true
+recieved signup info:
+node:internal/modules/cjs/loader:1143
+  throw err;
+  ^
+
+Error: Cannot find module 'jsonwebtoken'
+Require stack:
+- /home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/server.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1140:15)
+    at Module._load (node:internal/modules/cjs/loader:981:27)
+    at Module.require (node:internal/modules/cjs/loader:1231:19)
+    at require (node:internal/modules/helpers:177:18)
+    at Object.<anonymous> (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/server.js:5:13)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/server.js'
+  ]
+}
+
+Node.js v18.20.2
+node:internal/modules/cjs/loader:1143
+  throw err;
+  ^
+
+Error: Cannot find module 'jsonwebtoken'
+Require stack:
+- /home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/server.js
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1140:15)
+    at Module._load (node:internal/modules/cjs/loader:981:27)
+    at Module.require (node:internal/modules/cjs/loader:1231:19)
+    at require (node:internal/modules/helpers:177:18)
+    at Object.<anonymous> (/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/server.js:5:13)
+    at Module._compile (node:internal/modules/cjs/loader:1364:14)
+    at Module._extensions..js (node:internal/modules/cjs/loader:1422:10)
+    at Module.load (node:internal/modules/cjs/loader:1203:32)
+    at Module._load (node:internal/modules/cjs/loader:1019:12)
+    at Function.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:128:12) {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: [
+    '/home/ec2-user/csc648-848-05-fa24-T06/application/quickplate-backend/server.js'
+  ]
+}
+
+Node.js v18.20.2
