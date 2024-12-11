@@ -17,8 +17,8 @@ const { error } = require("console")
 require('dotenv').config()
 
 const app = express(); //server declaration
-// const serverPort = 5000; //this server should strictly be backend!
-const serverPort = 5001; //this server should strictly be backend! (FOR SAMMY)
+const serverPort = 5000; //this server should strictly be backend!
+//const serverPort = 5001; //this server should strictly be backend! (FOR SAMMY)
 
 const connection = mysql.createConnection({
     /*
