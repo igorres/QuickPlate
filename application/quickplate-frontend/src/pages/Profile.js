@@ -35,11 +35,18 @@ const Profile = () => {
   };
 
   useEffect(() => {
-    if (user?.token) {
+
+    // SHOULD PREVENT unregistered users from accessing, but as of now even registered users can't access
+    // if(!user){
+    //   navigate('/login')
+    // }
+
+    if (userData?.token) {
       const getUserData = async () => {
         try {
           const data = await fetchUserProfile(user.token);
           setUserData(data);
+          console.log(data);
         } catch (error) {
           console.error("Failed to fetch user data", error);
         }

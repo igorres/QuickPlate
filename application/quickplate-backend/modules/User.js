@@ -62,8 +62,10 @@ class User {
                     console.log("User Data: ", res[0]);
                     const user = res[0];
                     const userInfo = {
+                        // userID: user.user_id,
                         firstName: user.first_name,
                         lastName: user.last_name,
+                        // email: user.email,
                     };
                     resolve(userInfo);
                 }

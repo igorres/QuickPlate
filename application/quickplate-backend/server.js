@@ -2,6 +2,7 @@ const express = require("express")
 const cors = require("cors")
 const path = require("path")
 const mysql = require("mysql2")
+const jwt = require("jsonwebtoken");
 
 // const routing = require('./routing')
 // const middleware = require('./routing/middleware')
@@ -163,9 +164,11 @@ app.post('/login', async function (req, res) {
         res.set("Access-Control-Allow-Origin", "*");
         const {email, password} = req.body;
         console.log(req.body);
+
         if (!email || !password) {
             return res.status(400).json({ message: "Missing username or password!" });
         }
+
         let validPassword, user;
         try {
             validPassword = await User.verifyPassword(email, password)
@@ -184,13 +187,16 @@ app.post('/login', async function (req, res) {
                 console.error("User info not found");
                 return res.status(500).json({ message: "Error fetching user info"});
             }
+            // console.log(user);
         } catch (error) {
             console.error("Error during user info fetch:", error);
             return res.status(500).json({ message: "Error retrieve user info."});
         }
+
+        // THIS PRINTS OUT
         console.log("User Data: ", user);
         const payload = {
-            id: user.id,
+            // id: user.user_id,
             firstName: user.firstName,
             lastName: user.lastName,
             email: email,
@@ -206,7 +212,7 @@ app.post('/login', async function (req, res) {
         res.status(200).json({
             message: "Login successful!",
             token: token,
-            userInfo: { firstName: user.firstName, lastName: user.lastName}
+            userInfo: { user_id: user.user_id, firstName: user.firstName, lastName: user.lastName}
         });
     } catch (error) {
         console.error("Error in login route:", error);
@@ -265,7 +271,7 @@ app.post('/UploadRecipe', (req, res) => {
 
 app.get('/profile', authenticateToken, async (req,res) => {
     try {
-        const userId = req.user.id;
+        const userId = req.user.user_id;
         if(!userId){
             return res.status(400).json({ message: "User id missing in token." })
         }
