@@ -3,7 +3,7 @@ const search = require('./Search');
 const bcrypt = require('bcrypt');
 const tableName = 'RegisteredUser';
 
-class User{
+class User {
     // constructor(user_id, username, password, email, first_name, last_name){
     //     this.user_id = user_id;
     //     this.username = username;
@@ -31,7 +31,7 @@ class User{
         return mapping;
     }
 
-    static #hashPassword(password){
+    static #hashPassword(password) {
         return bcrypt.hashSync(password, 10);
     }
 
@@ -72,20 +72,40 @@ class User{
     }
 
     /**
-     * 
+     *
      * @param {*} username e.g ('test@mail.com')
      * @param {*} password e.g ('1234546')
-     * @returns 
+     * @returns
      */
     static async verifyPassword(username, password) {// Compares the password with the hash
         return await new Promise((resolve) => {
             search.getDataBySpecifyColumn(tableName, 'username', username, (err, res) => {
-                if(err) {resolve(false);}
-
-                if(res.length > 0 && bcrypt.compareSync(password, res[0].password)) {
-                    resolve(true); // match with our record
+                if (err || res.length === 0) {
+                    console.error('Error fetching user or user not found', err);
+                    return resolve(false);
                 }
-                resolve(false);
+                const isMatch = bcrypt.compareSync(password, res[0].password);
+                console.log(`Password match: ${isMatch}`);
+                resolve(isMatch);
+            });
+        });
+    }
+
+    static getUserInfo(email) {
+        return new Promise((resolve, reject) => {
+            search.getDataBySpecifyColumn(tableName, 'email', email, (err, res) => {
+                if (err || res.length === 0) {
+                    console.error('Error fetching user info', err);
+                    return reject(new Error("User not found"));
+                } else {
+                    console.log("User Data: ", res[0]);
+                    const user = res[0];
+                    const userInfo = {
+                        firstName: user.first_name,
+                        lastName: user.last_name,
+                    };
+                    resolve(userInfo);
+                }
             });
         });
     }
@@ -196,7 +216,26 @@ class User{
         });
     }
 
+    static getProfile(userId) {
+        const profilesTable = 'Profiles';
+        return new Promise((resolve, reject) => {
+            db.getRecordByID(profilesTable, { user_id: userId }, (err, res) => {
+                if(err) {
+                    console.error("Error fetching profile", err);
+                    reject(Error("Error fetching Profile"));
+                } else if (!res || res.length === 0) {
+                    reject(Error("Profile not found"));
+                }
+                else{
+                    resolve(res[0]);
+                }
+            });
+        });
+    }
+
 }
+
+
 
 
 module.exports = {User};

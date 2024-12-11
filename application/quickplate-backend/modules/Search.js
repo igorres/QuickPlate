@@ -342,13 +342,13 @@ function getDataBySpecifyColumn(tableName, column, value, callback) {
                 WHERE ${column} = ?;
     `
     
-    db.connection.query(query, value, (err, res) => {
+    db.connection.query(query, [value], (err, res) => {
         if (err) {
             callback(err,null);
         }
+        console.log("Query result:", res);
         callback(null,res);
     })
-
 }
 
 function getAllIngredientInRecipe(recipe_id,callback) {
