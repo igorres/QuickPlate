@@ -21,9 +21,9 @@ const Login = () => {
         sessionStorage.setItem("token", token);
 
         if(userInfo){
-          const { firstName, lastName } = userInfo;
+          const {firstName, lastName} = userInfo;
           window.alert(`Welcome ${firstName} ${lastName}`);
-          sessionStorage.setItem("user", JSON.stringify({ firstName, lastName}));
+          sessionStorage.setItem("user", JSON.stringify({firstName, lastName, email}));
         } else{
           console.warn("User info missing from response");
         }

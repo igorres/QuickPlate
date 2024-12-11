@@ -76,13 +76,7 @@ const UploadRecipe = () => {
     }
     try {
       // Replace with your backend API endpoint
-      const response = await fetch("http://localhost:5001/api/UploadRecipe", {
-        method: "POST",
-        body: JSON.stringify(formData),
-        headers: {
-          "Content-Type": "application/json",
-        },
-      });
+      const response = await uploadRecipe(FormData);
 
       if (response.ok) {
         alert("Recipe saved successfully!");

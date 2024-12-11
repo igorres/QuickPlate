@@ -80,7 +80,7 @@ const Header = ({ user, onLogout, onSearch, resetRecipeResultPage}) => {
         {user ? (
           <div className="user-menu">
             <button onClick={toggleDropdown} className="user-name-btn">
-              {user.name}
+              {user.firstName}
             </button>
             {dropdownVisible && (
               <div className="dropdown-menu">

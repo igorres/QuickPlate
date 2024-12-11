@@ -1,6 +1,5 @@
-// src/services/api.js
 //const apiURL = process.env.REACT_APP_API_URL || "http://ec2-3-146-213-229.us-east-2.compute.amazonaws.com:5000";
-const apiURL = "http://localhost:5000";
+const apiURL = "http://localhost:5001";
 
 
 export const signUp = async (userData) => {
@@ -44,6 +43,12 @@ export const login = async (userData) => {
         console.log("Login response: ", data);
         if(data.token) {
             sessionStorage.setItem("authToken", data.token);
+        }
+
+        if(data.userInfo) {
+            sessionStorage.setItem("user", JSON.stringify(data.userInfo));
+        } else{
+            console.warn("userInfo missing from api");
         }
 
         return data;

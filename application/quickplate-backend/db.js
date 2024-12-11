@@ -177,7 +177,19 @@ function updateRecordByID(tableName, data, id, callback){
   });
 }
 
-
+function getRecordByID(tableName, id, callback) {
+  if (!id || Object.keys(id).length !== 1){
+    return callback(Error("Invalid ID"), null);
+  }
+  const [fieldName, idValue] = Object.entries(id)[0];
+  const query = `SELECT * FROM ${tableName} WHERE ${fieldName} = ?`;
+  connection.query(query, [idValue], (error, result) => {
+    if(error) {
+      return callback(error, null);
+    }
+    callback(null, result);
+  });
+}
 
 module.exports = {
   connection, 
@@ -186,6 +198,7 @@ module.exports = {
   deleteRecordByListOfID, 
   updateRecordByID, 
   insertContain, 
-  insertIngredient};
+  insertIngredient,
+  getRecordByID};
 
 // connection.end();
