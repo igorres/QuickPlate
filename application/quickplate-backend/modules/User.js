@@ -35,20 +35,38 @@ class User{
         return bcrypt.hashSync(password, 10);
     }
 
-    static async getProfile(userID){
-        return await new Promise((resolve) => {
-            search.getDataBySpecifyColumn(profilesTable, 'user_id', userID, (err, res) => {
-                if(err) {resolve(err);}
-                resolve(res);
+    static getProfile(userId) {
+        const profilesTable = 'Profiles';
+        return new Promise((resolve, reject) => {
+            db.getRecordByID(profilesTable, { user_id: userId }, (err, res) => {
+                if(err) {
+                    console.error("Error fetching profile", err);
+                    reject(Error("Error fetching Profile"));
+                } else if (!res || res.length === 0) {
+                    reject(Error("Profile not found"));
+                }
+                else{
+                    resolve(res[0]);
+                }
             });
         });
     }
 
-    static async getUserInfo(email){
-        return await new Promise((resolve) => {
+    static getUserInfo(email) {
+        return new Promise((resolve, reject) => {
             search.getDataBySpecifyColumn(tableName, 'email', email, (err, res) => {
-                if(err) {resolve(err);}
-                resolve(res);
+                if (err || res.length === 0) {
+                    console.error('Error fetching user info', err);
+                    return reject(new Error("User not found"));
+                } else {
+                    console.log("User Data: ", res[0]);
+                    const user = res[0];
+                    const userInfo = {
+                        firstName: user.first_name,
+                        lastName: user.last_name,
+                    };
+                    resolve(userInfo);
+                }
             });
         });
     }
