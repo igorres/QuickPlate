@@ -41,12 +41,13 @@ connection.connect(function(error) {
 
 const whitelist = [
     "http://ec2-3-146-213-229.us-east-2.compute.amazonaws.com:3000",
-    // "http://localhost:5000",
-    "http://localhost:5001",
+    "http://ec2-3-146-213-229.us-east-2.compute.amazonaws.com:5000",
+    "http://localhost:5000",
+    //"http://localhost:5001",
     "http://localhost:3000",
     'http://3.146.213.229:3000/', 
     //'http://3.146.213.229:5000/',
-    'http://3.146.213.229:5001/'] //will need to be updated when implementing microarchetecture
+    'http://3.146.213.229:5000/'] //will need to be updated when implementing microarchetecture
 
 const corsOptions = { //this is to let the other servers communicate with this one
   origin: function (origin, callback) {
