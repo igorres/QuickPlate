@@ -3,16 +3,34 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Filters from "../components/Filters"; // Import the new Filters component
 import "../styles/RecipeDetail.css";
-import { useNavigate } from "react-router-dom";
+import { recipeDetails } from "../services/api";
+import { useSearchParams } from "react-router-dom";
+
+async function RecipeAPICall(recipe) {
+  let [params] = useSearchParams();
+  const coolRecipe = await recipeDetails(params.get("recipe_id"));
+  let info = coolRecipe.split("|||");
+  let recipeInfo = JSON.parse(info[0]);
+  let ingredientInfo = JSON.parse(info[1]);
+  console.log(recipe);
+  //console.log(recipeInfo);
+  //console.log(ingredientInfo);
+  recipe.title = recipeInfo[5][1];
+  recipe.ingredients = [
+	{ quantity: ingredientInfo[2][1], item: ingredientInfo[1][1] }
+  ];
+  recipe.directions = recipeInfo[2][1];
+  console.log(recipe);
+};
 
 const RecipeDetail = () => {
   const [applianceFilter, setApplianceFilter] = useState([]);
   const [likes, setLikes] = useState(0); // State to manage likes count
   const [isLiked, setIsLiked] = useState(false); // State to track if the recipe is liked
   const [shoppingList, setShoppingList] = useState([]);
-  const navigate = useNavigate();
-
+  
   const recipe = {
+
     title: "Delicious Pasta",
     image: "path_to_your_image.jpg",
     ingredients: [
@@ -37,6 +55,8 @@ const RecipeDetail = () => {
     ],
   };
 
+  RecipeAPICall(recipe);
+
   const handleLikeClick = () => {
     if (isLiked) {
       // If already liked, unlike the recipe
@@ -50,35 +70,27 @@ const RecipeDetail = () => {
   };
 
   useEffect(() => {
-    const savedList = localStorage.getItem("shoppingList");
+    const savedList = sessionStorage.getItem("shoppingList");
     if(savedList){
       setShoppingList(JSON.parse(savedList));
     }
   }, []);
 
   const handleAddIngredient = (ingredient) => {
-    const newIngredient = {
-      id: Date.now(),
-      item: ingredient.item,
-      quantity: ingredient.quantity,
-    };
-
     if(!shoppingList.includes(ingredient)){
-      const updatedList = [...shoppingList,newIngredient];
+      const updatedList = [...shoppingList,ingredient];
       setShoppingList(updatedList);
-      localStorage.setItem("shoppingList", JSON.stringify(updatedList));
-      console.log(updatedList);
+      sessionStorage.setItem("shoppingList", JSON.stringify(updatedList));
     }
-
   };
 
   const handleRemoveIngredient = (ingredient) => {
     const updatedList = shoppingList.filter((item) => item !== ingredient);
     setShoppingList(updatedList);
-    localStorage.setItem("shoppingList", JSON.stringify(updatedList));
+    sessionStorage.setItem("shoppingList", JSON.stringify(updatedList));
   };
 
-  return (
+  return ( 
     <div className="homepage">
       <Header />
 
@@ -135,7 +147,7 @@ const RecipeDetail = () => {
                       <td>
                         <button
                           className="add-ingredient-btn"
-                          onClick={() => handleAddIngredient(ingredient)}
+                          onClick={() => handleAddIngredient(ingredient.item)}
                         >
                           Add to List
                         </button>
@@ -158,29 +170,23 @@ const RecipeDetail = () => {
               <h4>Shopping List:</h4>
               {shoppingList.length > 0 ? (
                   <ul>
-                    {shoppingList.map((ingredient, index) => (
+                    {shoppingList.map((item, index) =>(
                         <li key={index}>
-                          {ingredient.item}{" "}
+                          {item}{" "}
                           <button
-                              onClick={() => handleRemoveIngredient(ingredient)}
-                              className="remove-ingredient-button"
-                          >
-                            Remove
-                          </button>
+                            onClick={() => handleRemoveIngredient(item)}
+                            className="remove-ingredient-btn">Remove</button>
                         </li>
                     ))}
                   </ul>
               ) : (
                   <p>No items in shopping list.</p>
               )}
-              <button onClick={() => navigate("/IngredientList")}>
-                View Shopping List
-              </button>
             </div>
           </div>
         </section>
       </div>
-      <Footer/>
+      <Footer />
     </div>
   );
 };
