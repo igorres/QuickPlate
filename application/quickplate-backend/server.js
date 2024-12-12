@@ -3,6 +3,7 @@ const cors = require("cors")
 const path = require("path")
 const mysql = require("mysql2")
 const jwt = require("jsonwebtoken");
+const fs = require('fs')
 
 // const routing = require('./routing')
  const { authenticateToken } = require('./routing/middleware')
@@ -296,7 +297,7 @@ app.get('/search', (req, res) => {
         console.log(data);
 
         // if (data.query.length > 0)
-
+    
         // return new Promise((resolve) => {
         advancedSearch(data, (err, result) => {
             if (err) {
@@ -316,10 +317,32 @@ app.get('/search', (req, res) => {
             return res.status(200).json(result)
         })
         // })
-
+    
     } catch (error) {
         return res.status(500).json({ message: "Error in searching." });
     }
+})
+
+
+app.get('/image', (req, res) => {
+    try {
+        // console.log("Enter find image method")
+        const recipeImageName = req.query.recipe_id;
+        // console.log(recipeImageName);
+        const fileName = `${recipeImageName}.jpg`; //uncomment this one
+        // const fileName = 'recipe_id.jpg'; // comment this one
+        const filePath = path.join(__dirname, '../image-library/recipe-image', fileName);
+        if (fs.existsSync(filePath)) {
+            return res.sendFile(filePath);
+        } else {
+            // console.log("use default image instead")
+            const defaultFilePath = path.join(__dirname, '../image-library/recipe-image', 'recipe_id.jpg');
+            return res.sendFile(defaultFilePath); 
+        }
+    } catch (error) {
+        return res.status(500).json({ message: "Error fetch image", error });
+    }
+    
 })
 
 
