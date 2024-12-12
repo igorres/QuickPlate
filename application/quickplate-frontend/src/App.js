@@ -3,6 +3,9 @@ import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
 import { AuthProvider, useAuth } from "./context/AuthContext";
 import { SharedStateProvider } from "./context/SharedStateContext";
 
+import { I18nextProvider } from "react-i18next";
+import i18n from "./i18n";
+
 import SignUp from "./pages/SignUp";
 import HomePage from "./pages/HomePage";
 import HomeLoggedIn from "./pages/HomeLoggedIn";
@@ -20,6 +23,7 @@ function App() {
   return (
     <AuthProvider>
       <SharedStateProvider>
+      <I18nextProvider>
       <Router>
         <Routes>
           <Route path="/" element={<HomePage />} />
@@ -37,6 +41,7 @@ function App() {
           <Route path="/ListOfRecipes" element={<ListOfRecipes />} />
         </Routes>
       </Router>
+      </I18nextProvider>
       </SharedStateProvider>
     </AuthProvider>
   );
