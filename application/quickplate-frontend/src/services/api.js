@@ -1,6 +1,6 @@
 // src/services/api.js
-// const apiURL = "http://ec2-3-146-213-229.us-east-2.compute.amazonaws.com:5000" || "http://3.146.213.229:3000/";
-const apiURL = "http://localhost:5000";
+const apiURL = process.env.REACT_APP_API_URL || "http://ec2-3-146-213-229.us-east-2.compute.amazonaws.com:5000";
+// const apiURL = "http://localhost:5000";
 
 
 export const signUp = async (userData) => {
