@@ -51,9 +51,9 @@ const RecipeItem = ({recipe, onViewClick }) => {//${recipe_id.jpg}
 const RecipeList = () => {
     const navigate = useNavigate();
     const [resultList, setResultList] = useState([
-        // {recipe_id: 1, recipe_name: "Smashed Potato", tags: ["Birthday"], allergens: [], difficulty_rating: "Easy", cookTime: "< 15 minutes", likes: 10 },
-        // {recipe_id: 2, recipe_name: "Smashed Potato", tags: ["Holidays"], allergens: ["Ingredients"], difficulty: "Medium", time: "> 15 minutes", rating: "Most Liked Recipe" },
-        // {recipe_id: 3, recipe_name: "Smashed Potato", tags: ["Anniversaries"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "" },
+        {recipe_id: 1, recipe_name: "Smashed Potato", tags: ["Birthday"], allergens: [], difficulty_rating: "Easy", cookTime: "< 15 minutes", likes: 10 },
+        {recipe_id: 2, recipe_name: "Smashed Potato", tags: ["Holidays"], allergens: ["Ingredients"], difficulty: "Medium", time: "> 15 minutes", rating: "Most Liked Recipe" },
+        {recipe_id: 3, recipe_name: "Smashed Potato", tags: ["Anniversaries"], allergens: [], difficulty: "Easy", time: "< 15 minutes", rating: "" },
     
       ]);
     const {searchValue, filterOption} = useSharedState();
