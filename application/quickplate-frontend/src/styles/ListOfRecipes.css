@@ -1,1 +1,102 @@
+/* ListOfRecipes.css - Styling for the recipe list page excluding header and footer */
+
+.recipe-list-page {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  background-color: #f3f3f3; /* Light grey background for the whole page */
+}
+
+.content {
+  width: 100%;
+  max-width: 1200px; /* Ensures content doesn't stretch too wide on larger screens */
+  margin: 20px auto;
+  padding: 20px;
+  background-color: #ffffff;
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+}
+
+.recipe-results {
+  margin-top: 10px;
+}
+
+.recipe-items {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  margin-top: 20px;
+}
+
+.recipe-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px;
+  background-color: #fff;
+  border: 1px solid #ccc;
+  border-radius: 5px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+}
+
+.recipe-thumbnail {
+  width: 100px;
+  height: 100px;
+  background-color: #eee; /* Placeholder color if no image */
+  border-radius: 5px;
+  overflow: hidden; /* Ensures images do not overflow their boundary */
+}
+
+.recipe-thumbnail img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* Ensures images cover the area nicely */
+}
+
+.recipe-details {
+  flex-grow: 1;
+  padding: 0 20px; /* Spacing between thumbnail and text */
+}
+
+.recipe-details h4 {
+  margin: 0;
+  font-weight: bold;
+  color: #333;
+}
+
+.recipe-details p {
+  margin: 5px 0;
+  font-size: 14px;
+  color: #666;
+}
+
+.view-button {
+  padding: 10px 20px;
+  background-color: #4CAF50; /* Green background for the button */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.view-button:hover {
+  background-color: #45a049; /* Darker green on hover */
+}
+
+.load-more-button {
+  padding: 10px 20px;
+  margin-top: 20px;
+  background-color: #007BFF; /* Bootstrap primary blue */
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+}
+
+.load-more-button:hover {
+  background-color: #0069d9; /* Darker blue on hover */
+}
 
