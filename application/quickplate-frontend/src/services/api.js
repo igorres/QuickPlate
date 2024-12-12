@@ -46,12 +46,6 @@ export const login = async (userData) => {
             sessionStorage.setItem("authToken", data.token);
         }
 
-        if(data.userInfo) {
-            sessionStorage.setItem("user", JSON.stringify(data.userInfo));
-        } else{
-            console.warn("userInfo missing from api");
-        }
-
         return data;
     } catch (error) {
         console.error("Error in log in function API", error);
@@ -257,5 +251,27 @@ export const fetchImage = async (recipeID) => {
   } catch (error) {
       console.error("Error fetching image:", error);
       return null; 
+  }
+};
+
+export const recipeDetails = async (recipeID) => {
+  try {
+    let parameters = new URLSearchParams();
+    parameters.append("recipe_id", recipeID);
+    const response = await fetch(`${apiURL}/recipeDetails?${parameters}`, {
+      method: 'GET',
+      headers: {
+        "Content-Type": "application/json",
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error(`Failed to fetch recipe: ${response.statusText}`);
+    }
+
+    return await response.json();
+  } catch (error) {
+    console.log("Error fetching recipe: ", error);
+    return null;
   }
 };

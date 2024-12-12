@@ -421,3 +421,22 @@ app.delete('/deleteSharedRecipe', (req, res) => {
             res.status(200).json({ message: "Shared recipe deleted successfully", affectedRows: result });
         });
 });
+
+app.get('/recipeDetails', async (req, res) => {
+    console.log("recieved recipe request");
+    const recipeID = req.query.recipe_id;
+    //console.log(recipeID);
+    const recipeInfo = Recipe.getRecipe(recipeID);
+    await recipeInfo;
+    const recipeInformation = (await recipeInfo).recipe;
+    const recipeIngredients = (await recipeInfo).ingredient;
+    if (recipeInfo) {
+        let jsonResponse = JSON.stringify(Object.entries(recipeInformation[0]));
+	jsonResponse += "|||";
+        jsonResponse += JSON.stringify(Object.entries(recipeIngredients[0]));
+        //console.log(jsonResponse);
+        res.json(jsonResponse);
+    } else {
+        res.status(404).json('error');
+    }
+});
