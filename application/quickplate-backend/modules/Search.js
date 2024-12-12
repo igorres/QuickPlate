@@ -123,20 +123,20 @@ const db = require("../db");
 // const conversion = require("./Conversion");
 const conversion = require("./Conversion");
 
-
 function simpleSearch(data, callback) { // only handle emty search input
     // console.log('in simple\n')
-    if (data) {
-        advancedSearch(data, (error, result) => {
-            if (error) {
-                throw new Error("error in advanced search result.\n");
-            }
-            return result;
-        });
-    }
+    // if (data !== null) {
+    //     advancedSearch(data, (error, result) => {
+    //         if (error) {
+    //             console.log("error in advanced search result.\n");
+    //             callback(error, null)
+    //         }
+    //         callback(null, result);
+    //     });
+    // }
 
-    // console.log('in simple query\n')
-    let query = `SELECT r.recipe_id, r.difficulty_rating, r.recipe_name
+    console.log(' going in simple query\n')
+    let query = `SELECT r.recipe_id, r.difficulty_rating, r.recipe_name, r.prepTime, r.cookTime, r.likes
                 FROM Recipe r 
                 ORDER BY r.difficulty_rating DESC
                 `;
@@ -152,12 +152,12 @@ function simpleSearch(data, callback) { // only handle emty search input
         }); 
     } catch (error) {
         console.error("Error in simpleSearch:", error);
-        throw new Error("error in simple search result.\n");
+        callback(error, null)
     }
 }
 
 function advancedSearch(data, callback) {
-    let query = `SELECT r.recipe_id, r.difficulty_rating, r.recipe_name
+    let query = `SELECT r.recipe_id, r.difficulty_rating, r.recipe_name, r.prepTime, r.cookTime, r.likes
                 FROM Recipe r 
                 `; // result will return recipe_id, difficulty_rating, recipe_name
                 // LEFT JOIN Contain c ON r.recipe_id = c.recipe_id
@@ -166,6 +166,15 @@ function advancedSearch(data, callback) {
     let conditions = [];
 
     console.log('create query\n')
+
+    // Handle recipe name
+    if (data.query && data.query.length > 0) {
+        conditions.push(`
+            LOWER(r.recipe_name) = ?
+            `
+        );
+        values.push(data.query.toLowerCase());
+    }
 
      // Handle allergens (exclude recipes)
      if (data.exclude && data.exclude.length > 0) {
@@ -190,17 +199,23 @@ function advancedSearch(data, callback) {
     }
 
     // Handle difficulty rating (easy, medium, hard)
-    if (data.difficulty) {
+    if (data.difficultyLevel) {
         conditions.push(`LOWER(r.difficulty_rating) = ?`);
-        values.push(data.difficulty.toLowerCase());
+        values.push(data.difficultyLevel.toLowerCase());
     }
 
+    // Handle minutes for cook time
+    if (data.timeFilter === '< 15 minutes') {
+        conditions.push(`r.cookTime < 15`)
+    } else if (data.timeFilter === '> 15 minutes') {
+        conditions.push(`r.cookTime > 15`)
+    }
 
     // Handle rating (number of likes)
-    if (data.rating) {
-        conditions.push(`r.rating >= ?`);
-        values.push(data.rating); 
-    }
+    // if (data.ratingsFilter) {
+    //     conditions.push(`r.rating >= ?`);
+    //     values.push(data.rating); 
+    // }
 
     // Combine all conditions
     if (conditions.length > 0) {
@@ -209,14 +224,19 @@ function advancedSearch(data, callback) {
 
     // handle ordering
     query += ` ORDER BY `
-    if (data.rating) {
-        query += `r.difficulty_rating DESC, `
+    if (data.ratingsFilter) {
+        query += `r.likes DESC, `
     }
-    query += `r.recipe_id ASC`
+    query += `r.recipe_id ASC `
 
-    console.log('sending query\n')
-    console.log(query)
-    console.log('\n'+values)
+    if (data.offset > 0) {
+        query += `LIMIT 10 OFFSET ${data.offset}`
+    }
+
+    // console.log('sending query\n')
+    // console.log(query)
+    // console.log(values)
+
     // search query
     db.connection.query(query, values, (error, result) => {
 
@@ -231,6 +251,7 @@ function advancedSearch(data, callback) {
     // console.log(results);
     // return results;
 }
+
 
 /*
  @para: ingredientArray: [ ['egg', 20, 'kg' ], ['suger', 10, 'g'] ]
