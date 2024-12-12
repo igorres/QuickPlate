@@ -44,15 +44,6 @@ class User {
         });
     }
 
-    static async getUserInfo(email){
-        return await new Promise((resolve) => {
-            search.getDataBySpecifyColumn(tableName, 'email', email, (err, res) => {
-                if(err) {resolve(err);}
-                resolve(res);
-            });
-        });
-    }
-
     /**
      *
      * @param {*} username e.g ('test@mail.com')
