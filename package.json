@@ -43,7 +43,7 @@
     ]
   },
   "devDependencies": {
-    "babel-plugin-inline-json-import": "^0.3.2"
+    "babel-plugin-inline-json-import": "^0.3.2",
     "jsonwebtoken": "^9.0.2"
   }
 }
