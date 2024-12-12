@@ -38,13 +38,31 @@ class Recipe{
         return mapping;
     }
 
+    static async getRecipe(recipeID) {
+        const recipeINFO = await new Promise((resolve) => {
+            search.getDataBySpecifyColumn(tableName, 'recipe_id', recipeID, (err, res) => {
+                if(err) {resolve(err);}
+                resolve(res);
+            });
+        });
+
+        const ingredientINFO = await new Promise((resolve) => {
+            search.getAllIngredientInRecipe(recipeID, (err, res) => {
+                if(err) {resolve(err);}
+                resolve(res);
+            });
+        });
+
+        return {recipe: recipeINFO, ingredient: ingredientINFO};
+    }
+
     /**
      * 
      * @param {int} recipeID 101
      * @returns total calories of the recipe
      */
-    static getRecipeCalories(recipeID) {
-        return new Promise((resolve, reject) => {
+    static async getRecipeCalories(recipeID) {
+        return await new Promise((resolve, reject) => {
             search.getTotalCalories(recipeID, (err, res)=> {
 
             })

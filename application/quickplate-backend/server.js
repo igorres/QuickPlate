@@ -10,11 +10,15 @@ const jwt = require("jsonwebtoken");
 
 const {Recipe} = require("./modules/Recipe")
 const {User} = require("./modules/User")
+const {simpleSearch, advancedSearch} = require('./modules/Search')
 const {SharedRecipes} = require('./modules/SharedRecipes');
+
 require('dotenv').config()
+
 
 const app = express(); //server declaration
 const serverPort = 5000; //this server should strictly be backend!
+// const serverPort = 5001; //this server should strictly be backend! (FOR SAMMY)
 
 const connection = mysql.createConnection({
     /*
@@ -34,12 +38,16 @@ const connection = mysql.createConnection({
 connection.connect(function(error) {
     if (error) throw error;
 })
-//http://3.146.213.229:3000/
-const whitelist = ["http://localhost:5000","http://localhost:3000",
-                    'http://3.146.213.229:3000/', 'http://3.146.213.229:5000/', 'http://ec2-3-146-213-229.us-east-2.compute.amazonaws.com:3000'
-] //will need to be updated when implementing microarchetecture
 
-const whitelist2 = ["http://localhost:5000","http://localhost:3000"]
+const whitelist = [
+    "http://ec2-3-146-213-229.us-east-2.compute.amazonaws.com:3000",
+    "http://localhost:5000",
+    "http://localhost:5001",
+    "http://localhost:3000",
+    'http://3.146.213.229:3000', 
+    'http://3.146.213.229:5000',
+    'http://3.146.213.229:5001'] //will need to be updated when implementing microarchetecture
+
 const corsOptions = { //this is to let the other servers communicate with this one
   origin: function (origin, callback) {
     if (!origin || whitelist.indexOf(origin) !== -1) {
@@ -61,7 +69,23 @@ app.use(express.urlencoded({ extended: true }));
 // app.use(middleware);
 // app.use("/api", middleware, routing);
 
-
+app.get('/', async(req, res) => {
+    try {    
+        simpleSearch(null, (error, results) => {
+            console.log(results);
+            if (error) {
+                return res.status(500).json({ message: "Error fetching data from database."});
+            } else if(!results) {
+                return res.status(404).json({ message: "No result found!"});
+            } else {
+                return res.status(200).json(results);
+            }
+        });
+        
+    } catch (error) {
+        return res.status(500).json({ message: "unknow error in backend api handle."});
+    }
+})
 
 
 app.post('/signup', function (req, res) {
@@ -87,7 +111,22 @@ app.post('/signup', function (req, res) {
     } catch (error) {
         return res.status(500).json({ message: "Unknown error" });
     }
+    
 })
+
+function registerUser(userInfo) {
+    let username = userInfo.email;
+    let password = userInfo.password;
+    let firstName = userInfo.firstName;
+    let lastName = userInfo.middleName + userInfo.lastName;
+    let query = "INSERT INTO RegisteredUser (user_id, username, password, email, first_name, last_name) VALUES (10, '" +
+                username + "', '" + password + "', '" + username + "', '" + firstName + "', '" + lastName + "')";
+    console.log(query);
+    connection.query(query, function (error, results, fields) {
+        if (error) throw error;
+        console.log("registered");
+    })
+}
 
 app.post('/login', async function (req, res) {
     try {
@@ -98,13 +137,17 @@ app.post('/login', async function (req, res) {
         if (!email || !password) {
             return res.status(400).json({ message: "Missing username or password!" });
         }
+
         let validPassword, user;
+
         try {
             validPassword = await User.verifyPassword(email, password)
             if(!validPassword) {
                 console.log("failed to login")
+
                 return res.status(401).json({ message: "incorrect username or password!" });
             }
+
         } catch (error) {
             console.error("Error during password verification:", error);
             return res.status(500).json({ message: "Error login process."});
@@ -146,21 +189,48 @@ app.post('/login', async function (req, res) {
 
     }
 })
+ // STILL WORKING ON THIS
+app.post('/UploadRecipe', (req, res) => {
+    try{
+        console.log("Received recipe data:", req.body); // Log request body
+        console.log("recieved login info:");
+        res.set("Access-Control-Allow-Origin", "*");
+        const recipeData = req.body;
+        console.log(recipeData);
+        if(!recipeData){
+            return res.status(400).json({ message: "Missing Recipe Details!" });
+        }
+
+        console.log(req.body);
+        try {
+            Recipe.create(recipeData);
+        } catch (error) {
+            return res.status(500).json({ message: "Error creating recipe to the database."});
+        }
+    
+        res.status(201).json({ message: "Added recipe successful!" });
+    } catch (error){
+        return res.status(500).json({ message: "Unknow error" });
+    }
+})
 
 // incomplete, currently working on
 app.get('/profile', authenticateToken, async (req,res) => {
     try {
+
         const userId = req.user.id;
         if(!userId){
             return res.status(400).json({ message: "User id missing in token." })
         }
         const profile = await User.verifyPassword(userId)
         res.status(200).json(profile);
+
     } catch (error) {
         console.error("Error fetching profile..", error.message);
         return res.status(500).json({ message: "Unknown error with authenticateToken" });
     }
 })
+
 
 // function registerUser(userInfo) {
 //     let username = userInfo.email;
@@ -216,6 +286,7 @@ app.get('/profile', authenticateToken, async (req,res) => {
 //         return 1
 //     }
 // }
+
 
 app.listen(serverPort, () => {
     console.log('Server at http://localhost:%d', serverPort);

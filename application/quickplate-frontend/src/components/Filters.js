@@ -1,42 +1,89 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import "../styles/Filters.css";
+import { useSharedState } from '../context/SharedStateContext';
 
-const Filters = ({ recommendedRecipes, setResults, setSearchInfo }) => {
+const Filters = ({ recommendedRecipes, setResults, setSearchInfo, onSearch,  resetRecipeResultPage}) => {
+  const {filterOption, setFilterOption} = useSharedState();
   const [tagsFilter, setTagsFilter] = useState([]);
   const [allergensFilter, setAllergensFilter] = useState([]);
   const [difficultyLevel, setDifficultyLevel] = useState("");
   const [timeFilter, setTimeFilter] = useState("");
   const [ratingsFilter, setRatingsFilter] = useState("");
 
-  const handleFilterChange = (event, filterSetter) => {
+  // load state from parent component (../context/SharedStateContext.js)
+  useEffect(() => {
+    // console.log("load from parent")
+    // console.log(filterOption)
+    if (filterOption) {
+      setTagsFilter(filterOption.tagsFilter);
+      setAllergensFilter(filterOption.allergensFilter);
+      setDifficultyLevel(filterOption.difficultyLevel);
+      setTimeFilter(filterOption.timeFilter);
+      setRatingsFilter(filterOption.ratingsFilter);
+    }// eslint-disable-next-line
+  }, []);
+
+  
+  useEffect(() => {
+    // Update parent component filter state when any filter changes
+    const filters = {
+      tagsFilter: tagsFilter,
+      allergensFilter: allergensFilter,
+      difficultyLevel,
+      timeFilter,
+      ratingsFilter,
+    };
+    // console.log("updating filteroption")
+    
+    setFilterOption(filters);// eslint-disable-next-line
+    // console.log(filterOption)
+  }, [tagsFilter, allergensFilter, difficultyLevel, timeFilter, ratingsFilter]);
+
+
+
+
+  const handleFilterChange =  async (event, filterSetter) => {
     const value = event.target.value;
-    filterSetter((prevFilter) =>
+    // console.log("This is pass value: " + value)
+    // console.log("this is setter: " + filterSetter)
+    await filterSetter((prevFilter) =>
       prevFilter.includes(value)
         ? prevFilter.filter((item) => item !== value)
         : [...prevFilter, value]
     );
+    // console.log('This is current tags:' +tagsFilter) 
+    // console.log(filterOption)
   };
 
-  const handleSearch = (event) => {
-    event.preventDefault();
+  const handleSearch = () => {
+    if (onSearch) {
+      onSearch();
+      if (resetRecipeResultPage) {
+        resetRecipeResultPage();
+      }
+    } 
+  }
 
-    const filteredResults = recommendedRecipes.filter((recipe) => {
-      const matchesTags = tagsFilter.length ? tagsFilter.every((tag) => recipe.tags.includes(tag)) : true;
-      const matchesAllergens = allergensFilter.length ? allergensFilter.every((allergen) => recipe.allergens.includes(allergen)) : true;
-      const matchesDifficulty = difficultyLevel ? recipe.difficulty === difficultyLevel : true;
-      const matchesTime = timeFilter ? recipe.time === timeFilter : true;
-      const matchesRatings = ratingsFilter ? recipe.rating === ratingsFilter : true;
+  // const handleSearch = (event) => {
+  //   event.preventDefault();
 
-      return matchesTags && matchesAllergens && matchesDifficulty && matchesTime && matchesRatings;
-    });
+  //   const filteredResults = recommendedRecipes.filter((recipe) => {
+  //     const matchesTags = tagsFilter.length ? tagsFilter.every((tag) => recipe.tags.includes(tag)) : true;
+  //     const matchesAllergens = allergensFilter.length ? allergensFilter.every((allergen) => recipe.allergens.includes(allergen)) : true;
+  //     const matchesDifficulty = difficultyLevel ? recipe.difficulty === difficultyLevel : true;
+  //     const matchesTime = timeFilter ? recipe.time === timeFilter : true;
+  //     const matchesRatings = ratingsFilter ? recipe.rating === ratingsFilter : true;
 
-    setResults(filteredResults);
-    setSearchInfo(
-      filteredResults.length > 0
-        ? `Search results with applied filters`
-        : "No results found. Here are some recommendations you might like:"
-    );
-  };
+  //     return matchesTags && matchesAllergens && matchesDifficulty && matchesTime && matchesRatings;
+  //   });
+
+  //   setResults(filteredResults);
+  //   setSearchInfo(
+  //     filteredResults.length > 0
+  //       ? `Search results with applied filters`
+  //       : "No results found. Here are some recommendations you might like:"
+  //   );
+  // };
 
   const clearFilters = () => {
     setTagsFilter([]);
@@ -44,8 +91,8 @@ const Filters = ({ recommendedRecipes, setResults, setSearchInfo }) => {
     setDifficultyLevel("");
     setTimeFilter("");
     setRatingsFilter("");
-    setResults([]);
-    setSearchInfo("Please search a recipe or choose an easy-to-cook meal below...");
+    // setResults([]);
+    // setSearchInfo("Please search a recipe or choose an easy-to-cook meal below...");
   };
 
   return (
@@ -131,7 +178,7 @@ const Filters = ({ recommendedRecipes, setResults, setSearchInfo }) => {
         </label>
       </div>
 
-      <button onClick={handleSearch} className="search-btn">Search</button>
+      <button onClick={handleSearch} className="search-btn">Apply Filters</button>
     </aside>
   );
 };
