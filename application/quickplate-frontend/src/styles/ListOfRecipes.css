@@ -50,7 +50,7 @@ html {
 /* Recipe Item Styling */
 .recipe-item {
   display: flex;
-  /* align-items: center; */
+  align-items: center;
   justify-content: space-between;
   
   padding: 15px;
@@ -63,6 +63,7 @@ html {
 .recipe-left {
   display: flex;
   align-items: center;
+  flex-grow: 1;
 }
 
 .recipe-thumbnail {
