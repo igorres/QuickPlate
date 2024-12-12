@@ -1,9 +1,9 @@
 import React, { useState, useEffect, useCallback } from 'react';
 import { useNavigate } from 'react-router-dom';
 import Header from "../components/Header"; // Importing Header
-import Footer from "../components/Footer";
+import Footer from "../components/Footer"; // Importing Footer
 import Filters from "../components/Filters"; // Importing Filters component
-import "../styles/ListOfRecipes.css";
+import '../styles/ListOfRecipes.css';
 import { searchOn, fetchImage } from "../services/api";
 import { useSharedState } from '../context/SharedStateContext';
 // import s from '../../../image-library/recipe-image/';

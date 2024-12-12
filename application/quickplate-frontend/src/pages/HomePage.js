@@ -7,7 +7,7 @@ import "../styles/HomePage.css";
 import HomeFace from "../Images/HomeFace.png";
 import { getRecommendedRecipes, getTrendingRecipes, fetchImage } from "../services/api";
 import { useSharedState } from '../context/SharedStateContext';
-
+import { useTranslation } from "react-i18next";
 
 
 const RecipeCard = ({ recipe }) => {
@@ -41,6 +41,7 @@ const RecipeCard = ({ recipe }) => {
 
 const HomePage = () => {
   const navigate = useNavigate();
+  const { t } = useTranslation();
 
   // State to track user login status
   const [user, setUser] = useState(null);
@@ -123,8 +124,8 @@ const HomePage = () => {
         
         {/* Text Overlay */}
         <div className="text-overlay">
-          <h1>QuickPlate: Where Creativity Meets Convenience...</h1>
-          <h2>Transforming Everyday Ingredients into Extraordinary Meals with Ease and Joy</h2>
+          <h1>{t("welcome")}</h1>
+          <h2>{t("hook")}</h2>
         </div>
       </div>
       
