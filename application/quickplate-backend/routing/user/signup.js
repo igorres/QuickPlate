@@ -1,4 +1,5 @@
-const {User} = require('../../modules/User')
+const {User} = require('../../modules/User');
+const express = require('express');
 
 module.exports = (req, res) => {
     // const user = req.query;

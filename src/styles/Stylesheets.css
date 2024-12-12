@@ -1,0 +1,96 @@
+:root {
+
+    /*prmary colors*/
+    --primary-color: #BFA57E;
+    --secondary-color: #D1BCA5;
+    --background-color: #E5D9C5;
+
+    /*accent colors*/
+    --accent-dark: #3E332A;
+    --accent-black: #1C1C1C;
+    --highlight-color: #C1B98B;
+
+    /* text color*/
+    --text-primary: var(--accent-dark);
+    --text-secondary: var(--accent-black);
+}
+
+body {
+
+    background-color: var(--background-color);
+    color: var(--text-primary);
+    font-family: "Trocchi", sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+header {
+
+    color: var(--primary-color);
+    background-color: var(--background-color);
+    border-bottom: 1px solid var(--accent-dark);
+    padding: 20px;
+    text-align: center;
+}
+
+input[type="text"],
+input[type="number"],
+textarea{
+
+    background-color: var(--secondary-color);
+    color: var(--text-primary);
+    border: 1px solid var(--accent-dark);
+    padding: 10px;
+    margin: 5px 0;
+    width: 100%;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+button:hover {
+
+    background-color: var(--highlight-color);
+    color: var(--accent-dark);
+}
+
+a {
+
+    color: var(--highlight-color);
+    text-decoration: none;
+}
+
+a:hover {
+
+    color: var(--accent-dark);
+}
+
+.profile-icon,
+.upload-image {
+
+    background-color: var(--secondary-color);
+    border: 1px solid var(--accent-dark);
+    padding: 20px;
+    text-align: center;
+}
+
+.difficulty-icon {
+
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: inline-block;
+    margin: 5px;
+}
+
+.difficulty-icon.easy {
+
+    background-color: #28a745;
+}
+.difficulty-icon.medium {
+
+    background-color: #ffc107;
+}
+.difficulty-icon.hard {
+
+    background-color: #dc3545;
+}

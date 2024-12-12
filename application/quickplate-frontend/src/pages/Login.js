@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import Header from "../components/Header";
-import { login, fetchUserProfile } from "../services/api";
+import { login } from "../services/api";
 import "../styles/Login.css";
 
 const Login = () => {
@@ -15,31 +15,26 @@ const Login = () => {
 
     const loginData = { email, password };
     try {
-      const { token } = await login(loginData);
-      const userProfile = await fetchUserProfile(token);
-
-      //if (rememberMe) {
-      //  localStorage.setItem("token", token);
-      //  localStorage.setItem("user", JSON.stringify(userProfile));
-      //} else{
+      const response = await login(loginData);
+      const { token, userInfo } = response;
+      if(token) {
         sessionStorage.setItem("token", token);
-        sessionStorage.setItem("user", JSON.stringify(userProfile));
-      //}
 
-// const userProfile = { name: "John Doe" };
-
-// if (rememberMe) {
-//   localStorage.setItem("user", JSON.stringify(userProfile));
-// } else {
-//   sessionStorage.setItem("user", JSON.stringify(userProfile));
-// }
-
-window.alert(`Welcome ${userProfile.name}`);
-navigate("/"); // Redirect to HomePage.js
-} catch (error) {
-console.error("Login failed:", error.message);
-window.alert("Login failed. Please check your credentials and try again.");
-}
+        if(userInfo){
+          const { firstName, lastName } = userInfo;
+          window.alert(`Welcome ${firstName} ${lastName}`);
+          sessionStorage.setItem("user", JSON.stringify({ firstName, lastName}));
+        } else{
+          console.warn("User info missing from response");
+        }
+        navigate("/"); // Redirect to HomePage.js
+      } else{
+        console.error("Token missing");
+      }
+    } catch (error) {
+      console.error("Login failed:", error.message);
+      window.alert("Login failed. Please check your credentials and try again.");
+    }
 };
 
 
