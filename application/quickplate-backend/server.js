@@ -2,17 +2,19 @@ const express = require("express")
 const cors = require("cors")
 const path = require("path")
 const mysql = require("mysql2")
+const jwt = require("jsonwebtoken");
 
 // const routing = require('./routing')
-// const middleware = require('./routing/middleware')
+ const { authenticateToken } = require('./routing/middleware')
 
 
 const {Recipe} = require("./modules/Recipe")
 const {User} = require("./modules/User")
 const {simpleSearch, advancedSearch} = require('./modules/Search')
 const {SharedRecipes} = require('./modules/SharedRecipes');
-const { error } = require("console")
-// require('dotenv').config()
+
+require('dotenv').config()
+
 
 const app = express(); //server declaration
 const serverPort = 5000; //this server should strictly be backend!
@@ -88,7 +90,7 @@ app.get('/', async(req, res) => {
 
 app.post('/signup', function (req, res) {
     try {
-        console.log("recieved signup info:");
+        console.log("received signup info:");
         res.set("Access-Control-Allow-Origin", "*");
         const userData = req.body;
         if (!userData) {
@@ -107,7 +109,7 @@ app.post('/signup', function (req, res) {
         // res.end("thank you");
         res.status(201).json({ message: "Sign up successful!" });
     } catch (error) {
-        return res.status(500).json({ message: "Unknow error" });
+        return res.status(500).json({ message: "Unknown error" });
     }
     
 })
@@ -128,31 +130,63 @@ function registerUser(userInfo) {
 
 app.post('/login', async function (req, res) {
     try {
-        console.log("recieved login info:");
+        console.log("received login info:");
         res.set("Access-Control-Allow-Origin", "*");
         const {email, password} = req.body;
         console.log(req.body);
         if (!email || !password) {
             return res.status(400).json({ message: "Missing username or password!" });
         }
-        console.log(req.body);
-        
+
+        let validPassword, user;
+
         try {
-            const verify = await User.verifyPassword(email, password)
-            console.log(verify)
-            if(!verify) {
+            validPassword = await User.verifyPassword(email, password)
+            if(!validPassword) {
                 console.log("failed to login")
-                return res.status(500).json({ message: "incorrect username or password!" });
-            };
-            
+
+                return res.status(401).json({ message: "incorrect username or password!" });
+            }
 
         } catch (error) {
+            console.error("Error during password verification:", error);
             return res.status(500).json({ message: "Error login process."});
         }
 
-        res.status(201).json({ message: "Login successful!" });
+        try {
+            user = await User.getUserInfo(email);
+            if(!user) {
+                console.error("User info not found");
+                return res.status(500).json({ message: "Error fetching user info"});
+            }
+        } catch (error) {
+            console.error("Error during user info fetch:", error);
+            return res.status(500).json({ message: "Error retrieve user info."});
+        }
+        console.log("User Data: ", user);
+        const payload = {
+            id: user.id,
+            firstName: user.firstName,
+            lastName: user.lastName,
+            email: email,
+        };
+        const secret = process.env.JWT_SECRET;
+        if (!secret) {
+            console.error("JWT_SECRET is not defined .env");
+            return res.status(500).json({ message: "Server configuration error" });
+        }
+        //const options = { expiresIn: "12" };
+        const token = jwt.sign(payload, secret);
+
+        res.status(200).json({
+            message: "Login successful!",
+            token: token,
+            userInfo: { firstName: user.firstName, lastName: user.lastName}
+        });
     } catch (error) {
-        return res.status(500).json({ message: "Unknow error" });
+        console.error("Error in login route:", error);
+        return res.status(500).json({ message: "Unknown error" });
+
     }
 })
  // STILL WORKING ON THIS
@@ -180,153 +214,79 @@ app.post('/UploadRecipe', (req, res) => {
     }
 })
 
-// incomplete, this is just the hard coding
-app.get('/profile', function (req,res) {
+// incomplete, currently working on
+app.get('/profile', authenticateToken, async (req,res) => {
     try {
-        console.log("fetching profile info:");
-        res.set("Access-Control-Allow-Origin", "*");
-        console.log("data from client: \n" );
 
-        // const email = req.body;
-        // console.log(email)
-        // try{
-        //     const userData = User.getUserInfo(email);
-        //     console.log(email)
-        // } catch(error){
-        //     return res.status(500).json({ message: "Error info process."});
-        // }
-        // // console.log(req.query);
-        
-        res.status(201).json({ name: "John Doe" });
-    } catch (error) {
-        return res.status(500).json({ message: "Unknow error" });
-    }
-})
-
-app.get("/recommendedRecipes", (req, res) => {
-    try {
-        console.log("getting recipe")
-        let extendData = null;
-        
-        // if(req.body) {
-        //     extendData = req.body
-        // }
-
-        // TODO:
-        // implement new algorithm display 8 recommend recipes
-        simpleSearch(extendData, (err, result) => {
-            if (err) {
-                console.error('failed:', err);
-                return;
-            }
-            if(result) return res.status(200).json(result);
-
-            return res.status(404).json({ message: "No result found." });
-        })
-
-    } catch (error) {
-        console.log(error)
-        res.status(500).json({ message: "Error in finding recommendedRecipes." });
-    }
-})
-
-app.get("/tendingRecipes", (req, res) => {
-    try {
-        console.log("getting recipe")
-        let extendData = null;
-        
-        // if(req.body) {
-        //     extendData = req.body
-        // }
-
-        // TODO:
-        // implement new algorithm display 8 tending recipes
-        simpleSearch(extendData, (err, result) => {
-            if (err) {
-                console.error('failed:', err);
-                return;
-            }
-            if(result) return res.status(200).json(result);
-
-            return res.status(404).json({ message: "No result found." });
-        })
-
-    } catch (error) {
-        console.log(error)
-        res.status(500).json({ message: "Error in finding recommendedRecipes." });
-    }
-})
-
-app.get('/search', (req, res) => {
-    // let searchTerm = req.body.searchTerm
-    // Recipe.search(req.body)
-    // if (searchTerm === "") {
-    //     res.send("you didnt search anything! we need at least a term")
-    // }
-    // let query = "SELECT * FROM recipe WHERE name LIKE \'%" + searchTerm + "%\'";
-    // console.log(query);
-    // connection.query(query, function (error, results, fields) {
-    //     if (error) throw error;
-    //     console.log("searched");
-    // })
-    try {
-        const data = req.query;
-        console.log("Enter search method")
-        console.log(data);
-
-        // TODO:
-        // change below function with actual code. 
-        // this is just for the test
-        /////////////////////////////////////////////////////
-        simpleSearch(null, (err, result) => {
-            console.log(result)
-            if (err) {
-                console.error('failed:', err);
-                return;
-            }
-            if(result) return res.status(200).json(result);
-
-            return res.status(404).json({ message: "No result found." });
-        })
-        ///////////////////////////////////////////////////////
-        // res.status(200).json({ message: "result found." });
-
-    } catch (error) {
-        res.json({ message: error });
-        res.json({ message: "Error!" });
-    }
-})
-
-app.get('/image', (req, res) => {
-    
-    try {
-        console.log("Enter find image method")
-        const recipeImageName = req.query.recipe_id;
-        console.log(recipeImageName);
-        const fileName = `${recipeImageName}.jpg`; //uncomment this one
-        // const fileName = 'recipe_id.jpg'; // comment this one
-        try {
-            const filePath = path.join(__dirname, '../image-library/recipe-image', fileName);
-            return res.sendFile(filePath);
-        } catch (error) {
-            // console.log("replace with default image" + error);
-            // return res.sendFile(path.join(__dirname, '../image-library/recipe-image', 'recipe_id.jpg'));
+        const userId = req.user.id;
+        if(!userId){
+            return res.status(400).json({ message: "User id missing in token." })
         }
-    } catch (error) {
-        return res.status(500).json({ message: "Error fetch image", error });
+        const profile = await User.verifyPassword(userId)
+        res.status(200).json(profile);
 
+    } catch (error) {
+        console.error("Error fetching profile..", error.message);
+        return res.status(500).json({ message: "Unknown error with authenticateToken" });
     }
 })
 
-function sortRecipes(recipeOne, recipeTwo) {
-    if (recipeOne.rating < recipeTwo.rating) {
-        return -1
-    } else if (recipeOne.rating === recipeTwo.rating) {
-        return 0
-    } else {
-        return 1
-    }
-}
+
+// function registerUser(userInfo) {
+//     let username = userInfo.email;
+//     let password = userInfo.password;
+//     let firstName = userInfo.firstName;
+//     let lastName = userInfo.middleName + userInfo.lastName;
+//     let query = "INSERT INTO RegisteredUser (user_id, username, password, email, first_name, last_name) VALUES (10, '" +
+//                 username + "', '" + password + "', '" + username + "', '" + firstName + "', '" + lastName + "')";
+//     console.log(query);
+//     connection.query(query, function (error, results, fields) {
+//         if (error) throw error;
+//         console.log("registered");
+//     })
+// }
+
+
+// app.post('/search', (req, res) => {
+//     // let searchTerm = req.body.searchTerm
+//     // Recipe.search(req.body)
+//     // if (searchTerm === "") {
+//     //     res.send("you didnt search anything! we need at least a term")
+//     // }
+//     // let query = "SELECT * FROM recipe WHERE name LIKE \'%" + searchTerm + "%\'";
+//     // console.log(query);
+//     // connection.query(query, function (error, results, fields) {
+//     //     if (error) throw error;
+//     //     console.log("searched");
+//     // })
+//     try {
+//         Recipe.search(req.body,
+//             (err, result) => {
+//                 if (err) {
+//                     console.error('failed:', err);
+//                     return;
+//                 }
+//                 if(result) res.status(200).json({ message: result });
+
+//                 res.status(404).json({ message: "No result found." });
+//             }
+//         )
+//     } catch (error) {
+//         res.json({ message: error });
+//         res.json({ message: "Error!" });
+//     }
+// })
+
+// function sortRecipes(recipeOne, recipeTwo) {
+//     if (recipeOne.rating < recipeTwo.rating) {
+//         return -1
+//     } else if (recipeOne.rating === recipeTwo.rating) {
+//         return 0
+//     } else {
+//         return 1
+//     }
+// }
+
 
 app.listen(serverPort, () => {
     console.log('Server at http://localhost:%d', serverPort);
@@ -403,22 +363,3 @@ app.delete('/deleteSharedRecipe', (req, res) => {
             res.status(200).json({ message: "Shared recipe deleted successfully", affectedRows: result });
         });
 });
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
