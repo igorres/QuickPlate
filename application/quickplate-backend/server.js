@@ -288,6 +288,41 @@ app.get('/profile', authenticateToken, async (req,res) => {
 // }
 
 
+app.get('/search', (req, res) => {
+    console.log("waht happen here?")
+    try {
+        const data = req.query;
+        console.log("Enter search method")
+        console.log(data);
+
+        // if (data.query.length > 0)
+
+        // return new Promise((resolve) => {
+        advancedSearch(data, (err, result) => {
+            if (err) {
+                console.error('failed:', err);
+                return res.status(500).json({ message: "Error in searching." })
+            }
+            console.log("this is the result: ")
+            console.log(result)
+            console.log(result.length)
+
+            // if(result.length <= 0) {
+            //     console.log("empty result list")
+            //     return res.status(404).json({ message: "No result found." })
+            // }
+
+            console.log("only correct result go in")
+            return res.status(200).json(result)
+        })
+        // })
+
+    } catch (error) {
+        return res.status(500).json({ message: "Error in searching." });
+    }
+})
+
+
 app.listen(serverPort, () => {
     console.log('Server at http://localhost:%d', serverPort);
 });
