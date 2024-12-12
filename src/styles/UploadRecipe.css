@@ -1,0 +1,267 @@
+/* Ensure the entire page takes full height */
+.page-container {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Main content grows to fill available space */
+.main-content {
+    flex: 1;
+    width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Flex container for the main content */
+.flex-container {
+    display: flex;
+    width: 100%;
+    height: auto;
+    margin: 20px 0;
+}
+
+/* Left section (75%) */
+.left-section {
+    flex: 3;
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* Title */
+.upload-recipe-title {
+    font-family: "Trocchi", serif;
+    font-size: 24px;
+    color: #3e332a;
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+/* Input Fields */
+.input-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 30px;
+}
+
+.input-group {
+    flex: 1;
+}
+
+.styled-input {
+    box-sizing: border-box;
+    width: 105px;
+    height: 37px;
+    background: #d1bca5;
+    border: 1px solid #594736;
+    border-radius: 5px;
+    color: #3e332a;
+    font-family: "Trocchi", serif;
+    font-size: 16px;
+    text-align: center;
+    padding: 10px;
+}
+
+/* Recipe Grid */
+.recipe-grid {
+    display: grid;
+    grid-template-columns: 500px 39px 40px 399px;
+    gap: 10px;
+    margin-top: 20px;
+}
+
+/* Ingredient Section */
+.ingredients-section .ingredient-input {
+    box-sizing: border-box;
+    width: 500px;
+    height: 40px;
+    background: #d9d9d9;
+    border: 1px solid #000000;
+    padding: 5px;
+    font-family: "Trocchi", serif;
+    color: #3e332a;
+}
+
+.ingredients-section .add-more {
+    margin-top: 10px;
+    margin-left: auto;
+    margin-right: auto; /* Centers the button */
+    width: 158px;
+    height: 30px;
+    background: #d1bca5;
+    border: 1px solid #594736;
+    border-radius: 5px;
+    font-family: "Trocchi", serif;
+    color: #3e332a;
+    cursor: pointer;
+    display: block; /* Ensures the button aligns in the middle */
+}
+
+/* Quantity Section */
+.quantity-section .quantity-input {
+    box-sizing: border-box;
+    width: 39px;
+    height: 40px;
+    background: #d9d9d9;
+    border: 1px solid #000000;
+    text-align: center;
+}
+
+/* Unit Section */
+.unit-section .unit-input {
+    box-sizing: border-box;
+    width: 40px;
+    height: 40px;
+    background: #d9d9d9;
+    border: 1px solid #000000;
+    text-align: center;
+}
+
+/* Recipe Instructions Section */
+.instructions-section {
+    grid-column: 4;
+}
+
+
+
+.instructions-section .add-more {
+    margin-top: 10px;
+    margin-left: auto;
+    margin-right: auto; /* Centers the button */
+    width: 158px;
+    height: 30px;
+    background: #d1bca5;
+    border: 1px solid #594736;
+    border-radius: 5px;
+    font-family: "Trocchi", serif;
+    color: #3e332a;
+    cursor: pointer;
+    display: block; /* Ensures the button aligns in the middle */
+}
+
+.instruction-input {
+    box-sizing: border-box;
+    width: 100%;
+    height: 40px;
+    background: #ffffff;
+    border: 1px solid #000000;
+    padding: 5px;
+    font-family: "Trocchi", serif;
+    resize: none;
+}
+/* Action Buttons */
+.action-buttons {
+    display: flex;
+    justify-content: center; /* Center align buttons */
+    gap: 20px; /* Space between buttons */
+    margin-top: 20px;
+  }
+  
+  .cancel-button,
+  .save-button {
+    padding: 10px 30px;
+    border: none;
+    border-radius: 5px;
+    font-size: 16px;
+    font-family: "Trocchi", serif;
+    cursor: pointer;
+  }
+  
+  .cancel-button {
+    background-color: #e47e4b;
+    color: #fff;
+  }
+  
+  .save-button {
+    background-color: #d1bca5;
+    color: #3e332a;
+    border: 1px solid #594736;
+  }
+  
+
+/* Right section styles */
+.right-section {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    gap: 30px;
+  }
+ /* Adjusted Typography for "Select Recipe Difficulty" */
+.difficulty-title,.section-title {
+    font-family: "Trocchi", serif;
+    font-size: 18px;
+    font-weight: normal;
+    color: #3e332a;
+    text-align: center;
+    margin-bottom: 10px;
+  }
+  
+  /* Upload Box */
+  .upload-box {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    width: 150px;
+    height: 150px;
+    background-color: #d9d9d9;
+    border: 1px solid #000000;
+    position: relative;
+  }
+  
+  .image-placeholder {
+    width: 100px;
+    height: 100px;
+    border: 1px solid #000000;
+    background-color: #f5f5f5;
+    position: absolute;
+  }
+  
+ /* Difficulty Options */
+.difficulty-options {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+  }
+  
+  .difficulty-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+  }
+  .difficulty-icon {
+    width: 40px; /* Set a fixed width */
+    height: 40px; /* Set a fixed height */
+    border: 1px solid #000; /* Add a border for visibility */
+    display: inline-block;
+    border-radius: 5px; /* Slightly rounded corners */
+  }
+  
+  .difficulty-icon.green {
+    background-color: #00FF00; /* Green for Easy */
+  }
+  
+  .difficulty-icon.yellow {
+    background-color: #FFFF00; /* Yellow for Medium */
+  }
+  
+  .difficulty-icon.red {
+    background-color: #FF0000; /* Red for Hard */
+  }
+  
+   */
+  /* Centering Radio Buttons */
+  input[type="radio"] {
+    margin-top: 5px;
+  }
+/* Footer */
+footer {
+    background-color: #ddd;
+    text-align: center;
+    padding: 10px;
+    position: relative;
+    bottom: 0;
+    width: 100%;
+}
