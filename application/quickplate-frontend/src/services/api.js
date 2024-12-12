@@ -163,8 +163,6 @@ export const searchOn = async (queryOptions) => {
     }
     if (queryOptions.offset) {
       parameters.append("offset", queryOptions.offset)
-    } else {
-      parameters.append("offset", 0)
     }
     // console.log(`This param: ${parameters}`)
     // return "successful";
